@@ -6,6 +6,10 @@ const config: CloudflareConfig = {
     compatibilityDate: '2026-12-18',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint: '@tanstack/react-start/server-entry',
+    assets: {
+      htmlHandling: 'auto-trailing-slash',
+      notFoundHandling: 'none',
+    },
   },
 };
 

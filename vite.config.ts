@@ -2,10 +2,15 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
+import { SITE_META } from './src/config/site';
+import { getPrerenderPages } from './src/lib/prerender';
 
 const isTest = Boolean(process.env.VITEST);
 
 export default defineConfig({
+  build: {
+    sourcemap: false,
+  },
   plugins: isTest
     ? []
     : [
@@ -15,12 +20,18 @@ export default defineConfig({
           },
         }),
         tanstackStart({
+          pages: getPrerenderPages(),
           prerender: {
             enabled: true,
             autoSubfolderIndex: true,
             autoStaticPathsDiscovery: true,
             crawlLinks: true,
             failOnError: true,
+          },
+          sitemap: {
+            enabled: true,
+            host: SITE_META.origin,
+            outputPath: 'sitemap.xml',
           },
         }),
         react(),
