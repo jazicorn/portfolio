@@ -1,6 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { NotFoundView } from '../components/NotFoundView';
+import { SiteShell } from '../components/SiteShell';
 import { SITE_META } from '../config/site';
 import { buildPageHead } from '../lib/seo';
 import globalCssUrl from '../styles/global.css?url';
@@ -25,7 +26,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <Outlet />
+      <SiteShell>
+        <Outlet />
+      </SiteShell>
     </RootDocument>
   );
 }

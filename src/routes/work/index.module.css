@@ -1,0 +1,18 @@
+.section {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.summary {
+  color: var(--color-ink-muted);
+}

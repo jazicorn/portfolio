@@ -1,7 +1,9 @@
-.main {
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: var(--space-xl) var(--space-lg);
+.page {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.intro {
   display: grid;
   gap: var(--space-md);
 }
@@ -13,4 +15,26 @@
 
 .summary {
   color: var(--color-ink-muted);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.subheading {
+  font-size: var(--text-base);
+  line-height: var(--leading-tight);
+}
+
+.archiveLink {
+  font-size: var(--text-sm);
 }

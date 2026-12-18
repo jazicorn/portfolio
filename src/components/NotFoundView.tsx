@@ -7,13 +7,15 @@ import styles from './NotFoundView.module.css';
  */
 export function NotFoundView() {
   return (
-    <main className={styles.container}>
+    <section aria-labelledby="not-found-heading" className={styles.container}>
       <p className={styles.status}>404</p>
-      <h1 className={styles.heading}>Page not found</h1>
+      <h1 className={styles.heading} id="not-found-heading">
+        Page not found
+      </h1>
       <p className={styles.description}>The page you requested does not exist on this site.</p>
       <Link className={styles.link} to={ROUTES.home}>
         Return home
       </Link>
-    </main>
+    </section>
   );
 }

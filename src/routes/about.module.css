@@ -1,0 +1,13 @@
+.article {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.body {
+  color: var(--color-ink-muted);
+}
