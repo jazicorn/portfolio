@@ -1,0 +1,33 @@
+@layer reset, tokens, base;
+
+@import './reset.css';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  a:hover {
+    opacity: 0.75;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+}

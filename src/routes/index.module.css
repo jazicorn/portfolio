@@ -1,0 +1,16 @@
+.main {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.summary {
+  color: var(--color-ink-muted);
+}

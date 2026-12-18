@@ -1,0 +1,73 @@
+# Tech Stack & Architecture Notes
+
+> **Status:** Base project scaffolded (React 19, Vite+ 1.11, TanStack Start 1.170, `@cloudflare/vite-plugin` 2.1 with `cloudflare.config.ts`, TypeScript 7, `pnpm` 12) with motion and 3D dependencies installed (`gsap`, `@gsap/react`, `lenis`, `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`). Visual token implementation, fonts/icons, and media delivery remain pending.
+
+This document records the approved baseline technical stack, rationale, and implementation notes for **`jazicorn.dev`**.
+
+---
+
+## Core Stack Decisions
+
+| Layer                         | Decision                                                                          | Rationale & Scope                                                                                                                                                                                                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UI Library**                | React                                                                             | Component model for a multi-page interactive portfolio.                                                                                                                                                                                                                   |
+| **Routing & Rendering**       | TanStack Start / TanStack Router                                                  | Strongly typed multi-page routing with static prerendering at build time, while preserving Workers SSR / server-function capability if dynamic routes are needed later.                                                                                                   |
+| **Build & Toolchain**         | Vite + **Vite+** (`vp` CLI)                                                       | Unified toolchain (Vite + Rolldown, Oxlint, Oxfmt, Vitest, `vp check`) that avoids fragmented ESLint/Prettier/bundler configuration.                                                                                                                                      |
+| **Language**                  | TypeScript (strict)                                                               | Type safety across routes, structured data, and UI props.                                                                                                                                                                                                                 |
+| **Package Manager**           | `pnpm`                                                                            | Fast, deterministic dependency management compatible with Vite+ (`vp`).                                                                                                                                                                                                   |
+| **Hosting & Runtime**         | Cloudflare Workers (`@cloudflare/vite-plugin` v2 + `cloudflare.config.ts` / `cf`) | Serves prerendered static assets from Cloudflare's edge at zero compute cost per request, with Workers runtime support when server routes are needed. Optional `@cloudflare/oxlint-config/vite-plus` preset for Workers-aware linting.                                    |
+| **Styling**                   | Modern Vanilla CSS + CSS Modules + CSS custom properties                          | Zero-runtime external stylesheets aligned with art-directed layouts, design tokens, `@layer`, native nesting, container queries, and `oklch()`.                                                                                                                           |
+| **Motion & Smooth Scroll**    | `gsap` + `@gsap/react` + `lenis`                                                  | Level 1 micro-interactions stay pure CSS; GSAP (`ScrollTrigger`, `SplitText`, `ScrambleTextPlugin`, `Observer`, `Draggable`, `InertiaPlugin`) + Lenis (`lenis/react`) drive editorial choreography and smooth scrolling, with `prefers-reduced-motion: reduce` fallbacks. |
+| **3D & WebGL**                | `three` + `@react-three/fiber` v9 + `@react-three/drei` v10                       | Lazy-loaded, client-only WebGL 2 stages for the autonomous rigged Option B 3D unicorn (`[                                                                                                                                                                                 |     | PAUSE ]`, offscreen/hidden-tab pause, static reduced-motion fallback) and custom GLSL shader showcases. |
+| **Structured Data & Content** | Typed `.ts` modules (initial) → **MDX** (planned future addition)                 | Start lightweight with strongly typed `.ts` modules for portfolio entries; add MDX later for long-form case studies or writing without rewriting routes.                                                                                                                  |
+| **Testing**                   | Vite+ built-in Vitest (`vp test`) only                                            | Keep the test stack lean initially—no `@testing-library/react` or Playwright for now. Unit-test pure logic and state transitions; verify DOM, keyboard, focus, responsive layout, and reduced motion manually in the browser.                                             |
+
+---
+
+## Architecture & Implementation Notes
+
+### 1. SSR / Prerender Boundaries for Signature Animation Libraries
+
+Because **TanStack Start** prerenders routes in the Cloudflare Worker environment, any browser-dependent visual or animation library (WebGL, Canvas, shaders, DOM-measuring motion) must be isolated behind:
+
+- client-only boundaries and/or lazy dynamic imports; and
+- a complete, usable static fallback rendered before hydration or when JavaScript/WebGL is unavailable.
+
+This keeps initial JavaScript bundles lean, prevents server/prerender runtime failures, and satisfies:
+
+- [`.codex/engineering/REACT_CONVENTIONS.md`](../.codex/engineering/REACT_CONVENTIONS.md) (Section 1: Rendering and Hydration)
+- [`.codex/design/MOTION.md`](../.codex/design/MOTION.md) (Level 3 — Signature)
+
+### 2. Vite+ Script & Verification Alignment
+
+Vite+ consolidates linting, formatting, type-checking, and testing under `vp` (`vp dev`, `vp check`, `vp test`, `vp build`) instead of separate ESLint and Prettier setups.
+
+- `package.json` scripts are wired directly to `vp` commands (`dev`, `build`, `check`, `lint`, `format`, `format:check`, `test`), with `routes:generate` (`tsr generate`) available to regenerate `src/routeTree.gen.ts` without starting a dev server or build.
+- `pnpm-workspace.yaml` pins `vite@*` and `vitest@*` overrides to the versions bundled by `vite-plus` so all plugins share a single Vite+/Vitest instance.
+- Test files import test utilities from `vite-plus/test` rather than `vitest` directly, enforced via `vite-plus/prefer-vite-plus-imports` in `vite.config.ts`.
+- Optional `@cloudflare/oxlint-config/vite-plus` can be evaluated later if Workers-specific lint rules are needed.
+
+### 3. Future-Proofing Structured Content for MDX
+
+Keep route components consuming typed content loader/query interfaces rather than importing raw inline data structures everywhere. When MDX is introduced later, new long-form content can plug into the same content layer without refactoring page layouts or routing.
+
+### 4. Testing Scope
+
+Follow [`.codex/engineering/TEST_GUIDELINES.md`](../.codex/engineering/TEST_GUIDELINES.md):
+
+- Use built-in Vitest (`vp test`) for pure data transformations, validation, and stateful transitions modeled as pure functions.
+- Do not add `@testing-library/react` or Playwright unless a future phase explicitly calls for them.
+
+### 5. Cloudflare Workers Changes
+
+Any routing, header, binding, asset handling, or deployment configuration must follow [`.codex/engineering/CLOUDFLARE_WORKERS_CHANGE_CHECKLIST.md`](../.codex/engineering/CLOUDFLARE_WORKERS_CHANGE_CHECKLIST.md).
+
+---
+
+## Open / Deferred Placeholders
+
+These items are intentionally left open and will be populated in follow-up passes:
+
+- **Signature Animation & Visual Libraries (Installed):** `gsap` (`^3.15.1`), `@gsap/react` (`^2.1.2`), `lenis` (`^1.3.31`), `three` (`^0.187.0`), `@react-three/fiber` (`^9.8.2`), `@react-three/drei` (`^10.7.9`), and `@types/three` (`^0.187.0`). Must remain isolated behind client-only / lazy dynamic imports with complete static fallbacks.
+- **Fonts & Icons:** _Pending — finalize self-hosted WOFF2 / `@fontsource` and SVG/icon approach once typography and visual system are locked._
+- **Images & Media Delivery:** _Pending — confirm whether static Workers assets suffice or if heavy media/video requires Cloudflare Images / R2._
