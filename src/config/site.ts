@@ -3,10 +3,31 @@
  */
 export const SITE_META = {
   title: 'jazicorn.dev',
+  wordmark: 'J—A.',
+  monogram: 'J—A',
+  author: 'Jasmine Anderson',
   titleSeparator: '—',
   description: 'Personal developer portfolio of Jasmine Anderson (Jazicorn).',
   lang: 'en',
   origin: 'https://jazicorn.dev',
+  copyrightYear: 2026,
+} as const;
+
+/**
+ * Verified contact and location details surfaced in site chrome and contact surfaces.
+ */
+export const SITE_CONTACT = {
+  email: 'hello@jazicorn.dev',
+  location: 'United States · Remote',
+  availability: 'Open for select 2026 roles',
+} as const;
+
+/**
+ * Local static asset paths for site chrome artwork extracted from Figma.
+ */
+export const SITE_ASSETS = {
+  brandMark: '/images/brand-mark.jpg',
+  overlayPreview: '/images/mascot-preview-stride.jpg',
 } as const;
 
 /**
@@ -26,15 +47,71 @@ export interface NavItem {
   readonly to: AppRoutePath;
 }
 
+export interface OverlayNavItem {
+  readonly indexLabel: string;
+  readonly figureLabel: string;
+  readonly leadText: string;
+  readonly accentWord: string;
+  readonly previewCaption: string;
+  readonly to: AppRoutePath;
+}
+
+export interface SocialLink {
+  readonly label: string;
+  readonly href: string;
+}
+
 /**
- * Primary top-level navigation items shared by the site shell.
+ * Primary top-bar navigation items matching the Figma header structure.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Home', to: ROUTES.home },
   { label: 'Work', to: ROUTES.work },
-  { label: 'About', to: ROUTES.about },
+  { label: 'Info', to: ROUTES.about },
   { label: 'Contact', to: ROUTES.contact },
 ];
+
+/**
+ * Indexed primary destinations displayed inside the full-screen navigation overlay.
+ */
+export const OVERLAY_NAV_ITEMS: readonly OverlayNavItem[] = [
+  {
+    indexLabel: 'A — 1',
+    figureLabel: 'FIG. 01',
+    leadText: 'Selected ',
+    accentWord: 'Work',
+    previewCaption: 'WORK INDEX',
+    to: ROUTES.work,
+  },
+  {
+    indexLabel: 'A — 2',
+    figureLabel: 'FIG. 02',
+    leadText: 'Studio ',
+    accentWord: 'Practice',
+    previewCaption: 'INFO & CAPABILITIES',
+    to: ROUTES.about,
+  },
+  {
+    indexLabel: 'A — 3',
+    figureLabel: 'FIG. 03',
+    leadText: 'Contact & ',
+    accentWord: 'Direct',
+    previewCaption: 'DIRECT INQUIRIES',
+    to: ROUTES.contact,
+  },
+  {
+    indexLabel: 'A — 4',
+    figureLabel: 'FIG. 04',
+    leadText: 'Return ',
+    accentWord: 'Home',
+    previewCaption: 'JAZICORN.DEV',
+    to: ROUTES.home,
+  },
+];
+
+/**
+ * External channel links rendered in navigation and footer once verified URLs are configured.
+ */
+export const SOCIAL_LINKS: readonly SocialLink[] = [];
 
 /**
  * Builds the canonical route path for an individual project detail page.

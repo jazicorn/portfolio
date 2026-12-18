@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vite-plus/test';
+import {
+  formatEasternTime,
+  formatWorkCountLabel,
+  getRouteFooterLabel,
+  isShortcutEventEligible,
+} from './navigation';
+
+describe('getRouteFooterLabel', () => {
+  it('maps known static routes and trailing slashes to uppercase footer labels', () => {
+    expect(getRouteFooterLabel('/')).toBe('JAZICORN.DEV — HOME');
+    expect(getRouteFooterLabel('/work')).toBe('JAZICORN.DEV — WORK');
+    expect(getRouteFooterLabel('/work/')).toBe('JAZICORN.DEV — WORK');
+    expect(getRouteFooterLabel('/about')).toBe('JAZICORN.DEV — INFO');
+    expect(getRouteFooterLabel('/contact')).toBe('JAZICORN.DEV — CONTACT');
+  });
+
+  it('maps case study detail slugs and unknown routes accurately', () => {
+    expect(getRouteFooterLabel('/work/vero-archive')).toBe('JAZICORN.DEV — CASE STUDY');
+    expect(getRouteFooterLabel('/nonexistent')).toBe('JAZICORN.DEV — 404');
+  });
+});
+
+describe('isShortcutEventEligible', () => {
+  it('allows plain single-key shortcuts on non-editable targets', () => {
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'BODY',
+        isContentEditable: false,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+      }),
+    ).toBe(true);
+  });
+
+  it('blocks shortcuts when typing in inputs, contentEditable elements, or holding modifiers', () => {
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'INPUT',
+        isContentEditable: false,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+      }),
+    ).toBe(false);
+
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'DIV',
+        isContentEditable: true,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+      }),
+    ).toBe(false);
+
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'BODY',
+        isContentEditable: false,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: true,
+      }),
+    ).toBe(false);
+  });
+});
+
+describe('formatEasternTime', () => {
+  it('formats UTC dates into Eastern standard and daylight 24-hour labels', () => {
+    expect(formatEasternTime(new Date('2026-01-15T12:35:00Z'))).toBe('EST 07:35');
+    expect(formatEasternTime(new Date('2026-07-15T18:20:00Z'))).toBe('EDT 14:20');
+  });
+});
+
+describe('formatWorkCountLabel', () => {
+  it('omits zero count and zero-pads positive project counts', () => {
+    expect(formatWorkCountLabel(0)).toBe('Work');
+    expect(formatWorkCountLabel(4)).toBe('Work (04)');
+    expect(formatWorkCountLabel(12)).toBe('Work (12)');
+  });
+});
