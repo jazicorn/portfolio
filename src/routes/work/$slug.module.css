@@ -1,4 +1,7 @@
 .article {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter-inline);
   display: grid;
   gap: var(--space-lg);
 }

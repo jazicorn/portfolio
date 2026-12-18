@@ -1,0 +1,143 @@
+.band {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-wash-sakura);
+  border-block-start: 1px solid var(--color-wash-sakura-rule);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter-inline) var(--space-3xl);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+
+.headlineRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-cta);
+  line-height: var(--leading-display);
+  letter-spacing: -0.032em;
+  color: var(--color-ink-strong);
+}
+
+.serifAccent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(1em * var(--serif-accent-scale));
+  letter-spacing: var(--tracking-serif-accent);
+}
+
+.arrowAccent {
+  flex-shrink: 0;
+  display: none;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  margin-block-start: var(--space-xs);
+}
+
+.emailLink {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-strong);
+  text-decoration: none;
+}
+
+.emailLink:hover {
+  text-decoration: underline;
+}
+
+.copyButton {
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.copyButton:hover {
+  opacity: 0.75;
+}
+
+.formLink {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--color-ink-strong);
+  text-decoration: none;
+}
+
+.formLink:hover {
+  text-decoration: underline;
+}
+
+.peekingMascot {
+  position: absolute;
+  inset-block-end: -0.9375rem;
+  inset-inline-end: var(--gutter-inline);
+  width: clamp(7.5rem, 14vw, 11.25rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 48rem) {
+  .arrowAccent {
+    display: block;
+  }
+}

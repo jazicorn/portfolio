@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { SITE_CONTACT } from '../config/site';
 import { listProjects } from '../content/projects';
 import { isShortcutEventEligible } from '../lib/navigation';
+import { useCopyEmail } from '../lib/useCopyEmail';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -10,7 +11,6 @@ import styles from './SiteShell.module.css';
 
 const MAIN_CONTENT_ID = 'main-content';
 const OVERLAY_DIALOG_ID = 'site-navigation-overlay';
-const COPY_FEEDBACK_DURATION_MS = 2500;
 
 export interface SiteShellProps {
   readonly children: ReactNode;
@@ -67,40 +67,6 @@ export function SiteShell({ children }: SiteShellProps) {
       />
     </div>
   );
-}
-
-function useCopyEmail(email: string) {
-  const [isCopied, setIsCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  const copyEmail = useCallback(() => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) {
-      return;
-    }
-
-    void navigator.clipboard
-      .writeText(email)
-      .then(() => {
-        setIsCopied(true);
-        if (timerRef.current !== null) {
-          window.clearTimeout(timerRef.current);
-        }
-        timerRef.current = window.setTimeout(() => setIsCopied(false), COPY_FEEDBACK_DURATION_MS);
-      })
-      .catch((error: unknown) => {
-        console.error('Failed to copy contact email to clipboard.', error);
-      });
-  }, [email]);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  return { isCopied, copyEmail };
 }
 
 interface GlobalShortcutsOptions {

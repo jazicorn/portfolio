@@ -23,11 +23,22 @@ export const SITE_CONTACT = {
 } as const;
 
 /**
- * Local static asset paths for site chrome artwork extracted from Figma.
+ * Local static asset paths for site chrome and Home page artwork extracted from Figma.
  */
 export const SITE_ASSETS = {
   brandMark: '/images/brand-mark.jpg',
   overlayPreview: '/images/mascot-preview-stride.jpg',
+  mascotStandingHero: '/images/mascot-standing-hero.jpg',
+  mascotSeatedCoding: '/images/mascot-seated-coding.jpg',
+  mascotPeekingFooter: '/images/mascot-peeking-footer.jpg',
+  accentLivePulse: '/icons/accent-live-pulse.svg',
+  accentAstroidStar: '/icons/accent-astroid-star.svg',
+  accentGeoSakura: '/icons/accent-geo-sakura.svg',
+  accentArrowNe: '/icons/accent-arrow-ne.svg',
+  accentCornerTl: '/icons/accent-corner-tl.svg',
+  accentCornerTr: '/icons/accent-corner-tr.svg',
+  accentCornerBl: '/icons/accent-corner-bl.svg',
+  accentCornerBr: '/icons/accent-corner-br.svg',
 } as const;
 
 /**

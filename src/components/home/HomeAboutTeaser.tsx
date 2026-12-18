@@ -1,0 +1,56 @@
+import { Link } from '@tanstack/react-router';
+import { ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
+import styles from './HomeAboutTeaser.module.css';
+
+/**
+ * Editorial About Teaser matching Figma 04 — About Teaser with mascot swatch accent,
+ * large statement headline, seated coding mascot, and truthful telemetry strip.
+ */
+export function HomeAboutTeaser() {
+  return (
+    <section aria-labelledby="about-teaser-heading" className={styles.section}>
+      <div className={styles.layout}>
+        <div className={styles.content}>
+          <div aria-hidden="true" className={styles.swatchBar}>
+            <span className={styles.swatchSakura} />
+            <span className={styles.swatchButter} />
+            <span className={styles.swatchSky} />
+            <span className={styles.swatchLilac} />
+          </div>
+
+          <h2 className={styles.statement} id="about-teaser-heading">
+            Meticulously engineered web systems &amp; tactile digital craft.
+          </h2>
+
+          <div className={styles.bioRow}>
+            <p className={styles.bio}>
+              I build type-safe interfaces, edge-delivered web architectures, and expressive
+              interactive experiences with accessibility and speed treated as core engineering
+              requirements.
+            </p>
+            <Link className={styles.ctaButton} to={ROUTES.about}>
+              <span>READ FULL INFO</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+
+          <ul className={styles.telemetryStrip}>
+            <li>{`LOCATION — ${SITE_CONTACT.location}`}</li>
+            <li>{`STATUS — ${SITE_CONTACT.availability}`}</li>
+          </ul>
+        </div>
+
+        <div className={styles.mascotWrap}>
+          <img
+            alt="Jazicorn Option B vinyl mascot seated cross-legged coding on a silver laptop"
+            className={styles.mascotImage}
+            decoding="async"
+            height={240}
+            src={SITE_ASSETS.mascotSeatedCoding}
+            width={240}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

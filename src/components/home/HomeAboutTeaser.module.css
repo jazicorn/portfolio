@@ -1,0 +1,119 @@
+.section {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter-inline);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.swatchBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 1.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--color-border-strong);
+}
+
+.swatchSakura {
+  background-color: var(--color-swatch-sakura);
+}
+
+.swatchButter {
+  background-color: var(--color-swatch-butter);
+}
+
+.swatchSky {
+  background-color: var(--color-swatch-sky);
+}
+
+.swatchLilac {
+  background-color: var(--color-swatch-lilac);
+}
+
+.statement {
+  max-width: 18ch;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-cta);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: var(--color-ink-strong);
+}
+
+.bioRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-lg);
+}
+
+.bio {
+  max-width: 56ch;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-ink-secondary);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-none);
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.ctaButton:hover {
+  opacity: 0.85;
+}
+
+.telemetryStrip {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-md) 0 0;
+  border-block-start: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.mascotWrap {
+  justify-self: start;
+}
+
+.mascotImage {
+  width: clamp(10rem, 22vw, 15rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xl);
+  }
+
+  .mascotWrap {
+    justify-self: end;
+  }
+}
