@@ -1,5 +1,6 @@
 @layer reset, tokens, base;
 
+@import './fonts.css';
 @import './reset.css';
 @import './tokens.css';
 
@@ -8,6 +9,7 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     font-size: var(--text-base);
     line-height: var(--leading-normal);
   }

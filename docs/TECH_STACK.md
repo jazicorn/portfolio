@@ -1,6 +1,6 @@
 # Tech Stack & Architecture Notes
 
-> **Status:** Base project scaffolded (React 19, Vite+ 1.11, TanStack Start 1.170, `@cloudflare/vite-plugin` 2.1 with `cloudflare.config.ts`, TypeScript 7, `pnpm` 12) with motion and 3D dependencies installed (`gsap`, `@gsap/react`, `lenis`, `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`). Visual token implementation, fonts/icons, and media delivery remain pending.
+> **Status:** Base project scaffolded (React 19, Vite+ 1.11, TanStack Start 1.170, `@cloudflare/vite-plugin` 2.1 with `cloudflare.config.ts`, TypeScript 7, `pnpm` 12) with typed content/routing, motion/WebGL runtime boundaries, CI/edge config, production design tokens (`src/styles/tokens.css`), and self-hosted fonts (`@fontsource-variable/dm-sans`, `@fontsource/instrument-serif`, `@fontsource/ibm-plex-mono`) implemented. Visual page skinning, icons, and media delivery remain pending.
 
 This document records the approved baseline technical stack, rationale, and implementation notes for **`jazicorn.dev`**.
 
@@ -69,5 +69,5 @@ Any routing, header, binding, asset handling, or deployment configuration must f
 These items are intentionally left open and will be populated in follow-up passes:
 
 - **Signature Animation & Visual Libraries (Installed):** `gsap` (`^3.15.1`), `@gsap/react` (`^2.1.2`), `lenis` (`^1.3.31`), `three` (`^0.187.0`), `@react-three/fiber` (`^9.8.2`), `@react-three/drei` (`^10.7.9`), and `@types/three` (`^0.187.0`). Must remain isolated behind client-only / lazy dynamic imports with complete static fallbacks.
-- **Fonts & Icons:** _Pending — finalize self-hosted WOFF2 / `@fontsource` and SVG/icon approach once typography and visual system are locked._
+- **Fonts (Implemented) & Icons (Pending):** Self-hosted `@fontsource-variable/dm-sans`, `@fontsource/instrument-serif` (400 italic), and `@fontsource/ibm-plex-mono` (400/500/600) are wired in `src/styles/fonts.css` and documented in [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md). Custom SVG accent/icon mark integration remains pending.
 - **Images & Media Delivery:** _Pending — confirm whether static Workers assets suffice or if heavy media/video requires Cloudflare Images / R2._

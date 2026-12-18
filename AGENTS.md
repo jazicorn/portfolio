@@ -202,7 +202,7 @@ When implementing any feature:
 
 # Current Project Stage
 
-`jazicorn.dev` has a **scaffolded React + Vite+ + TanStack Start + Cloudflare Workers baseline** while design & art-direction exploration continues in Figma. Baseline tech stack decisions are documented in `docs/TECH_STACK.md`; design direction and visual system documents for `jazicorn.dev` will be written once the art direction is approved.
+`jazicorn.dev` has a **scaffolded React + Vite+ + TanStack Start + Cloudflare Workers baseline** with typed content/routing, motion/WebGL runtime boundaries, CI/edge config, self-hosted fonts, and production design tokens extracted from Figma. Technical decisions live in `docs/TECH_STACK.md`; visual tokens and typography rules live in `docs/DESIGN_SYSTEM.md`.
 
 ---
 
@@ -213,6 +213,7 @@ Read only the documents relevant to the requested work.
 ## Project Architecture & Stack
 
 - `docs/TECH_STACK.md`
+- `docs/DESIGN_SYSTEM.md`
 
 ## Coding Standards
 
