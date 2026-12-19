@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#09090B" />
+  <rect x="4" y="4" width="56" height="56" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+  <text x="11" y="40" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="20" letter-spacing="-0.5">J—A</text>
+  <circle cx="52" cy="14" r="3.5" fill="#F4A8C7" />
+</svg>

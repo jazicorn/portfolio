@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { NotFoundView } from '../components/NotFoundView';
 import { SiteShell } from '../components/SiteShell';
 import { SmoothScrollProvider } from '../components/motion/SmoothScrollProvider';
-import { SITE_META } from '../config/site';
+import { SITE_ASSETS, SITE_META } from '../config/site';
 import { buildPageHead } from '../lib/seo';
 import globalCssUrl from '../styles/global.css?url';
 
@@ -15,9 +15,14 @@ export const Route = createRootRoute({
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#09090b' },
         ...defaultHead.meta,
       ],
-      links: [{ rel: 'stylesheet', href: globalCssUrl }, ...defaultHead.links],
+      links: [
+        { rel: 'icon', type: 'image/svg+xml', href: SITE_ASSETS.favicon },
+        { rel: 'stylesheet', href: globalCssUrl },
+        ...defaultHead.links,
+      ],
     };
   },
   component: RootComponent,

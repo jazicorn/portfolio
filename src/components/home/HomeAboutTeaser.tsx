@@ -46,6 +46,7 @@ export function HomeAboutTeaser() {
             className={styles.mascotImage}
             decoding="async"
             height={240}
+            loading="lazy"
             src={SITE_ASSETS.mascotSeatedCoding}
             width={240}
           />

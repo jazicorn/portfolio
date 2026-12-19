@@ -26,13 +26,15 @@ export const SITE_CONTACT = {
  * Local static asset paths for site chrome and Home page artwork extracted from Figma.
  */
 export const SITE_ASSETS = {
-  brandMark: '/images/brand-mark.jpg',
-  overlayPreview: '/images/mascot-preview-stride.jpg',
-  mascotStandingHero: '/images/mascot-standing-hero.jpg',
-  mascotSeatedCoding: '/images/mascot-seated-coding.jpg',
-  mascotPeekingFooter: '/images/mascot-peeking-footer.jpg',
-  mascotChromeHeadphones: '/images/mascot-chrome-headphones.png',
-  mascotPeaceSign: '/images/mascot-peace-sign.png',
+  favicon: '/favicon.svg',
+  ogImage: '/images/og-cover.jpg',
+  brandMark: '/images/brand-mark.webp',
+  overlayPreview: '/images/mascot-preview-stride.webp',
+  mascotStandingHero: '/images/mascot-standing-hero.webp',
+  mascotSeatedCoding: '/images/mascot-seated-coding.webp',
+  mascotPeekingFooter: '/images/mascot-peeking-footer.webp',
+  mascotChromeHeadphones: '/images/mascot-chrome-headphones.webp',
+  mascotPeaceSign: '/images/mascot-peace-sign.webp',
   accentLivePulse: '/icons/accent-live-pulse.svg',
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',

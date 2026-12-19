@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { SITE_META } from '../config/site';
-import { buildCanonicalUrl, buildPageHead, formatPageTitle } from './seo';
+import { SITE_ASSETS, SITE_META } from '../config/site';
+import { buildAbsoluteAssetUrl, buildCanonicalUrl, buildPageHead, formatPageTitle } from './seo';
 
 describe('formatPageTitle', () => {
   it('returns the base site title when no page title is provided', () => {
@@ -29,28 +29,47 @@ describe('buildCanonicalUrl', () => {
   });
 });
 
-describe('buildPageHead', () => {
-  it('falls back to site defaults and omits canonical link when pathname is absent', () => {
-    const head = buildPageHead();
+describe('buildAbsoluteAssetUrl', () => {
+  it('preserves https URLs and resolves root-relative asset paths against origin', () => {
+    expect(buildAbsoluteAssetUrl('https://cdn.example/cover.jpg')).toBe(
+      'https://cdn.example/cover.jpg',
+    );
+    expect(buildAbsoluteAssetUrl(SITE_ASSETS.ogImage)).toBe(
+      `${SITE_META.origin}${SITE_ASSETS.ogImage}`,
+    );
+  });
+});
 
-    expect(head.meta).toEqual([
-      { title: SITE_META.title },
-      { name: 'description', content: SITE_META.description },
-    ]);
+describe('buildPageHead', () => {
+  it('emits site defaults, Open Graph, and Twitter Card tags while omitting canonical when pathname is absent', () => {
+    const head = buildPageHead();
+    const expectedImage = `${SITE_META.origin}${SITE_ASSETS.ogImage}`;
+
+    expect(head.meta).toContainEqual({ title: SITE_META.title });
+    expect(head.meta).toContainEqual({ name: 'description', content: SITE_META.description });
+    expect(head.meta).toContainEqual({ property: 'og:type', content: 'website' });
+    expect(head.meta).toContainEqual({ property: 'og:image', content: expectedImage });
+    expect(head.meta).toContainEqual({ name: 'twitter:card', content: 'summary_large_image' });
+    expect(head.meta.some((entry) => 'property' in entry && entry.property === 'og:url')).toBe(
+      false,
+    );
     expect(head.links).toEqual([]);
   });
 
-  it('builds custom page metadata and canonical link when provided', () => {
+  it('builds custom page metadata, article type, og:url, and canonical link when provided', () => {
     const head = buildPageHead({
-      title: 'Projects',
-      description: 'Selected engineering work.',
-      pathname: '/projects',
+      title: 'Vero Archive',
+      description: 'Spatial interface systems.',
+      pathname: '/work/vero-archive',
+      ogType: 'article',
     });
+    const expectedTitle = `Vero Archive ${SITE_META.titleSeparator} ${SITE_META.title}`;
+    const expectedUrl = `${SITE_META.origin}/work/vero-archive`;
 
-    expect(head.meta).toEqual([
-      { title: `Projects ${SITE_META.titleSeparator} ${SITE_META.title}` },
-      { name: 'description', content: 'Selected engineering work.' },
-    ]);
-    expect(head.links).toEqual([{ rel: 'canonical', href: `${SITE_META.origin}/projects` }]);
+    expect(head.meta).toContainEqual({ title: expectedTitle });
+    expect(head.meta).toContainEqual({ property: 'og:type', content: 'article' });
+    expect(head.meta).toContainEqual({ property: 'og:url', content: expectedUrl });
+    expect(head.meta).toContainEqual({ name: 'twitter:title', content: expectedTitle });
+    expect(head.links).toEqual([{ rel: 'canonical', href: expectedUrl }]);
   });
 });

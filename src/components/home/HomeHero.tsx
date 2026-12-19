@@ -27,6 +27,7 @@ export function HomeHero() {
       alt="Jazicorn Option B vinyl mascot standing in silver streetwear"
       className={styles.mascotImage}
       decoding="async"
+      fetchPriority="high"
       height={272}
       src={SITE_ASSETS.mascotStandingHero}
       width={272}

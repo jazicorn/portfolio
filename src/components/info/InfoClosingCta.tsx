@@ -55,6 +55,7 @@ export function InfoClosingCta() {
           data-motion="parallax-peeking"
           decoding="async"
           height={180}
+          loading="lazy"
           src={SITE_ASSETS.mascotPeekingFooter}
           width={180}
         />
