@@ -2,11 +2,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { ContactConfirmation } from '../components/contact/ContactConfirmation';
 import { ContactDetailsColumn } from '../components/contact/ContactDetailsColumn';
-import { ContactForm } from '../components/contact/ContactForm';
+import { ContactForm, type ContactSubmitSuccess } from '../components/contact/ContactForm';
 import { ContactStatusRail } from '../components/contact/ContactStatusRail';
 import styles from '../components/contact/ContactWorkspace.module.css';
 import { ROUTES, SITE_ASSETS } from '../config/site';
-import type { ContactSubmission } from '../lib/contactForm';
 import { buildPageHead } from '../lib/seo';
 
 export const Route = createFileRoute('/contact')({
@@ -26,10 +25,16 @@ export const Route = createFileRoute('/contact')({
 });
 
 function ContactPage() {
-  const [submission, setSubmission] = useState<ContactSubmission | null>(null);
+  const [result, setResult] = useState<ContactSubmitSuccess | null>(null);
 
-  if (submission) {
-    return <ContactConfirmation onReset={() => setSubmission(null)} submission={submission} />;
+  if (result) {
+    return (
+      <ContactConfirmation
+        deliveryMode={result.deliveryMode}
+        onReset={() => setResult(null)}
+        submission={result.submission}
+      />
+    );
   }
 
   return (
@@ -63,7 +68,7 @@ function ContactPage() {
 
         <div className={styles.grid}>
           <ContactDetailsColumn />
-          <ContactForm onSubmitSuccess={setSubmission} />
+          <ContactForm onSubmitSuccess={setResult} />
         </div>
       </div>
 

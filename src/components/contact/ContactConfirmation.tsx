@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { ROUTES, SITE_ASSETS, SITE_META } from '../../config/site';
-import type { ContactSubmission } from '../../lib/contactForm';
+import type { ContactDeliveryMode, ContactSubmission } from '../../lib/contactForm';
 import { useEasternTime } from '../../lib/useEasternTime';
 import styles from './ContactConfirmation.module.css';
 
 export interface ContactConfirmationProps {
   readonly submission: ContactSubmission;
+  readonly deliveryMode: ContactDeliveryMode;
   readonly onReset: () => void;
 }
 
@@ -14,7 +15,11 @@ export interface ContactConfirmationProps {
  * Sent Confirmation state matching Figma 05 — State / Sent Confirmation (56:113),
  * framed inside a Gallery Mat Cutout card with Tokyo Twin Star accent and Lilac status bar.
  */
-export function ContactConfirmation({ submission, onReset }: ContactConfirmationProps) {
+export function ContactConfirmation({
+  submission,
+  deliveryMode,
+  onReset,
+}: ContactConfirmationProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const easternTime = useEasternTime();
 
@@ -125,7 +130,9 @@ export function ContactConfirmation({ submission, onReset }: ContactConfirmation
           <p className={styles.statusActive}>
             <span>STATUS</span>
             <span aria-hidden="true" className={styles.signalDot} />
-            <span>DELIVERED TO INBOX</span>
+            <span>
+              {deliveryMode === 'delivered' ? 'DELIVERED TO INBOX' : 'LOCAL PREVIEW MODE'}
+            </span>
           </p>
           <p className={styles.statusMuted}>{`${SITE_META.title.toUpperCase()}  /  CONTACT`}</p>
         </div>

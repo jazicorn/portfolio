@@ -1,5 +1,14 @@
 export type InquiryType = 'role' | 'project' | 'collaboration' | 'hello';
 
+export type ContactDeliveryMode = 'delivered' | 'preview';
+
+export const CONTACT_FIELD_LIMITS = {
+  nameMax: 120,
+  emailMax: 254,
+  organizationUrlMax: 256,
+  messageMax: 4000,
+} as const;
+
 export interface InquiryOption {
   readonly id: InquiryType;
   readonly label: string;
@@ -57,20 +66,29 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
 
   if (!trimmedName) {
     errors.name = 'Please enter your name.';
+  } else if (trimmedName.length > CONTACT_FIELD_LIMITS.nameMax) {
+    errors.name = `Name must be ${CONTACT_FIELD_LIMITS.nameMax} characters or fewer.`;
   }
 
   if (!trimmedEmail) {
     errors.email = 'Please enter your email address.';
-  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+  } else if (
+    trimmedEmail.length > CONTACT_FIELD_LIMITS.emailMax ||
+    !EMAIL_PATTERN.test(trimmedEmail)
+  ) {
     errors.email = 'Please enter a valid email address.';
   }
 
-  if (trimmedOrg && !isSafeOrganizationInput(trimmedOrg)) {
+  if (trimmedOrg.length > CONTACT_FIELD_LIMITS.organizationUrlMax) {
+    errors.organizationUrl = `Organization or link must be ${CONTACT_FIELD_LIMITS.organizationUrlMax} characters or fewer.`;
+  } else if (trimmedOrg && !isSafeOrganizationInput(trimmedOrg)) {
     errors.organizationUrl = 'Enter an organization name or a valid https:// URL.';
   }
 
   if (!trimmedMessage) {
     errors.message = 'Please share a brief note about your project or role.';
+  } else if (trimmedMessage.length > CONTACT_FIELD_LIMITS.messageMax) {
+    errors.message = `Message must be ${CONTACT_FIELD_LIMITS.messageMax} characters or fewer.`;
   }
 
   return errors;

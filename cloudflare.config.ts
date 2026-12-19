@@ -10,6 +10,12 @@ const config: CloudflareConfig = {
       htmlHandling: 'auto-trailing-slash',
       notFoundHandling: 'none',
     },
+    env: {
+      EMAIL: {
+        type: 'send-email',
+        destinationAddress: 'hello@jazicorn.dev',
+      },
+    },
   },
 };
 

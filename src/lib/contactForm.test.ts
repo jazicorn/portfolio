@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import {
+  CONTACT_FIELD_LIMITS,
   createContactSubmission,
   extractFirstName,
   formatChannelDisplayUrl,
@@ -58,6 +59,19 @@ describe('validateContactForm', () => {
     });
 
     expect(errors.organizationUrl).toBeDefined();
+  });
+  it('rejects oversized inputs exceeding field length limits', () => {
+    const errors = validateContactForm({
+      inquiryType: 'project',
+      name: 'a'.repeat(CONTACT_FIELD_LIMITS.nameMax + 1),
+      email: 'alex@studio.example',
+      organizationUrl: 'o'.repeat(CONTACT_FIELD_LIMITS.organizationUrlMax + 1),
+      message: 'm'.repeat(CONTACT_FIELD_LIMITS.messageMax + 1),
+    });
+
+    expect(errors.name).toBeDefined();
+    expect(errors.organizationUrl).toBeDefined();
+    expect(errors.message).toBeDefined();
   });
 });
 
