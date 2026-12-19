@@ -1,0 +1,169 @@
+.stageRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.peekCard,
+.peekSpacer {
+  display: none;
+}
+
+.activePlate {
+  position: relative;
+  min-height: clamp(18rem, 48vh, 30rem);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-dark-border-strong);
+  border-radius: var(--radius-none);
+  background-color: var(--color-dark-surface-elevated);
+  overflow: clip;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-md);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.activePlate:active {
+  cursor: grabbing;
+}
+
+.gridLine1,
+.gridLine2,
+.gridLine3 {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background-color: var(--color-dark-border);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gridLine1 {
+  inset-inline-start: 25%;
+}
+
+.gridLine2 {
+  inset-inline-start: 50%;
+}
+
+.gridLine3 {
+  inset-inline-start: 75%;
+}
+
+.wavefield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.waveLayer {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wave1 {
+  inset-block-start: 26%;
+}
+
+.wave2 {
+  inset-block-start: 31%;
+}
+
+.wave3 {
+  inset-block-start: 36%;
+}
+
+.wave4 {
+  inset-block-start: 41%;
+}
+
+.wave5 {
+  inset-block-start: 46%;
+}
+
+.wave6 {
+  inset-block-start: 51%;
+}
+
+.wave7 {
+  inset-block-start: 56%;
+}
+
+.wave8 {
+  inset-block-start: 61%;
+}
+
+.plateTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.plateTag {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-dark-ink-muted);
+}
+
+.dragBadge {
+  padding: 0.4375rem 0.9375rem;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-strong);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+}
+
+.plateSummary {
+  position: relative;
+  z-index: 1;
+  max-width: 52ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-dark-ink-secondary);
+}
+
+@media (min-width: 64rem) {
+  .stageRow {
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 61.25rem) minmax(7rem, 1fr);
+  }
+
+  .peekCard {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-md);
+    border: 1px solid var(--color-dark-border);
+    border-radius: var(--radius-none);
+    background-color: var(--color-dark-surface-panel);
+    color: var(--color-dark-ink-muted);
+    text-align: start;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .peekCard:hover {
+    border-color: var(--color-dark-ink-muted);
+    color: var(--color-dark-ink);
+  }
+
+  .peekSpacer {
+    display: block;
+  }
+
+  .peekLabel {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-mono);
+  }
+}

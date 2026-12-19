@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "dev:cf": "CF_DEV=1 vp dev",
     "build": "vp build",
     "check": "vp check",
     "lint": "vp lint",

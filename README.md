@@ -74,8 +74,9 @@ pnpm run dev
 
 | Command                    | Description                                                       |
 | -------------------------- | ----------------------------------------------------------------- |
-| `pnpm run dev`             | Start the local Vite+ development server (`vp dev`).              |
-| `pnpm run build`           | Build and prerender the production bundle (`vp build`).           |
+| `pnpm run dev`             | Start the local Vite+ Node.js development server (`vp dev`).      |
+| `pnpm run dev:cf`          | Start the local dev server inside the Cloudflare Workers runtime. |
+| `pnpm run build`           | Build and prerender the Cloudflare Workers bundle (`vp build`).   |
 | `pnpm run check`           | Run formatting, type-aware linting, and type checks (`vp check`). |
 | `pnpm run lint`            | Run Oxlint with type-aware checks (`vp lint`).                    |
 | `pnpm run format`          | Format repository files with Oxfmt (`vp fmt`).                    |

@@ -52,7 +52,7 @@ This document is the project-specific visual source of truth for **`jazicorn.dev
 | Route             | Token                 | Value     | Supporting Rule Token                  |
 | ----------------- | --------------------- | --------- | -------------------------------------- |
 | Home              | `--color-wash-sakura` | `#FBF0F4` | `--color-wash-sakura-rule` (`#EAD8DF`) |
-| Work / Case Study | `--color-wash-sky`    | `#EEF5FB` | `--color-border`                       |
+| Work / Case Study | `--color-wash-sky`    | `#EEF5FB` | `--color-wash-sky-rule` (`#D6E3EE`)    |
 | About / Info      | `--color-wash-butter` | `#FCF6E6` | `--color-border`                       |
 | Contact           | `--color-wash-lilac`  | `#F2EDFA` | `--color-border`                       |
 

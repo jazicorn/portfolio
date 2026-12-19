@@ -34,11 +34,22 @@ export const SITE_ASSETS = {
   accentLivePulse: '/icons/accent-live-pulse.svg',
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',
+  accentApertureRing: '/icons/accent-aperture-ring.svg',
   accentArrowNe: '/icons/accent-arrow-ne.svg',
   accentCornerTl: '/icons/accent-corner-tl.svg',
   accentCornerTr: '/icons/accent-corner-tr.svg',
   accentCornerBl: '/icons/accent-corner-bl.svg',
   accentCornerBr: '/icons/accent-corner-br.svg',
+  sliderWaves: [
+    '/icons/slider-wave-01.svg',
+    '/icons/slider-wave-02.svg',
+    '/icons/slider-wave-03.svg',
+    '/icons/slider-wave-04.svg',
+    '/icons/slider-wave-05.svg',
+    '/icons/slider-wave-06.svg',
+    '/icons/slider-wave-07.svg',
+    '/icons/slider-wave-08.svg',
+  ],
 } as const;
 
 /**

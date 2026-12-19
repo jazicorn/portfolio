@@ -1,0 +1,109 @@
+.band {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-wash-sky);
+  border-block-start: 1px solid var(--color-wash-sky-rule);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter-inline) var(--space-3xl);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+
+.headlineRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-cta);
+  line-height: var(--leading-display);
+  letter-spacing: -0.032em;
+  color: var(--color-ink-strong);
+}
+
+.headlineLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.headlineLink:hover {
+  text-decoration: underline;
+}
+
+.serifAccent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(1em * var(--serif-accent-scale));
+  letter-spacing: var(--tracking-serif-accent);
+}
+
+.arrowAccent {
+  flex-shrink: 0;
+  display: none;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.secondaryLink {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-strong);
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  text-decoration: underline;
+}
+
+.peekingMascot {
+  position: absolute;
+  inset-block-end: -0.9375rem;
+  inset-inline-end: var(--gutter-inline);
+  width: clamp(7.5rem, 14vw, 11.25rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .arrowAccent {
+    display: block;
+  }
+}

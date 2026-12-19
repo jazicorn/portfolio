@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import {
   OVERLAY_NAV_ITEMS,
   SITE_ASSETS,
@@ -10,9 +10,8 @@ import {
 } from '../config/site';
 import { formatWorkCountLabel } from '../lib/navigation';
 import { useEasternTime } from '../lib/useEasternTime';
+import { useOverlayDialog } from '../lib/useOverlayDialog';
 import styles from './NavigationOverlay.module.css';
-
-const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export interface NavigationOverlayProps {
   readonly id: string;
@@ -38,7 +37,13 @@ export function NavigationOverlay({
   const [activeIndex, setActiveIndex] = useState(0);
   const easternTime = useEasternTime();
 
-  useOverlayDialogEffects({ isOpen, dialogRef, closeButtonRef, returnFocusRef, onClose });
+  useOverlayDialog({
+    isOpen,
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+    returnFocusRef,
+    onClose,
+  });
 
   if (!isOpen) {
     return null;
@@ -141,73 +146,4 @@ export function NavigationOverlay({
       </div>
     </div>
   );
-}
-
-interface OverlayDialogEffectsOptions {
-  readonly isOpen: boolean;
-  readonly dialogRef: RefObject<HTMLDivElement | null>;
-  readonly closeButtonRef: RefObject<HTMLButtonElement | null>;
-  readonly returnFocusRef: RefObject<HTMLElement | null>;
-  readonly onClose: () => void;
-}
-
-function useOverlayDialogEffects({
-  isOpen,
-  dialogRef,
-  closeButtonRef,
-  returnFocusRef,
-  onClose,
-}: OverlayDialogEffectsOptions): void {
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key === 'Tab' && dialogRef.current) {
-        trapDialogFocus(event, dialogRef.current);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleKeyDown);
-      returnFocusRef.current?.focus();
-    };
-  }, [isOpen, dialogRef, closeButtonRef, returnFocusRef, onClose]);
-}
-
-function trapDialogFocus(event: KeyboardEvent, container: HTMLElement): void {
-  const focusables = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
-
-  if (focusables.length === 0) {
-    return;
-  }
-
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-
-  if (!first || !last) {
-    return;
-  }
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
 }
