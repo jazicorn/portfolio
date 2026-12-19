@@ -1,13 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ROUTES } from '../config/site';
+import { useState } from 'react';
+import { ContactConfirmation } from '../components/contact/ContactConfirmation';
+import { ContactDetailsColumn } from '../components/contact/ContactDetailsColumn';
+import { ContactForm } from '../components/contact/ContactForm';
+import { ContactStatusRail } from '../components/contact/ContactStatusRail';
+import styles from '../components/contact/ContactWorkspace.module.css';
+import { ROUTES, SITE_ASSETS } from '../config/site';
+import type { ContactSubmission } from '../lib/contactForm';
 import { buildPageHead } from '../lib/seo';
-import styles from './contact.module.css';
 
 export const Route = createFileRoute('/contact')({
   head: () => {
     const head = buildPageHead({
       title: 'Contact',
-      description: 'Ways to get in touch with Jasmine Anderson (Jazicorn).',
+      description: 'Direct contact channels and inquiry form for Jasmine Anderson (Jazicorn).',
       pathname: ROUTES.contact,
     });
 
@@ -20,14 +26,55 @@ export const Route = createFileRoute('/contact')({
 });
 
 function ContactPage() {
+  const [submission, setSubmission] = useState<ContactSubmission | null>(null);
+
+  if (submission) {
+    return <ContactConfirmation onReset={() => setSubmission(null)} submission={submission} />;
+  }
+
   return (
-    <section aria-labelledby="contact-heading" className={styles.section}>
-      <h1 className={styles.heading} id="contact-heading">
-        Contact
-      </h1>
-      <p className={styles.body}>
-        Direct contact channels and links will be published here once finalized.
-      </p>
+    <section aria-labelledby="contact-heading" className={styles.workspace}>
+      <ContactStatusRail />
+
+      <div aria-hidden="true" className={styles.swatchStrip}>
+        <span className={styles.swatchSakura} />
+        <span className={styles.swatchButter} />
+        <span className={styles.swatchSky} />
+        <span className={styles.swatchLilac} />
+      </div>
+
+      <div aria-hidden="true" className={styles.splitMask}>
+        <span className={styles.rightPane} />
+        <span className={styles.horizonRule} />
+        <span className={styles.intersectionCross} />
+        <span className={styles.desktopSwatch}>
+          <span className={styles.swatchSakura} />
+          <span className={styles.swatchButter} />
+          <span className={styles.swatchSky} />
+          <span className={styles.swatchLilac} />
+        </span>
+      </div>
+
+      <div className={styles.inner}>
+        <div aria-hidden="true" className={styles.crosshairRow}>
+          <span className={styles.crosshair} />
+          <span className={styles.crosshair} />
+        </div>
+
+        <div className={styles.grid}>
+          <ContactDetailsColumn />
+          <ContactForm onSubmitSuccess={setSubmission} />
+        </div>
+      </div>
+
+      <img
+        alt=""
+        className={styles.peekingMascot}
+        decoding="async"
+        height={180}
+        src={SITE_ASSETS.mascotPeekingFooter}
+        width={180}
+      />
     </section>
   );
 }

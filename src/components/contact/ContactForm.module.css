@@ -1,0 +1,202 @@
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--space-sm);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.optionButton,
+.optionButtonActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-none);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.optionButton {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-secondary);
+  font-weight: 400;
+}
+
+.optionButton:hover {
+  border-color: var(--color-ink-strong);
+  color: var(--color-ink-strong);
+}
+
+.optionButtonActive {
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-surface);
+  color: var(--color-dark-ink);
+  font-weight: 600;
+}
+
+.optionDot {
+  color: var(--color-ink-muted);
+}
+
+.optionDotActive {
+  color: var(--color-signal-dark);
+}
+
+.fieldBlock,
+.fieldBlockError {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.75rem 0 1rem;
+  border-block-end: 1px solid var(--color-border-strong);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    padding-inline var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.fieldBlock:focus-within,
+.fieldBlockError:focus-within {
+  background-color: var(--color-wash-lilac);
+  padding-inline: 1rem;
+  border-block-end: 1.5px solid var(--color-ink-strong);
+}
+
+.fieldBlockError {
+  border-block-end-color: var(--color-signal-light);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+}
+
+.fieldBlock:focus-within .label,
+.fieldBlockError:focus-within .label {
+  color: var(--color-ink-strong);
+}
+
+.focusBadge {
+  opacity: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-muted);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.fieldBlock:focus-within .focusBadge,
+.fieldBlockError:focus-within .focusBadge {
+  opacity: 1;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.006em;
+  color: var(--color-ink-strong);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  font-weight: 400;
+  color: var(--color-ink-muted);
+  opacity: 0.72;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.errorText {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-signal-light);
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block-start: var(--space-xs);
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 2rem;
+  border: 0;
+  border-radius: var(--radius-none);
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.submitButton:hover {
+  opacity: 0.88;
+}
+
+.submitMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted);
+}

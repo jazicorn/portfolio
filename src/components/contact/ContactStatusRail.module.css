@@ -1,0 +1,42 @@
+.rail {
+  background-color: var(--color-wash-lilac);
+  border-block: 1px solid var(--color-border);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--gutter-inline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.muted {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-muted);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-strong);
+}
+
+.signalDot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background-color: var(--color-signal-light);
+  flex-shrink: 0;
+}
