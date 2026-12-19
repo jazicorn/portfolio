@@ -4,14 +4,18 @@
 
 .control {
   position: absolute;
-  inset-block-end: var(--space-sm);
-  inset-inline-end: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
+  z-index: 2;
+  inset-block-end: var(--space-2xs);
+  inset-inline-end: var(--space-2xs);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-strong);
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-weight: 500;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
   cursor: pointer;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }

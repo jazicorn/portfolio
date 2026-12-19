@@ -8,6 +8,7 @@ const DEFAULT_PLAY_LABEL = 'Play animation';
 
 export interface StageRenderProps {
   readonly isPlaying: boolean;
+  readonly reportError: () => void;
 }
 
 export interface WebGLStageBoundaryProps {
@@ -39,7 +40,7 @@ export function WebGLStageBoundary({
       {playback.mode === 'interactive' ? (
         <StageErrorBoundary fallback={staticFallback} onError={reportError}>
           <Suspense fallback={staticFallback}>
-            {renderStage({ isPlaying: playback.isPlaying })}
+            {renderStage({ isPlaying: playback.isPlaying, reportError })}
           </Suspense>
         </StageErrorBoundary>
       ) : (

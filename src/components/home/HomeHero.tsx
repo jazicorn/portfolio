@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState } from 'react';
 import { SITE_ASSETS } from '../../config/site';
 import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useReducedMotion } from '../../motion/useReducedMotion';
 import { WebGLStageBoundary } from '../motion/WebGLStageBoundary';
 import styles from './HomeHero.module.css';
+
+const LazyHeroMascotStage = lazy(() => import('./HeroMascotStage'));
 
 interface PointerCoordinates {
   readonly x: number;
@@ -87,7 +89,15 @@ export function HomeHero() {
             label="Jazicorn 3D living mascot stage"
             pauseLabel="[ || PAUSE ]"
             playLabel="[ ▶ PLAY ]"
-            renderStage={() => mascotVisual}
+            renderStage={({ isPlaying, reportError }) => (
+              <LazyHeroMascotStage
+                isPlaying={isPlaying}
+                onError={reportError}
+                pointerX={pointer.x}
+                pointerY={pointer.y}
+                staticFallback={mascotVisual}
+              />
+            )}
             staticFallback={mascotVisual}
           />
         </div>
