@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
+import { PROFILE_DETAILS } from '../../content/profile.data';
 import styles from './HomeAboutTeaser.module.css';
 
 /**
@@ -35,7 +36,14 @@ export function HomeAboutTeaser() {
           </div>
 
           <ul className={styles.telemetryStrip}>
-            <li>{`LOCATION — ${SITE_CONTACT.location}`}</li>
+            {PROFILE_DETAILS.currently ? (
+              <li>{`CURRENTLY — ${PROFILE_DETAILS.currently}`}</li>
+            ) : (
+              <li>{`LOCATION — ${SITE_CONTACT.location}`}</li>
+            )}
+            {PROFILE_DETAILS.nowPlaying ? (
+              <li>{`NOW PLAYING — ${PROFILE_DETAILS.nowPlaying}`}</li>
+            ) : null}
             <li>{`STATUS — ${SITE_CONTACT.availability}`}</li>
           </ul>
         </div>

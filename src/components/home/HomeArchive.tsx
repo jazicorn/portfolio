@@ -14,7 +14,9 @@ export interface HomeArchiveProps {
  * and keyboard-accessible disclosure buttons.
  */
 export function HomeArchive({ projects }: HomeArchiveProps) {
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(
+    () => projects[1]?.slug ?? projects[0]?.slug ?? null,
+  );
 
   return (
     <section aria-labelledby="archive-heading" className={styles.section} id="archive">

@@ -6,13 +6,13 @@ import { HomeHero } from '../components/home/HomeHero';
 import { HomeManifesto } from '../components/home/HomeManifesto';
 import { HomeSelectedWorks } from '../components/home/HomeSelectedWorks';
 import { ROUTES } from '../config/site';
-import { getFeaturedProjects, listProjects } from '../content/projects';
+import { getArchiveProjects, getFeaturedProjects } from '../content/projects';
 import { buildPageHead } from '../lib/seo';
 
 export const Route = createFileRoute('/')({
   loader: () => ({
     featuredProjects: getFeaturedProjects(),
-    allProjects: listProjects(),
+    archiveProjects: getArchiveProjects(),
   }),
   head: () => {
     const head = buildPageHead({ pathname: ROUTES.home });
@@ -26,7 +26,7 @@ export const Route = createFileRoute('/')({
 });
 
 function HomePage() {
-  const { featuredProjects, allProjects } = Route.useLoaderData();
+  const { featuredProjects, archiveProjects } = Route.useLoaderData();
 
   return (
     <>
@@ -34,7 +34,7 @@ function HomePage() {
       <HomeManifesto />
       <HomeSelectedWorks projects={featuredProjects} />
       <HomeAboutTeaser />
-      <HomeArchive projects={allProjects} />
+      <HomeArchive projects={archiveProjects} />
       <HomeContactCta />
     </>
   );

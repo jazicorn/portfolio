@@ -62,6 +62,15 @@ export function getFeaturedProjects(
 }
 
 /**
+ * Returns published non-featured archive projects in deterministic display order.
+ */
+export function getArchiveProjects(
+  entries: readonly ProjectEntry[] = PROJECTS,
+): readonly ProjectEntry[] {
+  return listProjects(entries).filter((entry) => !entry.featured);
+}
+
+/**
  * Finds a single published project by normalized slug, returning undefined when absent.
  */
 export function findProjectBySlug(

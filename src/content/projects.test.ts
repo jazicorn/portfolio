@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import {
   findProjectBySlug,
+  getArchiveProjects,
   getFeaturedProjects,
   isSafeProjectHref,
   listProjects,
@@ -82,6 +83,30 @@ describe('getFeaturedProjects', () => {
     const result = getFeaturedProjects([regularPublished, featuredDraft, featuredPublished]);
 
     expect(result.map((project) => project.slug)).toEqual(['featured-live']);
+  });
+});
+
+describe('getArchiveProjects', () => {
+  it('returns only published non-featured entries in display order', () => {
+    const featuredPublished = createFixtureProject({
+      slug: 'featured-live',
+      featured: true,
+      status: 'published',
+    });
+    const archiveDraft = createFixtureProject({
+      slug: 'archive-draft',
+      featured: false,
+      status: 'draft',
+    });
+    const archivePublished = createFixtureProject({
+      slug: 'archive-live',
+      featured: false,
+      status: 'published',
+    });
+
+    const result = getArchiveProjects([featuredPublished, archiveDraft, archivePublished]);
+
+    expect(result.map((project) => project.slug)).toEqual(['archive-live']);
   });
 });
 
