@@ -1,5 +1,5 @@
 import { PROJECTS } from './projects.data';
-import type { ProjectEntry, ProjectLink, ProjectValidationIssue } from './types';
+import type { ProjectEntry, ProjectFigure, ProjectLink, ProjectValidationIssue } from './types';
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MIN_PROJECT_YEAR = 2000;
@@ -150,6 +150,7 @@ function validateProjectEntry(
     ...validateRequiredFields(entry, index),
     ...validateProjectYear(entry.year, index, entry.slug),
     ...validateProjectLinks(entry.links, index, entry.slug),
+    ...validateProjectFigures(entry, index),
   ];
 }
 
@@ -245,6 +246,48 @@ function validateProjectLinks(
   }
 
   return issues;
+}
+
+function validateProjectFigures(
+  entry: ProjectEntry,
+  index: number,
+): readonly ProjectValidationIssue[] {
+  const issues: ProjectValidationIssue[] = [];
+
+  if (entry.heroMedia) {
+    issues.push(...validateFigureSrc(entry.heroMedia, index, entry.slug, 'heroMedia.src'));
+  }
+
+  if (entry.gallery) {
+    for (let figureIndex = 0; figureIndex < entry.gallery.length; figureIndex += 1) {
+      const figure = entry.gallery[figureIndex];
+
+      if (figure) {
+        issues.push(...validateFigureSrc(figure, index, entry.slug, `gallery[${figureIndex}].src`));
+      }
+    }
+  }
+
+  return issues;
+}
+
+function validateFigureSrc(
+  figure: ProjectFigure,
+  index: number,
+  slug: string,
+  field: string,
+): readonly ProjectValidationIssue[] {
+  if (figure.src === undefined) {
+    return [];
+  }
+
+  if (isSafeProjectHref(figure.src)) {
+    return [];
+  }
+
+  return [
+    createIssue(index, slug, field, 'Figure src must be an https:// URL or root-relative path.'),
+  ];
 }
 
 function createIssue(

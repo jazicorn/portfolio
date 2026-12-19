@@ -35,6 +35,7 @@ export const SITE_ASSETS = {
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',
   accentApertureRing: '/icons/accent-aperture-ring.svg',
+  accentApertureRingDark: '/icons/accent-aperture-ring-dark.svg',
   accentArrowNe: '/icons/accent-arrow-ne.svg',
   accentCornerTl: '/icons/accent-corner-tl.svg',
   accentCornerTr: '/icons/accent-corner-tr.svg',

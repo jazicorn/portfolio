@@ -1,19 +1,23 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router';
-import { ROUTES, getProjectPath } from '../../config/site';
-import { findProjectBySlug } from '../../content/projects';
-import type { ProjectLink } from '../../content/types';
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { CaseStudyArchitecture } from '../../components/case-study/CaseStudyArchitecture';
+import { CaseStudyGallery } from '../../components/case-study/CaseStudyGallery';
+import { CaseStudyHero } from '../../components/case-study/CaseStudyHero';
+import { CaseStudyNarrative } from '../../components/case-study/CaseStudyNarrative';
+import { CaseStudyNextHandoff } from '../../components/case-study/CaseStudyNextHandoff';
+import { CaseStudyOutcomes } from '../../components/case-study/CaseStudyOutcomes';
+import { getProjectPath } from '../../config/site';
+import { getCaseStudyContext } from '../../lib/caseStudy';
 import { buildPageHead } from '../../lib/seo';
-import styles from './$slug.module.css';
 
 export const Route = createFileRoute('/work/$slug')({
   loader: ({ params }) => {
-    const project = findProjectBySlug(params.slug);
+    const context = getCaseStudyContext(params.slug);
 
-    if (!project) {
+    if (!context) {
       throw notFound();
     }
 
-    return { project };
+    return context;
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -41,69 +45,16 @@ export const Route = createFileRoute('/work/$slug')({
 });
 
 function ProjectDetailPage() {
-  const { project } = Route.useLoaderData();
+  const { project, caseIndex, totalCases, nextProject, nextCaseIndex } = Route.useLoaderData();
 
   return (
-    <article aria-labelledby="project-heading" className={styles.article}>
-      <nav aria-label="Breadcrumb">
-        <Link className={styles.backLink} to={ROUTES.work}>
-          All work
-        </Link>
-      </nav>
-
-      <header className={styles.header}>
-        <p className={styles.meta}>
-          <span>{project.year}</span>
-          <span>{project.role}</span>
-        </p>
-        <h1 className={styles.heading} id="project-heading">
-          {project.title}
-        </h1>
-        <p className={styles.summary}>{project.summary}</p>
-      </header>
-
-      {project.links.length > 0 ? (
-        <ul aria-label="Project links" className={styles.linkList}>
-          {project.links.map((link) => (
-            <li key={`${link.kind}-${link.href}`}>
-              <ProjectLinkAnchor link={link} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {project.sections.map((section) => (
-        <section className={styles.bodySection} key={section.heading}>
-          <h2 className={styles.sectionHeading}>{section.heading}</h2>
-          {section.paragraphs.map((paragraph) => (
-            <p className={styles.paragraph} key={paragraph}>
-              {paragraph}
-            </p>
-          ))}
-        </section>
-      ))}
+    <article aria-labelledby="project-heading">
+      <CaseStudyHero caseIndex={caseIndex} project={project} totalCases={totalCases} />
+      <CaseStudyNarrative sections={project.sections} />
+      {project.architecture ? <CaseStudyArchitecture architecture={project.architecture} /> : null}
+      {project.gallery ? <CaseStudyGallery figures={project.gallery} /> : null}
+      {project.outcomes ? <CaseStudyOutcomes outcomes={project.outcomes} /> : null}
+      <CaseStudyNextHandoff nextCaseIndex={nextCaseIndex} nextProject={nextProject} />
     </article>
-  );
-}
-
-interface ProjectLinkAnchorProps {
-  readonly link: ProjectLink;
-}
-
-function ProjectLinkAnchor({ link }: ProjectLinkAnchorProps) {
-  const isExternal = link.href.startsWith('https://');
-
-  if (isExternal) {
-    return (
-      <a className={styles.resourceLink} href={link.href} rel="noopener noreferrer" target="_blank">
-        {link.label}
-      </a>
-    );
-  }
-
-  return (
-    <a className={styles.resourceLink} href={link.href}>
-      {link.label}
-    </a>
   );
 }

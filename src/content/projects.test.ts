@@ -174,6 +174,44 @@ describe('validateProjectCatalog', () => {
     ]);
   });
 
+  it('reports unsafe figure media sources on heroMedia and gallery items', () => {
+    const entriesWithUnsafeMedia = [
+      createFixtureProject({
+        slug: 'unsafe-media',
+        heroMedia: {
+          id: 'fig-01',
+          label: 'FIG. 01',
+          caption: 'Hero',
+          tone: 'dark',
+          src: 'javascript:alert(1)',
+        },
+        gallery: [
+          {
+            id: 'fig-02',
+            label: 'FIG. 02',
+            caption: 'Detail',
+            tone: 'light',
+            src: '/images/valid-detail.jpg',
+          },
+          {
+            id: 'fig-03',
+            label: 'FIG. 03',
+            caption: 'Broken',
+            tone: 'dark',
+            src: 'http://insecure.example/image.png',
+          },
+        ],
+      }),
+    ];
+
+    const issues = validateProjectCatalog(entriesWithUnsafeMedia);
+
+    expect(issues.map((issue) => `${issue.index}:${issue.field}`)).toEqual([
+      '0:heroMedia.src',
+      '0:gallery[1].src',
+    ]);
+  });
+
   it('confirms the live PROJECTS source catalog has no validation issues', () => {
     expect(validateProjectCatalog(PROJECTS)).toEqual([]);
   });

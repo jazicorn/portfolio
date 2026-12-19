@@ -1,0 +1,221 @@
+.band {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-dark-surface);
+  color: var(--color-dark-ink);
+}
+
+.viewfinderMask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.axisHorizontal {
+  position: absolute;
+  inset-block-start: 52%;
+  inset-inline: 0;
+  height: 1px;
+  background-color: var(--color-dark-border);
+  opacity: 0.6;
+}
+
+.axisVertical {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 68%;
+  width: 1px;
+  background-color: var(--color-dark-border);
+  opacity: 0.6;
+}
+
+.reticleBox {
+  display: none;
+}
+
+.rulerTop {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline: var(--gutter-inline);
+  height: 0.5rem;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-dark-border-strong) 0 1px,
+    transparent 1px 1.5rem
+  );
+  opacity: 0.7;
+}
+
+.rulerLeft {
+  display: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter-inline);
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  color: var(--color-dark-ink);
+}
+
+.subtitleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-dark-ink-muted);
+}
+
+.stageRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.stageCard,
+.stageCardActive {
+  padding: var(--space-md);
+  border-radius: var(--radius-none);
+  background-color: var(--color-dark-surface-elevated);
+  display: grid;
+  gap: 0.625rem;
+}
+
+.stageCard {
+  border: 1px solid var(--color-dark-border);
+}
+
+.stageCardActive {
+  border: 1px solid var(--color-dark-ink-muted);
+}
+
+.stageLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-dark-ink-muted);
+}
+
+.stageTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: -0.005em;
+  color: var(--color-dark-ink);
+}
+
+.stageDescription {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--color-dark-ink-secondary);
+}
+
+.stageConnector {
+  display: none;
+}
+
+.highlightGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.highlightItem {
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--color-dark-border);
+  display: grid;
+  gap: 0.625rem;
+}
+
+.highlightTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: -0.005em;
+  color: var(--color-dark-ink);
+}
+
+.highlightDescription {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-dark-ink-muted);
+}
+
+@media (min-width: 64rem) {
+  .reticleBox {
+    display: block;
+    position: absolute;
+    inset-block-start: calc(52% - 8.125rem);
+    inset-inline-start: calc(68% - 8.125rem);
+    width: 16.25rem;
+    height: 16.25rem;
+    border: 1px solid var(--color-dark-border-strong);
+    background-color: var(--color-dark-surface-elevated);
+    opacity: 0.45;
+  }
+
+  .rulerLeft {
+    display: block;
+    position: absolute;
+    inset-block: var(--space-xl);
+    inset-inline-start: 0.875rem;
+    width: 0.5rem;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--color-dark-border-strong) 0 1px,
+      transparent 1px 1.5rem
+    );
+    opacity: 0.7;
+  }
+
+  .stageRow {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+
+  .stageCard,
+  .stageCardActive {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .stageConnector {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    color: var(--color-dark-ink-muted);
+  }
+}
