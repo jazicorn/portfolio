@@ -39,8 +39,8 @@
     --color-dark-focus: #ffffff;
 
     /* Route Whisper Surface Washes (1 per route: Home, Work/Case, About/Info, Contact) */
-    --color-wash-sakura: #fbf0f4;
-    --color-wash-sakura-rule: #ead8df;
+    --color-wash-sakura: #fbf2f9;
+    --color-wash-sakura-rule: #eae0e8;
     --color-wash-sky: #eef5fb;
     --color-wash-sky-rule: #d6e3ee;
     --color-wash-butter: #fcf6e6;
@@ -48,11 +48,11 @@
     --color-wash-lilac: #f2edfa;
 
     /* Micro-Signal Dots (6-8px status & active nav dots only; always paired with text) */
-    --color-signal-light: #b8326a;
-    --color-signal-dark: #f4a8c7;
+    --color-signal-light: #a8297a;
+    --color-signal-dark: #f5b5e2;
 
     /* Decorative Mascot Swatch Accents (micro-swatch bar only) */
-    --color-swatch-sakura: #f4c2d7;
+    --color-swatch-sakura: #f5cbe9;
     --color-swatch-butter: #f5e1a4;
     --color-swatch-sky: #bbd8f2;
     --color-swatch-lilac: #d4c5ee;

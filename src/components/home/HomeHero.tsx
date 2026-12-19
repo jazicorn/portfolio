@@ -1,5 +1,5 @@
 import { lazy, useEffect, useState } from 'react';
-import { SITE_ASSETS } from '../../config/site';
+import { HERO_MASCOT_MODEL, SITE_ASSETS } from '../../config/site';
 import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useReducedMotion } from '../../motion/useReducedMotion';
@@ -22,6 +22,7 @@ export function HomeHero() {
   const prefersReducedMotion = useReducedMotion();
   const pointer = usePointerCoordinates(!prefersReducedMotion);
 
+  const mascotModelUrl = HERO_MASCOT_MODEL.url;
   const mascotVisual = (
     <img
       alt="Jazicorn Option B vinyl mascot standing in silver streetwear"
@@ -85,22 +86,27 @@ export function HomeHero() {
             width={14}
           />
 
-          <WebGLStageBoundary
-            className={styles.stageBoundary}
-            label="Jazicorn 3D living mascot stage"
-            pauseLabel="[ || PAUSE ]"
-            playLabel="[ ▶ PLAY ]"
-            renderStage={({ isPlaying, reportError }) => (
-              <LazyHeroMascotStage
-                isPlaying={isPlaying}
-                onError={reportError}
-                pointerX={pointer.x}
-                pointerY={pointer.y}
-                staticFallback={mascotVisual}
-              />
-            )}
-            staticFallback={mascotVisual}
-          />
+          {mascotModelUrl ? (
+            <WebGLStageBoundary
+              className={styles.stageBoundary}
+              label="Jazicorn 3D living mascot stage"
+              pauseLabel="[ || PAUSE ]"
+              playLabel="[ ▶ PLAY ]"
+              renderStage={({ isPlaying, reportError }) => (
+                <LazyHeroMascotStage
+                  isPlaying={isPlaying}
+                  modelUrl={mascotModelUrl}
+                  onError={reportError}
+                  pointerX={pointer.x}
+                  pointerY={pointer.y}
+                  staticFallback={mascotVisual}
+                />
+              )}
+              staticFallback={mascotVisual}
+            />
+          ) : (
+            <div className={styles.stageBoundary}>{mascotVisual}</div>
+          )}
         </div>
 
         <p className={styles.intro}>

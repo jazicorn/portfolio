@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vite-plus/test';
 import {
+  HERO_EXPRESSION_SEQUENCE,
   HERO_STAGE_CONFIG,
-  computeBreathOffset,
+  computeModelFitTransform,
   computeTargetTilt,
   dampValue,
+  getHeroExpressionCycleDuration,
   normalizePointerToStage,
+  resolveActiveSequenceStep,
+  resolveMascotClipMap,
 } from './heroStageMath';
 
 describe('normalizePointerToStage', () => {
@@ -22,10 +26,10 @@ describe('normalizePointerToStage', () => {
 });
 
 describe('computeTargetTilt', () => {
-  it('scales tilt angles symmetrically within maxTiltRad', () => {
+  it('scales grounded 3D pitch/yaw tilt angles within maxTiltRad', () => {
     const tilt = computeTargetTilt({ x: 0.5, y: -1 }, 0.2);
 
-    expect(tilt.rotationX).toBeCloseTo(0.2);
+    expect(tilt.rotationX).toBeCloseTo(0.1);
     expect(tilt.rotationY).toBeCloseTo(0.1);
   });
 });
@@ -49,13 +53,72 @@ describe('dampValue', () => {
   });
 });
 
-describe('computeBreathOffset', () => {
-  it('stays strictly bounded within [-amplitude, amplitude]', () => {
-    const peak = computeBreathOffset(Math.PI / 2, 0.05, 1);
-    const trough = computeBreathOffset((3 * Math.PI) / 2, 0.05, 1);
+describe('resolveActiveSequenceStep', () => {
+  it('follows the exact rest -> listening -> rest -> dancing -> rest -> mirror sequence', () => {
+    expect(HERO_EXPRESSION_SEQUENCE.map((step) => step.expression)).toEqual([
+      'rest',
+      'listening',
+      'rest',
+      'dancing',
+      'rest',
+      'mirror',
+    ]);
+  });
 
-    expect(peak).toBeCloseTo(0.05);
-    expect(trough).toBeCloseTo(-0.05);
-    expect(computeBreathOffset(Number.NaN, 0.05, 1)).toBe(0);
+  it('advances through every step in order and wraps cleanly at cycle boundaries', () => {
+    const totalCycle = getHeroExpressionCycleDuration();
+
+    expect(resolveActiveSequenceStep(0)).toEqual({ stepIndex: 0, expression: 'rest' });
+    expect(resolveActiveSequenceStep(3.0)).toEqual({ stepIndex: 1, expression: 'listening' });
+    expect(resolveActiveSequenceStep(7.0)).toEqual({ stepIndex: 2, expression: 'rest' });
+    expect(resolveActiveSequenceStep(9.5)).toEqual({ stepIndex: 3, expression: 'dancing' });
+    expect(resolveActiveSequenceStep(14.0)).toEqual({ stepIndex: 4, expression: 'rest' });
+    expect(resolveActiveSequenceStep(16.0)).toEqual({ stepIndex: 5, expression: 'mirror' });
+    expect(resolveActiveSequenceStep(totalCycle + 0.1)).toEqual({
+      stepIndex: 0,
+      expression: 'rest',
+    });
+    expect(resolveActiveSequenceStep(Number.NaN)).toEqual({ stepIndex: 0, expression: 'rest' });
+  });
+});
+
+describe('resolveMascotClipMap', () => {
+  it('matches canonical and Blender/Mixamo clip names case-insensitively', () => {
+    expect(resolveMascotClipMap(['Rest', 'Listening', 'Dancing', 'Mirror'])).toEqual({
+      rest: 'Rest',
+      listening: 'Listening',
+      dancing: 'Dancing',
+      mirror: 'Mirror',
+    });
+
+    expect(
+      resolveMascotClipMap([
+        'Armature|Idle_Standing',
+        'Armature|Headphones_Vibing',
+        'Armature|Mid-Groove_Step',
+        'Armature|Looking_In_Mirror',
+      ]),
+    ).toEqual({
+      rest: 'Armature|Idle_Standing',
+      listening: 'Armature|Headphones_Vibing',
+      dancing: 'Armature|Mid-Groove_Step',
+      mirror: 'Armature|Looking_In_Mirror',
+    });
+  });
+});
+
+describe('computeModelFitTransform', () => {
+  it('scales and centers a bounding box to targetHeight without floating', () => {
+    const fit = computeModelFitTransform({ x: 2, y: 4, z: 2 }, { x: 0, y: 2, z: 0 }, 2);
+
+    expect(fit.scale).toBeCloseTo(0.5);
+    expect(fit.offset).toEqual({ x: 0, y: -1, z: 0 });
+  });
+
+  it('returns identity transform safely for degenerate bounds', () => {
+    expect(computeModelFitTransform({ x: 0, y: 0, z: 0 }, { x: 1, y: 1, z: 1 }, 2)).toEqual({
+      scale: 1,
+      offset: { x: 0, y: 0, z: 0 },
+    });
   });
 });

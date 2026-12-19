@@ -51,7 +51,7 @@ This document is the project-specific visual source of truth for **`jazicorn.dev
 
 | Route             | Token                 | Value     | Supporting Rule Token                  |
 | ----------------- | --------------------- | --------- | -------------------------------------- |
-| Home              | `--color-wash-sakura` | `#FBF0F4` | `--color-wash-sakura-rule` (`#EAD8DF`) |
+| Home              | `--color-wash-sakura` | `#FBF2F9` | `--color-wash-sakura-rule` (`#EAE0E8`) |
 | Work / Case Study | `--color-wash-sky`    | `#EEF5FB` | `--color-wash-sky-rule` (`#D6E3EE`)    |
 | About / Info      | `--color-wash-butter` | `#FCF6E6` | `--color-wash-butter-rule` (`#EAE0C5`) |
 | Contact           | `--color-wash-lilac`  | `#F2EDFA` | `--color-border`                       |
@@ -59,10 +59,10 @@ This document is the project-specific visual source of truth for **`jazicorn.dev
 ### Micro-Signal Dots & Decorative Swatches
 
 - **Micro-Signal Dots (6–8px status & active navigation indicators only, always paired with text):**
-  - `--color-signal-light`: `#B8326A` (light grounds)
-  - `--color-signal-dark`: `#F4A8C7` (dark grounds)
+  - `--color-signal-light`: `#A8297A` (light grounds)
+  - `--color-signal-dark`: `#F5B5E2` (dark grounds)
 - **Mascot Swatch Accents (decorative micro-swatch bar only; never for text or sole state cues):**
-  - `--color-swatch-sakura` (`#F4C2D7`), `--color-swatch-butter` (`#F5E1A4`), `--color-swatch-sky` (`#BBD8F2`), `--color-swatch-lilac` (`#D4C5EE`).
+  - `--color-swatch-sakura` (`#F5CBE9`), `--color-swatch-butter` (`#F5E1A4`), `--color-swatch-sky` (`#BBD8F2`), `--color-swatch-lilac` (`#D4C5EE`).
 
 ---
 
@@ -77,16 +77,16 @@ All semantic text and signal pairings were computed using the WCAG 2.x relative-
 | Secondary ink on Canvas              | `#52525B`  | `#FFFFFF`  | `7.73:1`  | Pass AA |
 | Muted ink on Canvas                  | `#636068`  | `#FFFFFF`  | `6.17:1`  | Pass AA |
 | Muted ink on Studio Gray             | `#636068`  | `#F5F4F2`  | `5.61:1`  | Pass AA |
-| Muted ink on Sakura Wash             | `#636068`  | `#FBF0F4`  | `5.54:1`  | Pass AA |
+| Muted ink on Sakura Wash             | `#636068`  | `#FBF2F9`  | `5.63:1`  | Pass AA |
 | Muted ink on Butter Wash             | `#636068`  | `#FCF6E6`  | `5.72:1`  | Pass AA |
 | Muted ink on Powder Sky Wash         | `#636068`  | `#EEF5FB`  | `5.61:1`  | Pass AA |
 | Muted ink on Lilac Mist Wash         | `#636068`  | `#F2EDFA`  | `5.37:1`  | Pass AA |
-| Sakura Signal (Light) on Canvas      | `#B8326A`  | `#FFFFFF`  | `5.67:1`  | Pass AA |
-| Sakura Signal (Light) on Sakura Wash | `#B8326A`  | `#FBF0F4`  | `5.10:1`  | Pass AA |
+| Sakura Signal (Light) on Canvas      | `#A8297A`  | `#FFFFFF`  | `6.44:1`  | Pass AA |
+| Sakura Signal (Light) on Sakura Wash | `#A8297A`  | `#FBF2F9`  | `5.87:1`  | Pass AA |
 | White ink on Obsidian                | `#FFFFFF`  | `#09090B`  | `19.90:1` | Pass AA |
 | Secondary light ink on Obsidian      | `#E4E4E7`  | `#09090B`  | `15.68:1` | Pass AA |
 | Muted dark ink on Obsidian           | `#A1A1AA`  | `#09090B`  | `7.76:1`  | Pass AA |
-| Sakura Signal (Dark) on Obsidian     | `#F4A8C7`  | `#09090B`  | `10.68:1` | Pass AA |
+| Sakura Signal (Dark) on Obsidian     | `#F5B5E2`  | `#09090B`  | `11.93:1` | Pass AA |
 
 > **Intentional accessibility adjustment from Figma:** Some 10px mono footer/HUD labels in the Figma frames used `#FFFFFF66` on `#09090B` (`3.76:1`, failing 4.5:1 normal-text AA). Production code uses `--color-dark-ink-muted: #A1A1AA` (`7.76:1`) so all small uppercase monospace labels pass WCAG 2.2 AA.
 
@@ -101,3 +101,14 @@ Self-hosted via `@fontsource` in [`src/styles/fonts.css`](../src/styles/fonts.cs
 | **Display & UI Sans**      | `@fontsource-variable/dm-sans` (`opsz.css`, 400–700) | `--font-sans`  | Primary headlines, UI chrome, and body copy with `font-optical-sizing: auto`. Tight display tracking (`-0.035em`).                                                                                     |
 | **Editorial Serif Accent** | `@fontsource/instrument-serif` (`400-italic.css`)    | `--font-serif` | Scaled at `--serif-accent-scale` (`1.15×`), tracking `-0.005em`. Use sparingly: max 1 accented word per authored statement (2–3 beats/page). Do not use on section H2s, card titles, or project names. |
 | **Telemetry & Index Mono** | `@fontsource/ibm-plex-mono` (`400`, `500`, `600`)    | `--font-mono`  | Coordinates, route indices (`A—1`), metadata tags, HUD telemetry, and `[                                                                                                                               |     | PAUSE ]` controls (`--tracking-mono: 0.08em`). |
+
+---
+
+## 5. Hero 3D Mascot (`.glb`) Contract
+
+The Home Hero renders the clean static Option B standing mascot ([`mascot-standing-hero.webp`](../public/images/mascot-standing-hero.webp)) until a sculpted, rigged 3D `.glb` asset is connected in [`src/config/site.ts`](../src/config/site.ts):
+
+- **Target file path:** `public/models/jazicorn-mascot.glb` (enable by setting `HERO_MASCOT_MODEL.url` to `'/models/jazicorn-mascot.glb'`).
+- **Expected skeletal animation clips:** Case-insensitive matching automatically resolves `Rest` (`Idle`/`Standing`), `Listening` (`Headphones`/`Music`), `Dancing` (`Dance`/`Groove`), and `Mirror` (`LookingInMirror`) and loops `Rest → Listening → Rest → Dancing → Rest → Mirror` via Three.js `AnimationMixer.crossFadeTo`.
+- **Framing & orientation:** Export front-facing (`+Z`) with feet grounded on `Y = 0`; the stage auto-centers and scales the bounding box (`THREE.Box3`) without vertical bobbing or background shapes.
+- **Performance target:** Prefer uncompressed or Meshopt-compressed `.glb` with WebP textures under ~2–3 MB; `prefers-reduced-motion` and WebGL failures fall back automatically to the static Option B render.

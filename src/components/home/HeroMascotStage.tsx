@@ -1,23 +1,35 @@
-import { Canvas, useFrame, type RootState } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type RootState } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
-import { SITE_ASSETS } from '../../config/site';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
   HERO_STAGE_CONFIG,
-  computeBreathOffset,
   computeTargetTilt,
   dampValue,
   normalizePointerToStage,
+  resolveActiveSequenceStep,
   type StagePointerVector,
 } from '../../motion/heroStageMath';
 import {
-  HERO_MASCOT_FRAGMENT_SHADER,
-  HERO_MASCOT_VERTEX_SHADER,
-  HERO_SHADER_PALETTE,
-} from './heroMascotShader';
+  buildMascotAnimationActions,
+  computeGltfFitTransform,
+  crossFadeToExpression,
+  disposeGltfSceneResources,
+} from './heroMascotGltf';
 import styles from './HeroMascotStage.module.css';
 
+const BASE_STANCE_YAW_RAD = -0.32;
+
+const STUDIO_LIGHT_COLORS = {
+  ambient: '#ffffff',
+  key: '#ffffff',
+  rimSakura: '#f5cbe9',
+  rimSky: '#bbd8f2',
+} as const;
+
 export interface HeroMascotStageProps {
+  readonly modelUrl: string;
   readonly isPlaying: boolean;
   readonly pointerX: number;
   readonly pointerY: number;
@@ -26,17 +38,19 @@ export interface HeroMascotStageProps {
 }
 
 /**
- * Lazy-loaded WebGL 2 hero stage rendering the Option B vinyl mascot through
- * a pointer-reactive GLSL iridescence & aperture shader inside React Three Fiber.
+ * Lazy-loaded React Three Fiber `.glb` stage rendering the rigged Option B mascot
+ * with skeletal `AnimationMixer` crossfades (`rest -> listening -> rest -> dancing
+ * -> rest -> mirror`), neutral vinyl studio lighting, and grounded pointer reaction.
  */
 export function HeroMascotStage({
+  modelUrl,
   isPlaying,
   pointerX,
   pointerY,
   staticFallback,
   onError,
 }: HeroMascotStageProps) {
-  const texture = useMascotTexture(SITE_ASSETS.mascotStandingHero, onError);
+  const gltf = useMascotGltf(modelUrl, onError);
   const [canvasElement, setCanvasElement] = useState<HTMLCanvasElement | null>(null);
   const pointerRef = useRef<StagePointerVector>({ x: 0, y: 0 });
 
@@ -74,7 +88,7 @@ export function HeroMascotStage({
     setCanvasElement(state.gl.domElement);
   }, []);
 
-  if (!texture) {
+  if (!gltf) {
     return <>{staticFallback}</>;
   }
 
@@ -90,7 +104,20 @@ export function HeroMascotStage({
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         onCreated={handleCreated}
       >
-        <MascotShaderPlane isPlaying={isPlaying} pointerRef={pointerRef} texture={texture} />
+        <StudioEnvironment />
+        <ambientLight color={STUDIO_LIGHT_COLORS.ambient} intensity={0.95} />
+        <directionalLight color={STUDIO_LIGHT_COLORS.key} intensity={1.35} position={[3, 5, 4]} />
+        <directionalLight
+          color={STUDIO_LIGHT_COLORS.rimSakura}
+          intensity={0.55}
+          position={[-3.5, 2.5, -2]}
+        />
+        <directionalLight
+          color={STUDIO_LIGHT_COLORS.rimSky}
+          intensity={0.45}
+          position={[3.5, 1.5, -2.5]}
+        />
+        <RiggedMascotScene gltf={gltf} isPlaying={isPlaying} pointerRef={pointerRef} />
       </Canvas>
     </div>
   );
@@ -98,40 +125,64 @@ export function HeroMascotStage({
 
 export default HeroMascotStage;
 
-interface MascotShaderPlaneProps {
-  readonly isPlaying: boolean;
-  readonly pointerRef: { readonly current: StagePointerVector };
-  readonly texture: THREE.Texture;
+function StudioEnvironment() {
+  const { gl, scene } = useThree();
+
+  useEffect(() => {
+    const pmremGenerator = new THREE.PMREMGenerator(gl);
+    const roomEnvironment = new RoomEnvironment();
+    const envTarget = pmremGenerator.fromScene(roomEnvironment, 0.04);
+
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.85;
+
+    return () => {
+      scene.environment = null;
+      envTarget.dispose();
+      roomEnvironment.dispose();
+      pmremGenerator.dispose();
+    };
+  }, [gl, scene]);
+
+  return null;
 }
 
-function MascotShaderPlane({ isPlaying, pointerRef, texture }: MascotShaderPlaneProps) {
-  const meshRef = useRef<THREE.Mesh | null>(null);
+interface RiggedMascotSceneProps {
+  readonly gltf: GLTF;
+  readonly isPlaying: boolean;
+  readonly pointerRef: { readonly current: StagePointerVector };
+}
+
+function RiggedMascotScene({ gltf, isPlaying, pointerRef }: RiggedMascotSceneProps) {
+  const pivotRef = useRef<THREE.Group | null>(null);
   const elapsedRef = useRef(0);
+  const activeStepRef = useRef(-1);
+  const activeActionRef = useRef<THREE.AnimationAction | null>(null);
   const smoothedPointerRef = useRef({ x: 0, y: 0 });
 
-  const material = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        transparent: true,
-        vertexShader: HERO_MASCOT_VERTEX_SHADER,
-        fragmentShader: HERO_MASCOT_FRAGMENT_SHADER,
-        uniforms: {
-          uTexture: { value: texture },
-          uTime: { value: 0 },
-          uPointer: { value: new THREE.Vector2(0, 0) },
-          uSakura: { value: new THREE.Color(...HERO_SHADER_PALETTE.sakura) },
-          uSky: { value: new THREE.Color(...HERO_SHADER_PALETTE.sky) },
-          uLilac: { value: new THREE.Color(...HERO_SHADER_PALETTE.lilac) },
-        },
-      }),
-    [texture],
+  const fit = useMemo(() => computeGltfFitTransform(gltf.scene), [gltf.scene]);
+
+  const { mixer, actionsByExpression } = useMemo(
+    () => buildMascotAnimationActions(gltf.scene, gltf.animations),
+    [gltf.scene, gltf.animations],
   );
 
   useEffect(() => {
+    const initialAction = actionsByExpression.rest ?? Object.values(actionsByExpression)[0] ?? null;
+
+    if (initialAction) {
+      initialAction.reset().play();
+      activeActionRef.current = initialAction;
+      activeStepRef.current = 0;
+    }
+
     return () => {
-      material.dispose();
+      mixer.stopAllAction();
+      mixer.uncacheRoot(gltf.scene);
+      activeActionRef.current = null;
+      activeStepRef.current = -1;
     };
-  }, [material]);
+  }, [gltf.scene, mixer, actionsByExpression]);
 
   useFrame((_, delta) => {
     if (!isPlaying) {
@@ -140,6 +191,24 @@ function MascotShaderPlane({ isPlaying, pointerRef, texture }: MascotShaderPlane
 
     const safeDelta = Math.min(HERO_STAGE_CONFIG.maxDeltaSec, Math.max(0, delta));
     elapsedRef.current += safeDelta;
+
+    const nextStep = resolveActiveSequenceStep(elapsedRef.current);
+
+    if (nextStep.stepIndex !== activeStepRef.current) {
+      activeStepRef.current = nextStep.stepIndex;
+      activeActionRef.current = crossFadeToExpression(
+        activeActionRef.current,
+        actionsByExpression[nextStep.expression] ?? actionsByExpression.rest ?? null,
+      );
+    }
+
+    mixer.update(safeDelta);
+
+    const pivot = pivotRef.current;
+
+    if (!pivot) {
+      return;
+    }
 
     const targetPointer = pointerRef.current;
     smoothedPointerRef.current.x = dampValue(
@@ -155,81 +224,56 @@ function MascotShaderPlane({ isPlaying, pointerRef, texture }: MascotShaderPlane
       safeDelta,
     );
 
-    const timeUniform = material.uniforms.uTime;
-    const pointerUniform = material.uniforms.uPointer;
-
-    if (timeUniform) {
-      timeUniform.value = elapsedRef.current;
-    }
-
-    if (pointerUniform && pointerUniform.value instanceof THREE.Vector2) {
-      pointerUniform.value.set(smoothedPointerRef.current.x, smoothedPointerRef.current.y);
-    }
-
-    const mesh = meshRef.current;
-
-    if (!mesh) {
-      return;
-    }
-
     const targetTilt = computeTargetTilt(smoothedPointerRef.current);
-    mesh.rotation.x = dampValue(
-      mesh.rotation.x,
+    pivot.rotation.x = dampValue(
+      pivot.rotation.x,
       targetTilt.rotationX,
       HERO_STAGE_CONFIG.tiltDampLambda,
       safeDelta,
     );
-    mesh.rotation.y = dampValue(
-      mesh.rotation.y,
-      targetTilt.rotationY,
+    pivot.rotation.y = dampValue(
+      pivot.rotation.y,
+      BASE_STANCE_YAW_RAD + targetTilt.rotationY,
       HERO_STAGE_CONFIG.tiltDampLambda,
       safeDelta,
     );
-    mesh.position.y = computeBreathOffset(elapsedRef.current);
   });
 
   return (
-    <mesh material={material} ref={meshRef}>
-      <planeGeometry
-        args={[
-          HERO_STAGE_CONFIG.planeSize,
-          HERO_STAGE_CONFIG.planeSize,
-          HERO_STAGE_CONFIG.planeSegments,
-          HERO_STAGE_CONFIG.planeSegments,
-        ]}
-      />
-    </mesh>
+    <group ref={pivotRef} rotation={[0, BASE_STANCE_YAW_RAD, 0]}>
+      <group
+        position={[fit.offset.x, fit.offset.y, fit.offset.z]}
+        scale={[fit.scale, fit.scale, fit.scale]}
+      >
+        <primitive object={gltf.scene} />
+      </group>
+    </group>
   );
 }
 
-function useMascotTexture(src: string, onError: () => void): THREE.Texture | null {
-  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+function useMascotGltf(modelUrl: string, onError: () => void): GLTF | null {
+  const [gltf, setGltf] = useState<GLTF | null>(null);
 
   useEffect(() => {
     let isDisposed = false;
-    let loadedTexture: THREE.Texture | null = null;
-    const loader = new THREE.TextureLoader();
+    let loadedGltf: GLTF | null = null;
+    const loader = new GLTFLoader();
 
     loader.load(
-      src,
-      (nextTexture) => {
+      modelUrl,
+      (nextGltf) => {
         if (isDisposed) {
-          nextTexture.dispose();
+          disposeGltfSceneResources(nextGltf.scene);
           return;
         }
 
-        nextTexture.colorSpace = THREE.SRGBColorSpace;
-        nextTexture.anisotropy = 4;
-        loadedTexture = nextTexture;
-        setTexture(nextTexture);
+        loadedGltf = nextGltf;
+        setGltf(nextGltf);
       },
       undefined,
       (error) => {
         if (!isDisposed) {
-          console.error(
-            'Failed to load Hero WebGL mascot texture; falling back to static image.',
-            error,
-          );
+          console.error(`Failed to load Hero mascot .glb (${modelUrl}); falling back.`, error);
           onError();
         }
       },
@@ -237,9 +281,11 @@ function useMascotTexture(src: string, onError: () => void): THREE.Texture | nul
 
     return () => {
       isDisposed = true;
-      loadedTexture?.dispose();
+      if (loadedGltf) {
+        disposeGltfSceneResources(loadedGltf.scene);
+      }
     };
-  }, [src, onError]);
+  }, [modelUrl, onError]);
 
-  return texture;
+  return gltf;
 }
