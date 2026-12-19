@@ -4,13 +4,18 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
 import { SITE_META } from './src/config/site';
 import { getPrerenderPages } from './src/lib/prerender';
+import { shouldUseCloudflareRuntime } from './src/lib/viteRuntime';
 
 const isTest = Boolean(process.env.VITEST);
 
 // Default local `vp dev` runs on Vite's Node SSR server for fast startup;
-// enable Cloudflare Workers runtime for production builds and opt-in `CF_DEV=1`.
-export default defineConfig(({ command }) => {
-  const useCloudflare = command === 'build' || process.env.CF_DEV === '1';
+// enable Cloudflare Workers runtime for production builds, preview/prerender runs, and opt-in `CF_DEV=1`.
+export default defineConfig(({ command, isPreview }) => {
+  const useCloudflare = shouldUseCloudflareRuntime({
+    command,
+    isPreview,
+    cfDevFlag: process.env.CF_DEV,
+  });
 
   return {
     build: {
