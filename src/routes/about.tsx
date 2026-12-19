@@ -1,13 +1,25 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { InfoCapabilities } from '../components/info/InfoCapabilities';
+import { InfoClosingCta } from '../components/info/InfoClosingCta';
+import { InfoExperience } from '../components/info/InfoExperience';
+import { InfoHero } from '../components/info/InfoHero';
+import { InfoPrinciples } from '../components/info/InfoPrinciples';
 import { ROUTES } from '../config/site';
+import {
+  CAPABILITY_GROUPS,
+  EXPERIENCE_ENTRIES,
+  PROFILE_BIO,
+  PROFILE_DETAILS,
+  PROFILE_PRINCIPLES,
+} from '../content/profile.data';
 import { buildPageHead } from '../lib/seo';
-import styles from './about.module.css';
 
 export const Route = createFileRoute('/about')({
   head: () => {
     const head = buildPageHead({
-      title: 'About',
-      description: 'Background and engineering focus of Jasmine Anderson (Jazicorn).',
+      title: 'Info',
+      description:
+        'Background, engineering principles, experience, and capabilities of Jasmine Anderson (Jazicorn).',
       pathname: ROUTES.about,
     });
 
@@ -21,14 +33,12 @@ export const Route = createFileRoute('/about')({
 
 function AboutPage() {
   return (
-    <article aria-labelledby="about-heading" className={styles.article}>
-      <h1 className={styles.heading} id="about-heading">
-        About
-      </h1>
-      <p className={styles.body}>
-        Personal developer portfolio of Jasmine Anderson (Jazicorn). Background, experience, and
-        technical notes are being finalized alongside the visual system.
-      </p>
+    <article aria-labelledby="about-heading">
+      <InfoHero bioParagraphs={PROFILE_BIO} profile={PROFILE_DETAILS} />
+      <InfoPrinciples principles={PROFILE_PRINCIPLES} />
+      <InfoExperience entries={EXPERIENCE_ENTRIES} />
+      <InfoCapabilities groups={CAPABILITY_GROUPS} />
+      <InfoClosingCta />
     </article>
   );
 }

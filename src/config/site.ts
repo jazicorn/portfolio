@@ -31,11 +31,14 @@ export const SITE_ASSETS = {
   mascotStandingHero: '/images/mascot-standing-hero.jpg',
   mascotSeatedCoding: '/images/mascot-seated-coding.jpg',
   mascotPeekingFooter: '/images/mascot-peeking-footer.jpg',
+  mascotChromeHeadphones: '/images/mascot-chrome-headphones.png',
   accentLivePulse: '/icons/accent-live-pulse.svg',
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',
   accentApertureRing: '/icons/accent-aperture-ring.svg',
   accentApertureRingDark: '/icons/accent-aperture-ring-dark.svg',
+  accentTokyoTwinStar: '/icons/accent-tokyo-twin-star.svg',
+  accentEqMeter: '/icons/accent-eq-meter.svg',
   accentArrowNe: '/icons/accent-arrow-ne.svg',
   accentCornerTl: '/icons/accent-corner-tl.svg',
   accentCornerTr: '/icons/accent-corner-tr.svg',
@@ -132,9 +135,15 @@ export const OVERLAY_NAV_ITEMS: readonly OverlayNavItem[] = [
 ];
 
 /**
- * External channel links rendered in navigation and footer once verified URLs are configured.
+ * External channel links rendered in navigation and footer.
+ * Temporary Figma visual preview placeholders — replace with verified profile URLs before launch.
  */
-export const SOCIAL_LINKS: readonly SocialLink[] = [];
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { label: 'GitHub', href: 'https://github.example/jazicorn' },
+  { label: 'LinkedIn', href: 'https://linkedin.example/in/jazicorn' },
+  { label: 'Read.cv', href: 'https://read.example/jazicorn' },
+  { label: 'X', href: 'https://x.example/jazicorn' },
+];
 
 /**
  * Builds the canonical route path for an individual project detail page.
