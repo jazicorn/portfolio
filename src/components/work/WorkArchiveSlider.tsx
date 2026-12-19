@@ -80,6 +80,7 @@ export function WorkArchiveSlider({
       aria-label="Work archive slider"
       aria-modal="true"
       className={styles.overlay}
+      data-lenis-prevent=""
       ref={dialogRef}
       role="dialog"
     >

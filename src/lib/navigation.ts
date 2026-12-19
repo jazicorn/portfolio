@@ -9,6 +9,7 @@ export interface ShortcutEligibilityInput {
   readonly altKey: boolean;
   readonly ctrlKey: boolean;
   readonly metaKey: boolean;
+  readonly hasBlockingModalOpen?: boolean;
 }
 
 /**
@@ -46,6 +47,10 @@ export function getRouteFooterLabel(pathname: string): string {
  * interfering with text entry or system modifier shortcuts.
  */
 export function isShortcutEventEligible(input: ShortcutEligibilityInput): boolean {
+  if (input.hasBlockingModalOpen) {
+    return false;
+  }
+
   if (input.altKey || input.ctrlKey || input.metaKey) {
     return false;
   }

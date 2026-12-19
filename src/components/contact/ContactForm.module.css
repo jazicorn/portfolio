@@ -101,6 +101,14 @@
   border-block-end: 1.5px solid var(--color-ink-strong);
 }
 
+@media (forced-colors: active) {
+  .fieldBlock:focus-within,
+  .fieldBlockError:focus-within {
+    outline: var(--focus-width) solid transparent;
+    outline-offset: var(--focus-offset);
+  }
+}
+
 .fieldBlockError {
   border-block-end-color: var(--color-signal-light);
 }

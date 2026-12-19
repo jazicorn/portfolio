@@ -37,7 +37,7 @@ export function HeroMascotStage({
   onError,
 }: HeroMascotStageProps) {
   const texture = useMascotTexture(SITE_ASSETS.mascotStandingHero, onError);
-  const canvasElementRef = useRef<HTMLCanvasElement | null>(null);
+  const [canvasElement, setCanvasElement] = useState<HTMLCanvasElement | null>(null);
   const pointerRef = useRef<StagePointerVector>({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -54,9 +54,7 @@ export function HeroMascotStage({
   }, [pointerX, pointerY]);
 
   useEffect(() => {
-    const canvas = canvasElementRef.current;
-
-    if (!canvas) {
+    if (!canvasElement) {
       return;
     }
 
@@ -65,15 +63,15 @@ export function HeroMascotStage({
       onError();
     };
 
-    canvas.addEventListener('webglcontextlost', handleContextLost, false);
+    canvasElement.addEventListener('webglcontextlost', handleContextLost, false);
 
     return () => {
-      canvas.removeEventListener('webglcontextlost', handleContextLost, false);
+      canvasElement.removeEventListener('webglcontextlost', handleContextLost, false);
     };
-  }, [texture, onError]);
+  }, [canvasElement, onError]);
 
   const handleCreated = useCallback((state: RootState) => {
-    canvasElementRef.current = state.gl.domElement;
+    setCanvasElement(state.gl.domElement);
   }, []);
 
   if (!texture) {

@@ -65,6 +65,30 @@ describe('isShortcutEventEligible', () => {
       }),
     ).toBe(false);
   });
+
+  it('blocks shortcuts while an external modal dialog is open and allows them once closed', () => {
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'BODY',
+        isContentEditable: false,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+        hasBlockingModalOpen: true,
+      }),
+    ).toBe(false);
+
+    expect(
+      isShortcutEventEligible({
+        targetTagName: 'BODY',
+        isContentEditable: false,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+        hasBlockingModalOpen: false,
+      }),
+    ).toBe(true);
+  });
 });
 
 describe('formatEasternTime', () => {

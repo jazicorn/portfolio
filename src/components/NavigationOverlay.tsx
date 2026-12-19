@@ -61,6 +61,7 @@ export function NavigationOverlay({
       aria-label="Site navigation"
       aria-modal="true"
       className={styles.overlay}
+      data-lenis-prevent=""
       id={id}
       ref={dialogRef}
       role="dialog"

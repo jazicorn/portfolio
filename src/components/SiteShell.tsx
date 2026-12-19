@@ -12,6 +12,7 @@ import styles from './SiteShell.module.css';
 
 const MAIN_CONTENT_ID = 'main-content';
 const OVERLAY_DIALOG_ID = 'site-navigation-overlay';
+const MODAL_DIALOG_SELECTOR = '[role="dialog"][aria-modal="true"]';
 
 export interface SiteShellProps {
   readonly children: ReactNode;
@@ -23,16 +24,20 @@ export interface SiteShellProps {
  */
 export function SiteShell({ children }: SiteShellProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuOpenedOnPath, setMenuOpenedOnPath] = useState<string | null>(null);
+  const isMenuOpen = menuOpenedOnPath === pathname;
   const mainRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const projectCount = listProjects().length;
 
   useRouteMotion(mainRef, pathname);
 
-  const openMenu = useCallback(() => setIsMenuOpen(true), []);
-  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const toggleMenu = useCallback(() => setIsMenuOpen((prev) => !prev), []);
+  const openMenu = useCallback(() => setMenuOpenedOnPath(pathname), [pathname]);
+  const closeMenu = useCallback(() => setMenuOpenedOnPath(null), []);
+  const toggleMenu = useCallback(
+    () => setMenuOpenedOnPath((prev) => (prev === pathname ? null : pathname)),
+    [pathname],
+  );
   const { isCopied, copyEmail } = useCopyEmail(SITE_CONTACT.email);
 
   useGlobalChromeShortcuts({ isMenuOpen, onToggleMenu: toggleMenu, onCopyEmail: copyEmail });
@@ -93,6 +98,7 @@ function useGlobalChromeShortcuts({
         altKey: event.altKey,
         ctrlKey: event.ctrlKey,
         metaKey: event.metaKey,
+        hasBlockingModalOpen: hasExternalModalOpen(),
       });
 
       if (!isEligible) {
@@ -115,4 +121,9 @@ function useGlobalChromeShortcuts({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMenuOpen, onToggleMenu, onCopyEmail]);
+}
+
+function hasExternalModalOpen(): boolean {
+  const openDialogs = document.querySelectorAll<HTMLElement>(MODAL_DIALOG_SELECTOR);
+  return Array.from(openDialogs).some((dialog) => dialog.id !== OVERLAY_DIALOG_ID);
 }

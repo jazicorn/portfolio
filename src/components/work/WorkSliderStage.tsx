@@ -52,9 +52,12 @@ export function WorkSliderStage({
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = event.clientX;
+    capturePointerSafely(event.currentTarget, event.pointerId);
   };
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    releasePointerSafely(event.currentTarget, event.pointerId);
+
     if (dragStartXRef.current === null) {
       return;
     }
@@ -67,7 +70,8 @@ export function WorkSliderStage({
     }
   };
 
-  const handlePointerCancel = () => {
+  const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
+    releasePointerSafely(event.currentTarget, event.pointerId);
     dragStartXRef.current = null;
   };
 
@@ -142,4 +146,20 @@ function formatPlateTag(project: ProjectEntry, activeIndex: number, total: numbe
   const fraction = formatSlideFraction(activeIndex, total);
   const tagText = project.tags.slice(0, 2).join(' · ').toUpperCase() || project.role.toUpperCase();
   return `${fraction}  //  ${tagText}  ·  ${project.year}`;
+}
+
+function capturePointerSafely(element: HTMLElement, pointerId: number): void {
+  if (typeof element.setPointerCapture === 'function') {
+    element.setPointerCapture(pointerId);
+  }
+}
+
+function releasePointerSafely(element: HTMLElement, pointerId: number): void {
+  if (
+    typeof element.hasPointerCapture === 'function' &&
+    typeof element.releasePointerCapture === 'function' &&
+    element.hasPointerCapture(pointerId)
+  ) {
+    element.releasePointerCapture(pointerId);
+  }
 }

@@ -170,6 +170,11 @@
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
+.plateDark:hover,
+.plateLight:hover {
+  opacity: 0.92;
+}
+
 .plateDark {
   background-color: var(--color-dark-surface-elevated);
   color: var(--color-dark-ink);
