@@ -44,6 +44,8 @@ export const SITE_ASSETS = {
   mascotChromeTumbler: '/images/mascot-chrome-tumbler.webp',
   mascotThinkingChin: '/images/mascot-thinking-chin.webp',
   mascotCheckingPhone: '/images/mascot-checking-phone.webp',
+  heroMascotVideo: '/videos/hero-mascot-loop.mp4',
+  heroMascotVideoWebm: '/videos/hero-mascot-loop.webm',
   accentLivePulse: '/icons/accent-live-pulse.svg',
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',
@@ -68,18 +70,6 @@ export const SITE_ASSETS = {
     '/icons/slider-wave-08.svg',
   ],
 } as const;
-
-export interface HeroMascotModelConfig {
-  readonly url: string | null;
-}
-
-/**
- * Rigged Option B 3D mascot `.glb` path for the Home Hero React Three Fiber stage.
- * Set `url` to `'/models/jazicorn-mascot.glb'` once the rigged asset is placed in `public/models/`.
- */
-export const HERO_MASCOT_MODEL: HeroMascotModelConfig = {
-  url: null,
-};
 
 /**
  * Named application routes used for links and canonical URL generation.

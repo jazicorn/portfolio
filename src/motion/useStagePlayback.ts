@@ -10,6 +10,10 @@ import { useReducedMotion } from './useReducedMotion';
 
 const VIEWPORT_INTERSECTION_THRESHOLD = 0.01;
 
+export interface UseStagePlaybackOptions {
+  readonly requireWebGL2?: boolean;
+}
+
 export interface StagePlaybackController {
   readonly playback: StagePlaybackState;
   readonly isUserPaused: boolean;
@@ -22,7 +26,9 @@ export interface StagePlaybackController {
  * Coordinates client hydration, WebGL 2 detection, reduced motion, tab visibility,
  * viewport intersection, and user pause state for a WebGL/motion stage.
  */
-export function useStagePlayback(): StagePlaybackController {
+export function useStagePlayback({
+  requireWebGL2 = true,
+}: UseStagePlaybackOptions = {}): StagePlaybackController {
   const [signals, dispatch] = useReducer(reduceStageSignals, INITIAL_STAGE_SIGNALS);
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -30,7 +36,7 @@ export function useStagePlayback(): StagePlaybackController {
   useEffect(() => {
     dispatch({
       type: 'HYDRATED',
-      hasWebGL2: detectWebGL2Support(),
+      hasWebGL2: requireWebGL2 ? detectWebGL2Support() : true,
       isDocumentVisible: getIsDocumentVisible(),
       prefersReducedMotion: getPrefersReducedMotion(),
     });
@@ -43,7 +49,7 @@ export function useStagePlayback(): StagePlaybackController {
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, []);
+  }, [requireWebGL2]);
 
   const handleViewportChange = useCallback((isInViewport: boolean) => {
     dispatch({ type: 'SET_IN_VIEWPORT', value: isInViewport });

@@ -14,7 +14,7 @@
 /icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/models/*
+/videos/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /favicon.ico

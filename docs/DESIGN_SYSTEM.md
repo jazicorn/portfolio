@@ -104,11 +104,10 @@ Self-hosted via `@fontsource` in [`src/styles/fonts.css`](../src/styles/fonts.cs
 
 ---
 
-## 5. Hero 3D Mascot (`.glb`) Contract
+## 5. Hero Animated Mascot Video Contract
 
-The Home Hero renders the clean static Option B standing mascot ([`mascot-standing-hero.webp`](../public/images/mascot-standing-hero.webp)) until a sculpted, rigged 3D `.glb` asset is connected in [`src/config/site.ts`](../src/config/site.ts):
+The Home Hero renders the seamless looping Option B mascot animation ([`public/videos/hero-mascot-loop.mp4`](../public/videos/hero-mascot-loop.mp4), generated with **Google Flow** from the Option B vinyl mascot renders in `public/images/` and configured via `SITE_ASSETS.heroMascotVideo` in [`src/config/site.ts`](../src/config/site.ts)) inside [`WebGLStageBoundary`](../src/components/motion/WebGLStageBoundary.tsx):
 
-- **Target file path:** `public/models/jazicorn-mascot.glb` (enable by setting `HERO_MASCOT_MODEL.url` to `'/models/jazicorn-mascot.glb'`).
-- **Expected skeletal animation clips:** Case-insensitive matching automatically resolves `Rest` (`Idle`/`Standing`), `Listening` (`Headphones`/`Music`), `Dancing` (`Dance`/`Groove`), and `Mirror` (`LookingInMirror`) and loops `Rest → Listening → Rest → Dancing → Rest → Mirror` via Three.js `AnimationMixer.crossFadeTo`.
-- **Framing & orientation:** Export front-facing (`+Z`) with feet grounded on `Y = 0`; the stage auto-centers and scales the bounding box (`THREE.Box3`) without vertical bobbing or background shapes.
-- **Performance target:** Prefer uncompressed or Meshopt-compressed `.glb` with WebP textures under ~2–3 MB; `prefers-reduced-motion` and WebGL failures fall back automatically to the static Option B render.
+- **Production source:** Created with **Google Flow** (Frames-to-Video) using the Option B vinyl mascot keyframes (`public/images/mascot-*.webp`) on a pure `#FFFFFF` studio backdrop.
+- **Framing & ground:** Centered full-body mascot on pure `#FFFFFF` studio white (`object-fit: cover; object-position: center`) framed inside the square stage brackets with no background circle or vertical bobbing.
+- **Accessibility & lifecycle:** Respects `prefers-reduced-motion` (static fallback to [`mascot-standing-hero.webp`](../public/images/mascot-standing-hero.webp)), pauses automatically when hidden or scrolled offscreen, and exposes `[ || PAUSE ]` / `[ ▶ PLAY ]`.

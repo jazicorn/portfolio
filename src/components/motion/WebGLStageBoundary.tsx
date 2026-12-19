@@ -17,6 +17,7 @@ export interface WebGLStageBoundaryProps {
   readonly renderStage: (props: StageRenderProps) => ReactNode;
   readonly pauseLabel?: string;
   readonly playLabel?: string;
+  readonly requireWebGL2?: boolean;
   readonly className?: string;
 }
 
@@ -30,9 +31,12 @@ export function WebGLStageBoundary({
   renderStage,
   pauseLabel = DEFAULT_PAUSE_LABEL,
   playLabel = DEFAULT_PLAY_LABEL,
+  requireWebGL2 = true,
   className,
 }: WebGLStageBoundaryProps) {
-  const { playback, isUserPaused, containerRef, togglePause, reportError } = useStagePlayback();
+  const { playback, isUserPaused, containerRef, togglePause, reportError } = useStagePlayback({
+    requireWebGL2,
+  });
   const rootClassName = className ? `${styles.stage} ${className}` : styles.stage;
 
   return (

@@ -1,12 +1,11 @@
-import { lazy, useEffect, useState } from 'react';
-import { HERO_MASCOT_MODEL, SITE_ASSETS } from '../../config/site';
+import { useEffect, useState } from 'react';
+import { SITE_ASSETS } from '../../config/site';
 import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useReducedMotion } from '../../motion/useReducedMotion';
 import { WebGLStageBoundary } from '../motion/WebGLStageBoundary';
+import { HeroMascotVideoStage } from './HeroMascotVideoStage';
 import styles from './HomeHero.module.css';
-
-const LazyHeroMascotStage = lazy(() => import('./HeroMascotStage'));
 
 interface PointerCoordinates {
   readonly x: number;
@@ -22,7 +21,6 @@ export function HomeHero() {
   const prefersReducedMotion = useReducedMotion();
   const pointer = usePointerCoordinates(!prefersReducedMotion);
 
-  const mascotModelUrl = HERO_MASCOT_MODEL.url;
   const mascotVisual = (
     <img
       alt="Jazicorn Option B vinyl mascot standing in silver streetwear"
@@ -86,27 +84,23 @@ export function HomeHero() {
             width={14}
           />
 
-          {mascotModelUrl ? (
-            <WebGLStageBoundary
-              className={styles.stageBoundary}
-              label="Jazicorn 3D living mascot stage"
-              pauseLabel="[ || PAUSE ]"
-              playLabel="[ ▶ PLAY ]"
-              renderStage={({ isPlaying, reportError }) => (
-                <LazyHeroMascotStage
-                  isPlaying={isPlaying}
-                  modelUrl={mascotModelUrl}
-                  onError={reportError}
-                  pointerX={pointer.x}
-                  pointerY={pointer.y}
-                  staticFallback={mascotVisual}
-                />
-              )}
-              staticFallback={mascotVisual}
-            />
-          ) : (
-            <div className={styles.stageBoundary}>{mascotVisual}</div>
-          )}
+          <WebGLStageBoundary
+            className={styles.stageBoundary}
+            label="Jazicorn living mascot stage"
+            pauseLabel="[ || PAUSE ]"
+            playLabel="[ ▶ PLAY ]"
+            renderStage={({ isPlaying, reportError }) => (
+              <HeroMascotVideoStage
+                isPlaying={isPlaying}
+                onError={reportError}
+                posterSrc={SITE_ASSETS.mascotStandingHero}
+                videoSrc={SITE_ASSETS.heroMascotVideo}
+                webmSrc={SITE_ASSETS.heroMascotVideoWebm}
+              />
+            )}
+            requireWebGL2={false}
+            staticFallback={mascotVisual}
+          />
         </div>
 
         <p className={styles.intro}>
