@@ -16,6 +16,10 @@ export type HeadMetaEntry =
   | { readonly name: string; readonly content: string }
   | { readonly property: string; readonly content: string };
 
+export type SiteIconLinkEntry =
+  | { readonly rel: 'icon'; readonly href: string; readonly sizes: string; readonly type?: string }
+  | { readonly rel: 'apple-touch-icon'; readonly href: string; readonly sizes: string };
+
 export interface HeadLinkEntry {
   readonly rel: 'canonical';
   readonly href: string;
@@ -29,6 +33,39 @@ export interface PageHeadResult {
 const OG_IMAGE_WIDTH = '1200';
 const OG_IMAGE_HEIGHT = '630';
 const DEFAULT_OG_IMAGE_ALT = `${SITE_META.title} — ${SITE_META.author} portfolio preview`;
+const PNG_MIME_TYPE = 'image/png';
+const ICON_SIZES = {
+  any: 'any',
+  tab32: '32x32',
+  tab16: '16x16',
+  appleTouch: '180x180',
+} as const;
+
+/**
+ * Returns the canonical favicon and Apple Touch Icon link descriptors for the root document head.
+ */
+export function buildSiteIconLinks(): readonly SiteIconLinkEntry[] {
+  return [
+    { rel: 'icon', href: SITE_ASSETS.faviconIco, sizes: ICON_SIZES.any },
+    {
+      rel: 'icon',
+      type: PNG_MIME_TYPE,
+      sizes: ICON_SIZES.tab32,
+      href: SITE_ASSETS.favicon32,
+    },
+    {
+      rel: 'icon',
+      type: PNG_MIME_TYPE,
+      sizes: ICON_SIZES.tab16,
+      href: SITE_ASSETS.favicon16,
+    },
+    {
+      rel: 'apple-touch-icon',
+      sizes: ICON_SIZES.appleTouch,
+      href: SITE_ASSETS.appleTouchIcon,
+    },
+  ];
+}
 
 /**
  * Formats a page title with the site suffix when a distinct page title is given.

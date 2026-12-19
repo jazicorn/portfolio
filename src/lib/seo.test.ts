@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { SITE_ASSETS, SITE_META } from '../config/site';
-import { buildAbsoluteAssetUrl, buildCanonicalUrl, buildPageHead, formatPageTitle } from './seo';
+import {
+  buildAbsoluteAssetUrl,
+  buildCanonicalUrl,
+  buildPageHead,
+  buildSiteIconLinks,
+  formatPageTitle,
+} from './seo';
 
 describe('formatPageTitle', () => {
   it('returns the base site title when no page title is provided', () => {
@@ -71,5 +77,16 @@ describe('buildPageHead', () => {
     expect(head.meta).toContainEqual({ property: 'og:url', content: expectedUrl });
     expect(head.meta).toContainEqual({ name: 'twitter:title', content: expectedTitle });
     expect(head.links).toEqual([{ rel: 'canonical', href: expectedUrl }]);
+  });
+});
+
+describe('buildSiteIconLinks', () => {
+  it('returns favicon.ico, 32x32 and 16x16 PNG icons, and 180x180 Apple Touch Icon links from SITE_ASSETS', () => {
+    expect(buildSiteIconLinks()).toEqual([
+      { rel: 'icon', href: SITE_ASSETS.faviconIco, sizes: 'any' },
+      { rel: 'icon', type: 'image/png', sizes: '32x32', href: SITE_ASSETS.favicon32 },
+      { rel: 'icon', type: 'image/png', sizes: '16x16', href: SITE_ASSETS.favicon16 },
+      { rel: 'apple-touch-icon', sizes: '180x180', href: SITE_ASSETS.appleTouchIcon },
+    ]);
   });
 });

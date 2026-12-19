@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { NotFoundView } from '../components/NotFoundView';
 import { SiteShell } from '../components/SiteShell';
 import { SmoothScrollProvider } from '../components/motion/SmoothScrollProvider';
-import { SITE_ASSETS, SITE_META } from '../config/site';
-import { buildPageHead } from '../lib/seo';
+import { SITE_META } from '../config/site';
+import { buildPageHead, buildSiteIconLinks } from '../lib/seo';
 import globalCssUrl from '../styles/global.css?url';
 
 export const Route = createRootRoute({
@@ -19,7 +19,7 @@ export const Route = createRootRoute({
         ...defaultHead.meta,
       ],
       links: [
-        { rel: 'icon', type: 'image/svg+xml', href: SITE_ASSETS.favicon },
+        ...buildSiteIconLinks(),
         { rel: 'stylesheet', href: globalCssUrl },
         ...defaultHead.links,
       ],

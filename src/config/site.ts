@@ -26,7 +26,10 @@ export const SITE_CONTACT = {
  * Local static asset paths for site chrome and Home page artwork extracted from Figma.
  */
 export const SITE_ASSETS = {
-  favicon: '/favicon.svg',
+  faviconIco: '/favicon.ico',
+  favicon32: '/favicon-32x32.png',
+  favicon16: '/favicon-16x16.png',
+  appleTouchIcon: '/apple-touch-icon.png',
   ogImage: '/images/og-cover.jpg',
   brandMark: '/images/brand-mark.webp',
   overlayPreview: '/images/mascot-preview-stride.webp',
@@ -37,6 +40,10 @@ export const SITE_ASSETS = {
   mascotPeaceSign: '/images/mascot-peace-sign.webp',
   mascotMidGrooveDance: '/images/mascot-mid-groove-dance.webp',
   mascotLookingMirror: '/images/mascot-looking-mirror.webp',
+  mascotHandsInPockets: '/images/mascot-hands-in-pockets.webp',
+  mascotChromeTumbler: '/images/mascot-chrome-tumbler.webp',
+  mascotThinkingChin: '/images/mascot-thinking-chin.webp',
+  mascotCheckingPhone: '/images/mascot-checking-phone.webp',
   accentLivePulse: '/icons/accent-live-pulse.svg',
   accentAstroidStar: '/icons/accent-astroid-star.svg',
   accentGeoSakura: '/icons/accent-geo-sakura.svg',
