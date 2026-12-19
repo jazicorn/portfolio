@@ -1,6 +1,7 @@
 {
   "name": "jazicorn-dev",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vp dev",

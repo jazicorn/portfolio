@@ -110,6 +110,7 @@ pnpm run dev
 - [`docs/TECH_STACK.md`](./docs/TECH_STACK.md) — Architecture decisions, SSR/prerender rules, and milestone notes.
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — Design tokens, typography, WCAG 2.2 AA contrast audit, and Hero mascot media contract.
 - [`.env.example`](./.env.example) — Safe environment variable template.
+- [`LICENSE`](./LICENSE) — All Rights Reserved (`© 2026 Jasmine Anderson`).
 
 ---
 
