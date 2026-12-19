@@ -9,7 +9,7 @@ import styles from './HomeAboutTeaser.module.css';
 export function HomeAboutTeaser() {
   return (
     <section aria-labelledby="about-teaser-heading" className={styles.section}>
-      <div className={styles.layout}>
+      <div className={styles.layout} data-motion="reveal">
         <div className={styles.content}>
           <div aria-hidden="true" className={styles.swatchBar}>
             <span className={styles.swatchSakura} />

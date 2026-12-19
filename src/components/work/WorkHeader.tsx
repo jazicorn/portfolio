@@ -92,7 +92,7 @@ export function WorkHeader({
           <span className={styles.crosshair} />
         </div>
 
-        <div className={styles.titleRow}>
+        <div className={styles.titleRow} data-motion="hero">
           <h1 className={styles.heading} id="work-heading">
             <span>Selected </span>
             <span className={styles.serifAccent}>Work.</span>

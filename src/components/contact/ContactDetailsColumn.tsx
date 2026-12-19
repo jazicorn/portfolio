@@ -12,7 +12,7 @@ export function ContactDetailsColumn() {
 
   return (
     <div className={styles.column}>
-      <header className={styles.intro}>
+      <header className={styles.intro} data-motion="hero">
         <h1 className={styles.heading} id="contact-heading">
           <span className={styles.headingLine}>Start a</span>
           <span className={styles.serifAccent}>conversation.</span>

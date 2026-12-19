@@ -33,7 +33,7 @@ export function InfoHero({ bioParagraphs, profile }: InfoHeroProps) {
           <span className={styles.crosshair} />
         </div>
 
-        <header className={styles.statementBlock}>
+        <header className={styles.statementBlock} data-motion="hero">
           <p className={styles.eyebrow}>{eyebrowText}</p>
           <h1 className={styles.heading} id="about-heading">
             <span>Creative developer crafting quiet systems &amp; </span>

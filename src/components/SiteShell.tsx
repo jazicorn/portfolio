@@ -4,6 +4,7 @@ import { SITE_CONTACT } from '../config/site';
 import { listProjects } from '../content/projects';
 import { isShortcutEventEligible } from '../lib/navigation';
 import { useCopyEmail } from '../lib/useCopyEmail';
+import { useRouteMotion } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -23,8 +24,11 @@ export interface SiteShellProps {
 export function SiteShell({ children }: SiteShellProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const projectCount = listProjects().length;
+
+  useRouteMotion(mainRef, pathname);
 
   const openMenu = useCallback(() => setIsMenuOpen(true), []);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
@@ -46,7 +50,7 @@ export function SiteShell({ children }: SiteShellProps) {
         overlayId={OVERLAY_DIALOG_ID}
       />
 
-      <main className={styles.main} id={MAIN_CONTENT_ID} tabIndex={-1}>
+      <main className={styles.main} id={MAIN_CONTENT_ID} ref={mainRef} tabIndex={-1}>
         {children}
       </main>
 

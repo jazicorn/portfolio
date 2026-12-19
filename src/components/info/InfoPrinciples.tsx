@@ -30,7 +30,7 @@ export function InfoPrinciples({ principles }: InfoPrinciplesProps) {
           </h2>
         </header>
 
-        <ul className={styles.grid}>
+        <ul className={styles.grid} data-motion="stagger">
           {principles.map((item) => (
             <li className={styles.column} key={item.id}>
               <h3 className={styles.title}>

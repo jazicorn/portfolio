@@ -52,6 +52,7 @@ export function HomeContactCta() {
         <img
           alt=""
           className={styles.peekingMascot}
+          data-motion="parallax-peeking"
           decoding="async"
           height={180}
           src={SITE_ASSETS.mascotPeekingFooter}

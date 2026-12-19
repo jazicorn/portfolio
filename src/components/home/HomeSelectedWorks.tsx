@@ -50,7 +50,7 @@ export function HomeSelectedWorks({ projects }: HomeSelectedWorksProps) {
             </Link>
           </div>
         ) : (
-          <ul className={styles.grid}>
+          <ul className={styles.grid} data-motion="stagger">
             {projects.map((project, index) => {
               const isDarkPlate = index % 2 === 0;
               const isLeadCard = index === 0 || index === 3;

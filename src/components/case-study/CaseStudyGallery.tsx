@@ -15,7 +15,7 @@ export function CaseStudyGallery({ figures }: CaseStudyGalleryProps) {
 
   return (
     <section aria-label="Secondary project visuals" className={styles.section}>
-      <ul className={styles.grid}>
+      <ul className={styles.grid} data-motion="stagger">
         {figures.map((figure, index) => {
           const isWide = index % 2 === 0;
           const isDark = figure.tone === 'dark';

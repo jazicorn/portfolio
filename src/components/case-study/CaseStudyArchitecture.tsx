@@ -41,7 +41,7 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
         </header>
 
         {architecture.stages.length > 0 ? (
-          <ol className={styles.stageRow}>
+          <ol className={styles.stageRow} data-motion="stagger">
             {architecture.stages.map((stage, index) => {
               const isHighlighted = architecture.stages.length >= 3 && index === 2;
 

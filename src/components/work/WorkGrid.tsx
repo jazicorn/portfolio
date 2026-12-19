@@ -30,7 +30,7 @@ export function WorkGrid({ projects, activeTag, onResetFilter, onOpenSliderAt }:
         {projects.length === 0 ? (
           <WorkEmptyState activeTag={activeTag} onResetFilter={onResetFilter} />
         ) : (
-          <ul className={styles.grid}>
+          <ul className={styles.grid} data-motion="stagger">
             {projects.map((project, index) => {
               const isDarkPlate = index % 2 === 0;
               const isWideCard = index % 3 === 0;

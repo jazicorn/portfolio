@@ -43,7 +43,7 @@ export function ContactConfirmation({ submission, onReset }: ContactConfirmation
             <span className={styles.crosshair} />
           </div>
 
-          <div className={styles.hero}>
+          <div className={styles.hero} data-motion="hero">
             <img alt="" height={18} src={SITE_ASSETS.accentTokyoTwinStar} width={18} />
 
             <div className={styles.mascotStage}>

@@ -30,7 +30,7 @@ export function InfoCapabilities({ groups }: InfoCapabilitiesProps) {
         <p className={styles.subtitle}>TOOLS · LANGUAGES · INFRASTRUCTURE</p>
       </header>
 
-      <div className={styles.grid}>
+      <div className={styles.grid} data-motion="stagger">
         {groups.map((group) => (
           <div className={styles.column} key={group.id}>
             <h3 className={styles.groupHeading}>{group.title.toUpperCase()}</h3>

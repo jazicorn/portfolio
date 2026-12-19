@@ -46,7 +46,7 @@ export function InfoExperience({ entries }: InfoExperienceProps) {
             </div>
           </div>
         ) : (
-          <ol className={styles.list}>
+          <ol className={styles.list} data-motion="stagger">
             {entries.map((entry, index) => {
               const isHighlighted = index === 0 || entry.isCurrent;
 

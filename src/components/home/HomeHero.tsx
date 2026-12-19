@@ -46,7 +46,7 @@ export function HomeHero() {
         <span className={styles.crosshair} data-pos="br" />
       </div>
 
-      <div className={styles.content}>
+      <div className={styles.content} data-motion="hero">
         <h1 className={styles.greeting} id="home-hero-heading">
           <span>Hello, I’m </span>
           <span className={styles.serifAccent}>Jazicorn.</span>

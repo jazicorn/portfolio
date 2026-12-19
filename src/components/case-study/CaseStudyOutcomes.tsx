@@ -23,7 +23,7 @@ export function CaseStudyOutcomes({ outcomes }: CaseStudyOutcomesProps) {
         <p className={styles.subtitle}>VERIFIED PRODUCTION TAKEAWAYS</p>
       </header>
 
-      <ul className={styles.list}>
+      <ul className={styles.list} data-motion="stagger">
         {outcomes.map((outcome, index) => (
           <li
             className={index === 0 ? styles.rowHighlighted : styles.row}

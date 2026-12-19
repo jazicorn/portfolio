@@ -53,7 +53,7 @@ export function CaseStudyHero({ project, caseIndex, totalCases }: CaseStudyHeroP
           <span className={styles.crosshair} />
         </div>
 
-        <header className={styles.titleRow}>
+        <header className={styles.titleRow} data-motion="hero">
           <h1 className={styles.heading} id="project-heading">
             {project.title}
           </h1>

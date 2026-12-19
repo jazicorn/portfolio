@@ -16,7 +16,7 @@ export function HomeManifesto() {
         <span className={styles.crosshair} data-pos="br" />
       </div>
 
-      <div className={styles.inner}>
+      <div className={styles.inner} data-motion="reveal">
         <img alt="" height={18} src={SITE_ASSETS.accentAstroidStar} width={18} />
         <p className={styles.eyebrow}>JAZICORN // SYSTEMS &amp; INTERACTIVE ENGINEERING</p>
         <h2 className={styles.statement} id="manifesto-heading">
