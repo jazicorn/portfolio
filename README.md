@@ -2,7 +2,7 @@
 
 Personal developer portfolio of **Jasmine Anderson (Jazicorn)** — [jazicorn.dev](https://jazicorn.dev).
 
-> **Project Status:** Active development. The React, Vite+, TanStack Start, TypeScript, and Cloudflare Workers baseline is scaffolded while visual design tokens, typography, and interactive sections are being built out.
+> **Project Status:** Active development. All primary Figma routes (`Home`, `Work Index + Archive Slider`, `Case Study`, `Info`, `Contact + Sent Confirmation`, and `404`), global chrome, WCAG 2.2 AA design tokens, self-hosted fonts, and local assets are implemented with temporary visual-preview data while motion choreography, 3D WebGL stage rendering, contact backend delivery, and final content authoring are completed.
 
 ---
 
@@ -38,15 +38,19 @@ This repository prioritizes lean bundles, strict type safety, and edge-first sta
 .
 ├── cloudflare.config.ts   # Typed Cloudflare Worker configuration
 ├── docs/
+│   ├── DESIGN_SYSTEM.md   # Production design tokens, typography, and WCAG AA audit
 │   └── TECH_STACK.md      # Technical stack decisions and architecture notes
 ├── package.json           # Scripts, engine requirements, and dependencies
 ├── pnpm-workspace.yaml    # Vite+ / Vitest override pins and build settings
+├── public/                # Static edge headers, robots.txt, SVG accents, and mascot artwork
 ├── src/
-│   ├── components/        # Reusable UI views (e.g., NotFoundView)
-│   ├── config/            # Site-wide metadata and named route constants
-│   ├── lib/               # Pure utilities and Vitest unit tests
-│   ├── routes/            # TanStack file-based routes and CSS Modules
-│   ├── styles/            # Layered reset, tokens, and global stylesheets
+│   ├── components/        # Global chrome, 404, motion boundaries, and route sections (home, work, case-study, info, contact)
+│   ├── config/            # Site-wide metadata, asset paths, and named route constants
+│   ├── content/           # Typed project/profile catalogs, validation, and unit tests
+│   ├── lib/               # Pure UI state, formatting, SEO, dialog hooks, and unit tests
+│   ├── motion/            # WebGL/reduced-motion capabilities and stage playback state
+│   ├── routes/            # TanStack file-based routes
+│   ├── styles/            # Layered reset, self-hosted fonts, tokens, and global CSS
 │   ├── router.tsx         # TanStack Router factory configuration
 │   └── routeTree.gen.ts   # Generated route tree (updated via routes:generate)
 ├── tsconfig.json          # Strict TypeScript compiler configuration
@@ -89,4 +93,5 @@ pnpm run dev
 
 ## Documentation
 
+- [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — Visual tokens, typography rules, route whisper washes, and WCAG 2.2 AA contrast audit.
 - [`docs/TECH_STACK.md`](./docs/TECH_STACK.md) — Core stack choices, SSR/prerender boundaries for animation and 3D libraries, and upcoming architecture milestones.

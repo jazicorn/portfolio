@@ -202,7 +202,7 @@ When implementing any feature:
 
 # Current Project Stage
 
-`jazicorn.dev` has a **scaffolded React + Vite+ + TanStack Start + Cloudflare Workers baseline** with typed content/routing, motion/WebGL runtime boundaries, CI/edge config, self-hosted fonts, and production design tokens extracted from Figma. Technical decisions live in `docs/TECH_STACK.md`; visual tokens and typography rules live in `docs/DESIGN_SYSTEM.md`.
+`jazicorn.dev` has all primary Figma routes and global chrome implemented on its **React + Vite+ + TanStack Start + Cloudflare Workers** architecture: `SiteHeader`, `NavigationOverlay`, `SiteFooter`, `Home` (`/`), `Work Index + Archive Slider` (`/work`), `Case Study` (`/work/$slug`), `Info` (`/about`), `Contact + Sent Confirmation` (`/contact`), and `404` (`NotFoundView`), backed by production design tokens, self-hosted fonts, local Figma assets, and temporary visual-preview content. Editorial GSAP motion choreography, the interactive 3D/WebGL hero stage, contact backend delivery, media optimization, and final real-content authoring remain pending. Technical decisions live in `docs/TECH_STACK.md`; visual tokens and typography rules live in `docs/DESIGN_SYSTEM.md`.
 
 ---
 

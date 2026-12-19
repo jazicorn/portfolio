@@ -1,6 +1,6 @@
 # Tech Stack & Architecture Notes
 
-> **Status:** Base project scaffolded (React 19, Vite+ 1.11, TanStack Start 1.170, `@cloudflare/vite-plugin` 2.1 with `cloudflare.config.ts`, TypeScript 7, `pnpm` 12) with typed content/routing, motion/WebGL runtime boundaries, CI/edge config, production design tokens (`src/styles/tokens.css`), and self-hosted fonts (`@fontsource-variable/dm-sans`, `@fontsource/instrument-serif`, `@fontsource/ibm-plex-mono`) implemented. Visual page skinning, icons, and media delivery remain pending.
+> **Status:** All primary Figma routes (`Home`, `Work Index + Archive Slider`, `Case Study`, `Info`, `Contact + Sent Confirmation`, and `404`), global chrome, typed content/routing, motion/WebGL runtime boundaries, CI/edge config, production design tokens (`src/styles/tokens.css`), self-hosted fonts, and local Figma SVG/mascot assets are implemented on React 19, Vite+ 1.11, TanStack Start 1.170, `@cloudflare/vite-plugin` 2.1 (`cloudflare.config.ts`), TypeScript 7, and `pnpm` 12. Editorial GSAP choreography, interactive 3D/WebGL hero rendering, contact form backend delivery, media format optimization, and final real-content replacement remain pending.
 
 This document records the approved baseline technical stack, rationale, and implementation notes for **`jazicorn.dev`**.
 
@@ -68,6 +68,6 @@ Any routing, header, binding, asset handling, or deployment configuration must f
 
 These items are intentionally left open and will be populated in follow-up passes:
 
-- **Signature Animation & Visual Libraries (Installed):** `gsap` (`^3.15.1`), `@gsap/react` (`^2.1.2`), `lenis` (`^1.3.31`), `three` (`^0.187.0`), `@react-three/fiber` (`^9.8.2`), `@react-three/drei` (`^10.7.9`), and `@types/three` (`^0.187.0`). Must remain isolated behind client-only / lazy dynamic imports with complete static fallbacks.
-- **Fonts (Implemented) & Icons (Pending):** Self-hosted `@fontsource-variable/dm-sans`, `@fontsource/instrument-serif` (400 italic), and `@fontsource/ibm-plex-mono` (400/500/600) are wired in `src/styles/fonts.css` and documented in [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md). Custom SVG accent/icon mark integration remains pending.
-- **Images & Media Delivery:** _Pending — confirm whether static Workers assets suffice or if heavy media/video requires Cloudflare Images / R2._
+- **Signature Animation & Visual Libraries (Installed, Interactive Passes Pending):** `gsap` (`^3.15.1`), `@gsap/react` (`^2.1.2`), `lenis` (`^1.3.31`), `three` (`^0.187.0`), `@react-three/fiber` (`^9.8.2`), `@react-three/drei` (`^10.7.9`), and `@types/three` (`^0.187.0`). `SmoothScrollProvider` and `WebGLStageBoundary` boundaries are wired; editorial GSAP choreography and the interactive 3D/GLSL hero stage remain pending behind client-only / lazy dynamic imports with static fallbacks.
+- **Fonts & Icons (Implemented):** Self-hosted `@fontsource-variable/dm-sans`, `@fontsource/instrument-serif` (400 italic), and `@fontsource/ibm-plex-mono` (400/500/600) are wired in `src/styles/fonts.css` and documented in [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md). Local Figma SVG accent marks and slider wavefields live under `public/icons/` and are registered in `src/config/site.ts`.
+- **Images, Media Delivery & Contact Backend (Pending):** Verbatim Figma mascot renders are served locally from `public/images/` for visual preview; responsive WebP/AVIF optimization, favicon/OG assets, real portfolio/profile content replacement, and server-side contact email delivery (Cloudflare Email Service + Turnstile) remain pending.
