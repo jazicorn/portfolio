@@ -3,7 +3,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
 import { SITE_META } from './src/config/site';
-import { getPrerenderPages } from './src/lib/prerender';
+import { getPrerenderPages, shouldPrerenderPath } from './src/lib/prerender';
 import { shouldUseCloudflareRuntime } from './src/lib/viteRuntime';
 
 const isTest = Boolean(process.env.VITEST);
@@ -41,6 +41,7 @@ export default defineConfig(({ command, isPreview }) => {
               autoStaticPathsDiscovery: true,
               crawlLinks: true,
               failOnError: true,
+              filter: ({ path }) => shouldPrerenderPath(path),
             },
             sitemap: {
               enabled: true,
