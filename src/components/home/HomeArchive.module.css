@@ -38,11 +38,6 @@
   text-decoration: underline;
 }
 
-.empty {
-  padding-block: var(--space-lg);
-  color: var(--color-ink-muted);
-}
-
 .list {
   list-style: none;
   margin: 0;

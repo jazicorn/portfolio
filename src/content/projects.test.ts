@@ -3,6 +3,7 @@ import {
   findProjectBySlug,
   getArchiveProjects,
   getFeaturedProjects,
+  getHomeArchiveProjects,
   isProjectNavigable,
   isSafeProjectHref,
   listNavigableProjects,
@@ -124,6 +125,38 @@ describe('getArchiveProjects', () => {
     const result = getArchiveProjects([featuredPublished, archiveDraft, archivePublished]);
 
     expect(result.map((project) => project.slug)).toEqual(['archive-live']);
+  });
+});
+
+describe('getHomeArchiveProjects', () => {
+  it('returns an empty list when 4 or fewer visible projects exist', () => {
+    const fourEntries = [
+      createFixtureProject({ slug: 'one', featured: true, sortOrder: 1 }),
+      createFixtureProject({ slug: 'two', featured: true, sortOrder: 2 }),
+      createFixtureProject({ slug: 'three', featured: true, sortOrder: 3 }),
+      createFixtureProject({ slug: 'four', featured: false, sortOrder: 4 }),
+    ];
+
+    expect(getHomeArchiveProjects(fourEntries)).toEqual([]);
+    expect(getHomeArchiveProjects(PROJECTS)).toEqual([]);
+  });
+
+  it('surfaces archive or overflow projects once more than 4 visible projects exist', () => {
+    const fiveWithArchive = [
+      createFixtureProject({ slug: 'one', featured: true, sortOrder: 1 }),
+      createFixtureProject({ slug: 'two', featured: true, sortOrder: 2 }),
+      createFixtureProject({ slug: 'three', featured: true, sortOrder: 3 }),
+      createFixtureProject({ slug: 'four', featured: true, sortOrder: 4 }),
+      createFixtureProject({ slug: 'five', featured: false, sortOrder: 5 }),
+    ];
+    const fiveAllFeatured = fiveWithArchive.map((entry) => ({ ...entry, featured: true }));
+
+    expect(getHomeArchiveProjects(fiveWithArchive).map((project) => project.slug)).toEqual([
+      'five',
+    ]);
+    expect(getHomeArchiveProjects(fiveAllFeatured).map((project) => project.slug)).toEqual([
+      'five',
+    ]);
   });
 });
 

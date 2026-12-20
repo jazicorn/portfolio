@@ -15,9 +15,11 @@ export interface HomeArchiveProps {
  * and keyboard-accessible disclosure buttons.
  */
 export function HomeArchive({ projects }: HomeArchiveProps) {
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(
-    () => projects[1]?.slug ?? projects[0]?.slug ?? null,
-  );
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(() => projects[0]?.slug ?? null);
+
+  if (projects.length === 0) {
+    return null;
+  }
 
   return (
     <section aria-labelledby="archive-heading" className={styles.section} id="archive">
@@ -30,62 +32,54 @@ export function HomeArchive({ projects }: HomeArchiveProps) {
         </Link>
       </header>
 
-      {projects.length === 0 ? (
-        <p className={styles.empty}>
-          Archived experiments, tooling, and engineering studies will be listed here once published.
-        </p>
-      ) : (
-        <ul className={styles.list}>
-          {projects.map((project) => {
-            const isExpanded = expandedSlug === project.slug;
-            const panelId = `archive-panel-${project.slug}`;
+      <ul className={styles.list}>
+        {projects.map((project) => {
+          const isExpanded = expandedSlug === project.slug;
+          const panelId = `archive-panel-${project.slug}`;
 
-            return (
-              <li className={isExpanded ? styles.rowExpanded : styles.row} key={project.slug}>
-                <button
-                  aria-controls={panelId}
-                  aria-expanded={isExpanded}
-                  className={styles.rowTrigger}
-                  onClick={() => setExpandedSlug((prev) => toggleExpandedSlug(prev, project.slug))}
-                  type="button"
-                >
-                  <span className={styles.year}>{project.year}</span>
-                  <span className={isExpanded ? styles.titleExpanded : styles.title}>
-                    {project.title}
-                  </span>
-                  <span className={styles.role}>{project.role.toUpperCase()}</span>
-                  <span className={styles.toggleLabel}>
-                    {isExpanded ? '−  CLOSE' : '+  EXPAND'}
-                  </span>
-                </button>
+          return (
+            <li className={isExpanded ? styles.rowExpanded : styles.row} key={project.slug}>
+              <button
+                aria-controls={panelId}
+                aria-expanded={isExpanded}
+                className={styles.rowTrigger}
+                onClick={() => setExpandedSlug((prev) => toggleExpandedSlug(prev, project.slug))}
+                type="button"
+              >
+                <span className={styles.year}>{project.year}</span>
+                <span className={isExpanded ? styles.titleExpanded : styles.title}>
+                  {project.title}
+                </span>
+                <span className={styles.role}>{project.role.toUpperCase()}</span>
+                <span className={styles.toggleLabel}>{isExpanded ? '−  CLOSE' : '+  EXPAND'}</span>
+              </button>
 
-                {isExpanded ? (
-                  <div className={styles.panel} id={panelId}>
-                    <p className={styles.summary}>{project.summary}</p>
-                    <div className={styles.panelMeta}>
-                      <span>{`ROLE: ${project.role}`}</span>
-                      {project.tags.length > 0 ? (
-                        <span>{`STACK: ${project.tags.join(' / ')}`}</span>
-                      ) : null}
-                      {isProjectNavigable(project) ? (
-                        <Link
-                          className={styles.caseLink}
-                          params={{ slug: project.slug }}
-                          to="/work/$slug"
-                        >
-                          Read case study ↗
-                        </Link>
-                      ) : (
-                        <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
-                      )}
-                    </div>
+              {isExpanded ? (
+                <div className={styles.panel} id={panelId}>
+                  <p className={styles.summary}>{project.summary}</p>
+                  <div className={styles.panelMeta}>
+                    <span>{`ROLE: ${project.role}`}</span>
+                    {project.tags.length > 0 ? (
+                      <span>{`STACK: ${project.tags.join(' / ')}`}</span>
+                    ) : null}
+                    {isProjectNavigable(project) ? (
+                      <Link
+                        className={styles.caseLink}
+                        params={{ slug: project.slug }}
+                        to="/work/$slug"
+                      >
+                        Read case study ↗
+                      </Link>
+                    ) : (
+                      <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
+                    )}
                   </div>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

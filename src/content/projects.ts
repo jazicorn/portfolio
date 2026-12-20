@@ -5,6 +5,7 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MIN_PROJECT_YEAR = 2000;
 const MAX_PROJECT_YEAR = 2100;
 const SAFE_EXTERNAL_PROTOCOL = 'https:';
+export const HOME_SELECTED_WORKS_LIMIT = 4;
 
 /**
  * Normalizes a route slug for case-insensitive, whitespace-tolerant lookups.
@@ -86,6 +87,23 @@ export function getArchiveProjects(
   entries: readonly ProjectEntry[] = PROJECTS,
 ): readonly ProjectEntry[] {
   return listProjects(entries).filter((entry) => !entry.featured);
+}
+
+/**
+ * Returns Archive rows for the Home page only when the visible project catalog exceeds
+ * `HOME_SELECTED_WORKS_LIMIT` (4), keeping the section hidden until a 5th+ project exists.
+ */
+export function getHomeArchiveProjects(
+  entries: readonly ProjectEntry[] = PROJECTS,
+): readonly ProjectEntry[] {
+  const visible = listProjects(entries);
+
+  if (visible.length <= HOME_SELECTED_WORKS_LIMIT) {
+    return [];
+  }
+
+  const nonFeatured = visible.filter((entry) => !entry.featured);
+  return nonFeatured.length > 0 ? nonFeatured : visible.slice(HOME_SELECTED_WORKS_LIMIT);
 }
 
 /**
