@@ -1,4 +1,4 @@
-import { SITE_ASSETS, SITE_META } from '../config/site';
+import { SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '../config/site';
 
 export type OpenGraphType = 'website' | 'article';
 
@@ -25,6 +25,34 @@ export interface HeadLinkEntry {
   readonly href: string;
 }
 
+export interface HeadScriptEntry {
+  readonly type: 'application/ld+json';
+  readonly children: string;
+}
+
+export interface StructuredDataGraph {
+  readonly '@context': 'https://schema.org';
+  readonly '@graph': readonly [
+    {
+      readonly '@type': 'WebSite';
+      readonly '@id': string;
+      readonly url: string;
+      readonly name: string;
+      readonly description: string;
+      readonly inLanguage: string;
+    },
+    {
+      readonly '@type': 'Person';
+      readonly '@id': string;
+      readonly name: string;
+      readonly alternateName: string;
+      readonly url: string;
+      readonly image: string;
+      readonly sameAs: readonly string[];
+    },
+  ];
+}
+
 export interface PageHeadResult {
   readonly meta: readonly HeadMetaEntry[];
   readonly links: readonly HeadLinkEntry[];
@@ -34,6 +62,11 @@ const OG_IMAGE_WIDTH = '1200';
 const OG_IMAGE_HEIGHT = '630';
 const DEFAULT_OG_IMAGE_ALT = `${SITE_META.title} — ${SITE_META.author} portfolio preview`;
 const PNG_MIME_TYPE = 'image/png';
+const JSON_LD_SCRIPT_TYPE = 'application/ld+json';
+const SCHEMA_CONTEXT = 'https://schema.org';
+const PERSON_ALTERNATE_NAME = 'Jazicorn';
+const HTML_TAG_OPEN_PATTERN = /</g;
+const HTML_TAG_OPEN_ESCAPE = '\\u003c';
 const ICON_SIZES = {
   any: 'any',
   tab32: '32x32',
@@ -140,4 +173,52 @@ export function buildPageHead(options: PageHeadOptions = {}): PageHeadResult {
   const links: HeadLinkEntry[] = canonicalUrl ? [{ rel: 'canonical', href: canonicalUrl }] : [];
 
   return { meta, links };
+}
+
+/**
+ * Builds the root-level Schema.org `@graph` describing the portfolio website and author.
+ */
+export function buildSiteStructuredData(): StructuredDataGraph {
+  const rootUrl = buildCanonicalUrl('/');
+  const imageUrl = buildAbsoluteAssetUrl(SITE_ASSETS.ogImage);
+
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${rootUrl}#website`,
+        url: rootUrl,
+        name: SITE_META.title,
+        description: SITE_META.description,
+        inLanguage: SITE_META.lang,
+      },
+      {
+        '@type': 'Person',
+        '@id': `${rootUrl}#person`,
+        name: SITE_META.author,
+        alternateName: PERSON_ALTERNATE_NAME,
+        url: rootUrl,
+        image: imageUrl,
+        sameAs: SOCIAL_LINKS.map((link) => link.href),
+      },
+    ],
+  };
+}
+
+/**
+ * Serializes a JSON-LD payload with HTML-safe `<` escaping so inline script tags cannot be broken.
+ */
+export function serializeJsonLd(payload: unknown): string {
+  return JSON.stringify(payload).replace(HTML_TAG_OPEN_PATTERN, HTML_TAG_OPEN_ESCAPE);
+}
+
+/**
+ * Returns the TanStack Router `headScripts` entry for site-wide JSON-LD structured data.
+ */
+export function buildSiteStructuredDataScript(): HeadScriptEntry {
+  return {
+    type: JSON_LD_SCRIPT_TYPE,
+    children: serializeJsonLd(buildSiteStructuredData()),
+  };
 }

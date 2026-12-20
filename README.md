@@ -74,14 +74,15 @@ pnpm run dev
 ├── .env.example           # Safe template for Turnstile & Contact email configuration
 ├── cloudflare.config.ts   # Typed Cloudflare Worker configuration & EMAIL binding
 ├── docs/
+│   ├── DEPLOYMENT.md      # Cloudflare Email Routing/Sending, Turnstile, deploy & rollback runbook
 │   ├── DESIGN_SYSTEM.md   # Design tokens, typography, WCAG AA contrast & Hero mascot media contract
 │   └── TECH_STACK.md      # Stack rationale and SSR/prerender boundaries
-├── public/                # Edge _headers, favicon.svg, robots.txt, SVG icons, WebP artwork, and Hero video
+├── public/                # Edge _headers, favicon suite (.ico/PNGs), robots.txt, SVG icons, WebP artwork, and mascot videos
 ├── src/
-│   ├── components/        # Chrome, 404, motion boundaries, and route sections
+│   ├── components/        # Chrome, Obsidian Curtain preloader, status views, motion/3D boundaries, and route sections
 │   ├── config/            # Site metadata, asset paths, and route constants
 │   ├── content/           # Typed project/profile catalogs, validation, and tests
-│   ├── lib/               # Pure UI state, formatting, SEO, dialog hooks, and tests
+│   ├── lib/               # Pure UI/preloader state, formatting, SEO/JSON-LD, dialog/controller hooks, and tests
 │   ├── motion/            # GSAP/Lenis choreography, stage playback state, and tests
 │   ├── routes/            # TanStack file-based routes
 │   ├── server/            # Contact server function, Turnstile verify, Email builder, and tests

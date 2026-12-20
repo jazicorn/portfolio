@@ -4,8 +4,8 @@ import type { ProjectEntry } from './types';
 
 /**
  * Combined portfolio project catalog.
- * Currently populated with temporary Figma visual preview entries (`4` featured + `4` archive)
- * for local layout review; replace with verified case studies prior to production launch.
+ * Exposes the published `jazicorn-dev` case study alongside 3 `coming-soon` Selected Works slots;
+ * `ARCHIVE_PREVIEW_PROJECTS` remains empty until 5+ projects exist.
  */
 export const PROJECTS: readonly ProjectEntry[] = [
   ...FEATURED_PREVIEW_PROJECTS,

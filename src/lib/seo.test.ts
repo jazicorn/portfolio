@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { SITE_ASSETS, SITE_META } from '../config/site';
+import { SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '../config/site';
 import {
   buildAbsoluteAssetUrl,
   buildCanonicalUrl,
   buildPageHead,
   buildSiteIconLinks,
+  buildSiteStructuredData,
+  buildSiteStructuredDataScript,
   formatPageTitle,
+  serializeJsonLd,
 } from './seo';
 
 describe('formatPageTitle', () => {
@@ -88,5 +91,41 @@ describe('buildSiteIconLinks', () => {
       { rel: 'icon', type: 'image/png', sizes: '16x16', href: SITE_ASSETS.favicon16 },
       { rel: 'apple-touch-icon', sizes: '180x180', href: SITE_ASSETS.appleTouchIcon },
     ]);
+  });
+});
+
+describe('structured data JSON-LD helpers', () => {
+  it('builds WebSite and Person graph entries from site metadata and social links', () => {
+    const graph = buildSiteStructuredData();
+    const [website, person] = graph['@graph'];
+
+    expect(graph['@context']).toBe('https://schema.org');
+    expect(website).toEqual({
+      '@type': 'WebSite',
+      '@id': `${SITE_META.origin}/#website`,
+      url: `${SITE_META.origin}/`,
+      name: SITE_META.title,
+      description: SITE_META.description,
+      inLanguage: SITE_META.lang,
+    });
+    expect(person).toEqual({
+      '@type': 'Person',
+      '@id': `${SITE_META.origin}/#person`,
+      name: SITE_META.author,
+      alternateName: 'Jazicorn',
+      url: `${SITE_META.origin}/`,
+      image: `${SITE_META.origin}${SITE_ASSETS.ogImage}`,
+      sameAs: SOCIAL_LINKS.map((link) => link.href),
+    });
+  });
+
+  it('escapes closing script sequences in serialized JSON-LD and builds a valid head script entry', () => {
+    const escaped = serializeJsonLd({ note: '</script><script>alert(1)</script>' });
+    const script = buildSiteStructuredDataScript();
+
+    expect(escaped).not.toContain('<');
+    expect(JSON.parse(escaped)).toEqual({ note: '</script><script>alert(1)</script>' });
+    expect(script.type).toBe('application/ld+json');
+    expect(JSON.parse(script.children)).toEqual(buildSiteStructuredData());
   });
 });
