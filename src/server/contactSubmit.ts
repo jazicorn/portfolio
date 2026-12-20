@@ -50,7 +50,8 @@ interface ContactRuntimeEnv {
 }
 
 const VALID_INQUIRY_TYPES = new Set<InquiryType>(['role', 'project', 'collaboration', 'hello']);
-const DEFAULT_FROM_EMAIL = 'noreply@jazicorn.dev';
+const DEFAULT_FROM_EMAIL = 'no-reply@jazicorn.dev';
+const DEFAULT_TO_EMAIL = 'jazicorndev@gmail.com';
 const WORKERS_ENV_MODULE = 'cloudflare:workers';
 
 /**
@@ -153,7 +154,7 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
     const emailPayload = buildContactEmailMessage({
       submission,
       fromEmail: runtimeEnv.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
-      toEmail: runtimeEnv.CONTACT_TO_EMAIL?.trim() || SITE_CONTACT.email,
+      toEmail: runtimeEnv.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL,
     });
 
     try {

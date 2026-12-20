@@ -24,8 +24,8 @@ describe('escapeHtml and sanitizeHeaderText', () => {
 describe('buildContactEmailMessage', () => {
   it('builds plain-text and escaped HTML bodies with sanitized subject and replyTo', () => {
     const message = buildContactEmailMessage({
-      fromEmail: 'noreply@jazicorn.dev',
-      toEmail: 'hello@jazicorn.dev',
+      fromEmail: 'no-reply@jazicorn.dev',
+      toEmail: 'jazicorndev@gmail.com',
       submission: {
         inquiryType: 'project',
         name: 'Alex <Rivera>\r\n',
@@ -36,8 +36,8 @@ describe('buildContactEmailMessage', () => {
       },
     });
 
-    expect(message.from).toBe('noreply@jazicorn.dev');
-    expect(message.to).toBe('hello@jazicorn.dev');
+    expect(message.from).toBe('no-reply@jazicorn.dev');
+    expect(message.to).toBe('jazicorndev@gmail.com');
     expect(message.replyTo).toBe('alex@studio.example');
     expect(message.subject).toBe('[jazicorn.dev · PROJECT] New message from Alex <Rivera>');
     expect(message.text).toContain('Organization / Link: https://studio.example');
@@ -51,8 +51,8 @@ describe('sendContactEmail', () => {
   it('forwards payload to the Workers send-email binding and propagates errors', async () => {
     const sent: CloudflareEmailPayload[] = [];
     const payload = buildContactEmailMessage({
-      fromEmail: 'noreply@jazicorn.dev',
-      toEmail: 'hello@jazicorn.dev',
+      fromEmail: 'no-reply@jazicorn.dev',
+      toEmail: 'jazicorndev@gmail.com',
       submission: {
         inquiryType: 'hello',
         name: 'Alex Rivera',

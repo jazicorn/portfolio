@@ -33,17 +33,17 @@
 
 ## Tech Stack
 
-| Layer              | Choice                                                                    | Role                                                                                                                               |
-| :----------------- | :------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------- |
-| **UI**             | React 19                                                                  | Component architecture across portfolio views and interactive overlays.                                                            |
-| **Routing & SSR**  | TanStack Start + TanStack Router                                          | Typed file-based routing, static build-time prerendering, sitemap generation, and server functions.                                |
-| **Toolchain**      | Vite+ (`vp` CLI) + `pnpm` 12                                              | Unified Rolldown bundler, type-aware Oxlint, Oxfmt, and Vitest runner.                                                             |
-| **Language**       | TypeScript 7 (strict)                                                     | Strict static typing across routes, content schemas, server functions, and motion state.                                           |
-| **Runtime & Edge** | Cloudflare Workers (`@cloudflare/vite-plugin` v2, `cloudflare.config.ts`) | Static edge assets, server functions, and Workers `send-email` bindings via `cf`.                                                  |
-| **Styling**        | Modern Vanilla CSS + CSS Modules                                          | Zero-runtime layered stylesheets (`@layer reset, tokens, base`) and self-hosted `@fontsource` fonts.                               |
-| **Motion & Media** | `gsap`, `@gsap/react`, `lenis`, HTML5 Video                               | Client-only GSAP + Lenis `ScrollTrigger` choreography and seamless looping Hero mascot video with reduced-motion static fallbacks. |
-| **Bot & Mail**     | Cloudflare Turnstile + Cloudflare Email Sending                           | Server-side `siteverify` verification gating transactional mail via the Workers `EMAIL` binding.                                   |
-| **Testing**        | Vite+ Vitest (`vp test`)                                                  | Unit tests for content validation, SEO metadata, UI state, motion math, Turnstile verification, and email building.                |
+| Layer              | Choice                                                                      | Role                                                                                                                                                 |
+| :----------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UI**             | React 19                                                                    | Component architecture across portfolio views and interactive overlays.                                                                              |
+| **Routing & SSR**  | TanStack Start + TanStack Router                                            | Typed file-based routing, static build-time prerendering, sitemap generation, and server functions.                                                  |
+| **Toolchain**      | Vite+ (`vp` CLI) + `pnpm` 12                                                | Unified Rolldown bundler, type-aware Oxlint, Oxfmt, and Vitest runner.                                                                               |
+| **Language**       | TypeScript 7 (strict)                                                       | Strict static typing across routes, content schemas, server functions, and motion state.                                                             |
+| **Runtime & Edge** | Cloudflare Workers (`@cloudflare/vite-plugin` v2, `cloudflare.config.ts`)   | Static edge assets, server functions, and Workers `send-email` bindings via `cf`.                                                                    |
+| **Styling**        | Modern Vanilla CSS + CSS Modules                                            | Zero-runtime layered stylesheets (`@layer reset, tokens, base`) and self-hosted `@fontsource` fonts.                                                 |
+| **Motion & Media** | `gsap`, `@gsap/react`, `lenis`, `three` / `@react-three/fiber`, HTML5 Video | Client-only GSAP + Lenis choreography, lazy React Three Fiber WebGL stages, and optimized looping mascot clips with reduced-motion static fallbacks. |
+| **Bot & Mail**     | Cloudflare Turnstile + Cloudflare Email Sending                             | Server-side `siteverify` verification gating transactional mail via the Workers `EMAIL` binding.                                                     |
+| **Testing**        | Vite+ Vitest (`vp test`)                                                    | Unit tests for content validation, SEO metadata, UI state, motion math, Turnstile verification, and email building.                                  |
 
 ---
 
@@ -109,6 +109,7 @@ pnpm run dev
 
 - [`docs/TECH_STACK.md`](./docs/TECH_STACK.md) — Architecture decisions, SSR/prerender rules, and milestone notes.
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — Design tokens, typography, WCAG 2.2 AA contrast audit, and Hero mascot media contract.
+- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — Cloudflare Email Routing/Sending, Turnstile, GitHub Actions deploy, and rollback runbook.
 - [`.env.example`](./.env.example) — Safe environment variable template.
 - [`LICENSE`](./LICENSE) — All Rights Reserved (`© 2026 Jasmine Anderson`).
 

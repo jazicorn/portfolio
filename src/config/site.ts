@@ -17,7 +17,7 @@ export const SITE_META = {
  * Verified contact and location details surfaced in site chrome and contact surfaces.
  */
 export const SITE_CONTACT = {
-  email: 'jazicorndev@gmail.com',
+  email: 'hello@jazicorn.dev',
   location: 'United States',
   availability: 'Open for select 2027 roles',
 } as const;
