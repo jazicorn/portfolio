@@ -52,7 +52,7 @@ export default defineConfig(({ command, isPreview }) => {
           react(),
         ],
     fmt: {
-      ignorePatterns: ['dist/**', 'src/routeTree.gen.ts', '.codex/**'],
+      ignorePatterns: ['dist/**', 'src/routeTree.gen.ts', '.codex/**', 'CHANGELOG.md'],
       singleQuote: true,
       semi: true,
       sortPackageJson: true,

@@ -73,7 +73,25 @@ Once `jazicorn.dev` is active in your Cloudflare account:
 
 ---
 
-## 5. Rollback
+## 5. Versioning & Manual Releases (Commitizen)
+
+Semantic versioning and changelog generation use [Commitizen](https://github.com/commitizen-tools/commitizen) configured in [`.cz.toml`](../.cz.toml) with `version_provider = "npm"` (keeping `package.json` as the single source of truth) and `bump_message = "chore(release): bump $current_version -> $new_version"`.
+
+Releases are **manual-only** via [`.github/workflows/release.yml`](../.github/workflows/release.yml) (`workflow_dispatch`):
+
+1. Open **GitHub Actions → Release → Run workflow** on `main`.
+2. Leave **`dry_run: true`** (the default) on the first run to verify `pnpm run check`, `pnpm test`, and preview the computed next version without creating commits, tags, or a GitHub Release.
+3. Re-run with **`dry_run: false`** on `main` (optionally choosing an explicit `increment` or `prerelease`) to bump `package.json`, update `CHANGELOG.md`, push the `chore(release): ...` commit and `vX.Y.Z` tag, and publish the GitHub Release.
+
+For local dry-run previews using Python Commitizen without colliding with any globally installed Node `cz-cli`:
+
+```bash
+uvx --from commitizen cz bump --dry-run --changelog
+```
+
+---
+
+## 6. Rollback
 
 If a deployment introduces a regression:
 
