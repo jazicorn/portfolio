@@ -1,7 +1,7 @@
 /**
  * Publication lifecycle status for portfolio project entries.
  */
-export type ProjectStatus = 'published' | 'draft';
+export type ProjectStatus = 'published' | 'coming-soon' | 'draft';
 
 /**
  * Semantic classification for links associated with a portfolio project.

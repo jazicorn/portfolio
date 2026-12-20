@@ -97,6 +97,12 @@
   opacity: 0.92;
 }
 
+.plateStatic,
+.plateStatic:hover {
+  opacity: 1;
+  cursor: default;
+}
+
 .plateDark {
   background-color: var(--color-dark-surface-elevated);
   color: var(--color-dark-ink);
@@ -107,6 +113,73 @@
   background-color: var(--color-surface-plate);
   color: var(--color-ink-strong);
   border: 1px solid var(--color-border);
+}
+
+.mediaFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: var(--radius-none);
+}
+
+.plateDark .mediaFrame {
+  border: 1px solid var(--color-dark-border);
+  background-color: var(--color-dark-surface-panel);
+}
+
+.plateLight .mediaFrame {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-canvas);
+}
+
+.mediaImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comingSoonVisual {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-md);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
+}
+
+.comingSoonStamp {
+  padding: 0.375rem 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono-wide);
+}
+
+.plateDark .comingSoonStamp {
+  border: 1px solid var(--color-dark-border-strong);
+  color: var(--color-dark-ink);
+}
+
+.plateLight .comingSoonStamp {
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-strong);
+}
+
+.comingSoonSub {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+}
+
+.plateDark .comingSoonSub {
+  color: var(--color-dark-ink-muted);
+}
+
+.plateLight .comingSoonSub {
+  color: var(--color-ink-muted);
 }
 
 .plateTag {
@@ -148,7 +221,8 @@
   color: var(--color-ink-muted);
 }
 
-.viewCasePill {
+.viewCasePill,
+.comingSoonPill {
   justify-self: start;
   padding: var(--space-xs) var(--space-sm);
   font-family: var(--font-mono);
@@ -167,6 +241,16 @@
   color: var(--color-dark-ink);
 }
 
+.plateDark .comingSoonPill {
+  border: 1px solid var(--color-dark-border-strong);
+  color: var(--color-dark-ink-muted);
+}
+
+.plateLight .comingSoonPill {
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-muted);
+}
+
 .captionRow {
   display: flex;
   flex-wrap: wrap;
@@ -180,7 +264,8 @@
   font-weight: 500;
 }
 
-.captionTitle {
+.captionTitle,
+.captionTitleStatic {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--text-base);

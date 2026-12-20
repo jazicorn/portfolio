@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { toggleExpandedSlug } from '../../lib/homeState';
 import { WorkEmptyState } from './WorkEmptyState';
@@ -68,13 +69,17 @@ export function WorkIndexList({
                       >
                         [ OPEN IN SLIDER ]
                       </button>
-                      <Link
-                        className={styles.caseLink}
-                        params={{ slug: project.slug }}
-                        to="/work/$slug"
-                      >
-                        Read case study ↗
-                      </Link>
+                      {isProjectNavigable(project) ? (
+                        <Link
+                          className={styles.caseLink}
+                          params={{ slug: project.slug }}
+                          to="/work/$slug"
+                        >
+                          Read case study ↗
+                        </Link>
+                      ) : (
+                        <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
+                      )}
                     </div>
                   </div>
                 ) : null}

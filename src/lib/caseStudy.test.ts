@@ -5,7 +5,7 @@ import { formatExternalHostLabel, getCaseStudyContext, splitHeadingAccent } from
 function createProject(
   slug: string,
   year: number,
-  status: 'published' | 'draft' = 'published',
+  status: 'published' | 'coming-soon' | 'draft' = 'published',
 ): ProjectEntry {
   return {
     slug,
@@ -25,6 +25,7 @@ describe('getCaseStudyContext', () => {
   const catalog = [
     createProject('vero-archive', 2026),
     createProject('kuro-studio', 2025),
+    createProject('upcoming-work', 2026, 'coming-soon'),
     createProject('draft-secret', 2026, 'draft'),
   ];
 
@@ -50,7 +51,8 @@ describe('getCaseStudyContext', () => {
     expect(single?.nextCaseIndex).toBeNull();
   });
 
-  it('returns undefined for drafts, missing slugs, or malformed slugs', () => {
+  it('returns undefined for coming-soon entries, drafts, missing slugs, or malformed slugs', () => {
+    expect(getCaseStudyContext('upcoming-work', catalog)).toBeUndefined();
     expect(getCaseStudyContext('draft-secret', catalog)).toBeUndefined();
     expect(getCaseStudyContext('unknown', catalog)).toBeUndefined();
     expect(getCaseStudyContext('../bad', catalog)).toBeUndefined();

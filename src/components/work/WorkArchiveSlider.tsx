@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, type RefObject } from 'react';
+import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { useOverlayDialog } from '../../lib/useOverlayDialog';
 import {
@@ -66,6 +67,7 @@ export function WorkArchiveSlider({
   const prevProject = prevIndex !== null ? projects[prevIndex] : undefined;
   const nextProject = nextIndex !== null ? projects[nextIndex] : undefined;
   const hasMultiple = total > 1;
+  const isActiveNavigable = isProjectNavigable(activeProject);
 
   const handleStep = (delta: -1 | 1) => {
     if (!hasMultiple) {
@@ -129,27 +131,35 @@ export function WorkArchiveSlider({
 
         <div className={styles.infoRow}>
           <div className={styles.metaGroup}>
-            <Link
-              className={styles.titleLink}
-              onClick={onClose}
-              params={{ slug: activeProject.slug }}
-              to="/work/$slug"
-            >
-              {activeProject.title}
-            </Link>
+            {isActiveNavigable ? (
+              <Link
+                className={styles.titleLink}
+                onClick={onClose}
+                params={{ slug: activeProject.slug }}
+                to="/work/$slug"
+              >
+                {activeProject.title}
+              </Link>
+            ) : (
+              <span className={styles.titleStatic}>{activeProject.title}</span>
+            )}
             <div className={styles.metaLine}>
               <span>{`ROLE: ${activeProject.role}`}</span>
               {activeProject.tags.length > 0 ? (
                 <span>{`STACK: ${activeProject.tags.join(' / ')}`}</span>
               ) : null}
-              <Link
-                className={styles.caseStudyLink}
-                onClick={onClose}
-                params={{ slug: activeProject.slug }}
-                to="/work/$slug"
-              >
-                READ CASE STUDY ↗
-              </Link>
+              {isActiveNavigable ? (
+                <Link
+                  className={styles.caseStudyLink}
+                  onClick={onClose}
+                  params={{ slug: activeProject.slug }}
+                  to="/work/$slug"
+                >
+                  READ CASE STUDY ↗
+                </Link>
+              ) : (
+                <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
+              )}
             </div>
           </div>
 

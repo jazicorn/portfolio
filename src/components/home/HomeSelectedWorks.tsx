@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { ROUTES } from '../../config/site';
+import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { formatProjectIndex } from '../../lib/homeState';
 import { formatWorkCountLabel } from '../../lib/navigation';
@@ -11,7 +12,7 @@ export interface HomeSelectedWorksProps {
 
 /**
  * Full-bleed Selected Works showcase with Japanese Shoji Aperture architectural mask
- * matching Figma 03 — Selected Works, wired to live featured portfolio projects.
+ * matching Figma 03 — Selected Works, distinguishing live case studies from coming-soon slots.
  */
 export function HomeSelectedWorks({ projects }: HomeSelectedWorksProps) {
   return (
@@ -51,42 +52,93 @@ export function HomeSelectedWorks({ projects }: HomeSelectedWorksProps) {
           </div>
         ) : (
           <ul className={styles.grid} data-motion="stagger">
-            {projects.map((project, index) => {
-              const isDarkPlate = index % 2 === 0;
-              const isLeadCard = index === 0 || index === 3;
-
-              return (
-                <li className={isLeadCard ? styles.itemWide : styles.itemNarrow} key={project.slug}>
-                  <article className={styles.card}>
-                    <Link
-                      className={isDarkPlate ? styles.plateDark : styles.plateLight}
-                      params={{ slug: project.slug }}
-                      to="/work/$slug"
-                    >
-                      <span className={styles.plateTag}>
-                        {`FIG. ${formatProjectIndex(index)} // ${project.role.toUpperCase()}`}
-                      </span>
-                      <span className={styles.plateSummary}>{project.summary}</span>
-                      <span className={styles.viewCasePill}>[ VIEW CASE ]</span>
-                    </Link>
-
-                    <div className={styles.captionRow}>
-                      <Link
-                        className={styles.captionTitle}
-                        params={{ slug: project.slug }}
-                        to="/work/$slug"
-                      >
-                        {`${formatProjectIndex(index)}  ${project.title}`}
-                      </Link>
-                      <span className={styles.captionYear}>{`${project.year} ↗`}</span>
-                    </div>
-                  </article>
-                </li>
-              );
-            })}
+            {projects.map((project, index) => (
+              <SelectedWorkCard index={index} key={project.slug} project={project} />
+            ))}
           </ul>
         )}
       </div>
     </section>
   );
+}
+
+interface SelectedWorkCardProps {
+  readonly project: ProjectEntry;
+  readonly index: number;
+}
+
+function SelectedWorkCard({ project, index }: SelectedWorkCardProps) {
+  const isDarkPlate = index % 2 === 0;
+  const isLeadCard = index === 0 || index === 3;
+  const isNavigable = isProjectNavigable(project);
+  const plateClassName = getPlateClassName(isDarkPlate, isNavigable);
+  const indexLabel = formatProjectIndex(index);
+
+  const plateContent = (
+    <>
+      <span className={styles.plateTag}>
+        {`FIG. ${indexLabel} // ${project.role.toUpperCase()}`}
+      </span>
+
+      <div className={styles.mediaFrame}>
+        {project.heroMedia?.src ? (
+          <img
+            alt={project.heroMedia.alt ?? `${project.title} preview`}
+            className={styles.mediaImage}
+            decoding="async"
+            height={project.heroMedia.height ?? 630}
+            loading="lazy"
+            src={project.heroMedia.src}
+            width={project.heroMedia.width ?? 1200}
+          />
+        ) : (
+          <div className={styles.comingSoonVisual}>
+            <span className={styles.comingSoonStamp}>COMING SOON</span>
+            <span
+              className={styles.comingSoonSub}
+            >{`${indexLabel} // CASE STUDY IN PROGRESS`}</span>
+          </div>
+        )}
+      </div>
+
+      <span className={styles.plateSummary}>{project.summary}</span>
+
+      <span className={isNavigable ? styles.viewCasePill : styles.comingSoonPill}>
+        {isNavigable ? '[ VIEW CASE ]' : '[ COMING SOON ]'}
+      </span>
+    </>
+  );
+
+  return (
+    <li className={isLeadCard ? styles.itemWide : styles.itemNarrow}>
+      <article className={styles.card}>
+        {isNavigable ? (
+          <Link className={plateClassName} params={{ slug: project.slug }} to="/work/$slug">
+            {plateContent}
+          </Link>
+        ) : (
+          <div className={plateClassName}>{plateContent}</div>
+        )}
+
+        <div className={styles.captionRow}>
+          {isNavigable ? (
+            <Link className={styles.captionTitle} params={{ slug: project.slug }} to="/work/$slug">
+              {`${indexLabel}  ${project.title}`}
+            </Link>
+          ) : (
+            <span className={styles.captionTitleStatic}>{`${indexLabel}  ${project.title}`}</span>
+          )}
+          <span className={styles.captionYear}>
+            {isNavigable ? `${project.year} ↗` : 'COMING SOON'}
+          </span>
+        </div>
+      </article>
+    </li>
+  );
+}
+
+function getPlateClassName(isDarkPlate: boolean, isNavigable: boolean): string {
+  const toneClass = (isDarkPlate ? styles.plateDark : styles.plateLight) ?? '';
+  const staticClass = styles.plateStatic ?? '';
+  return isNavigable ? toneClass : `${toneClass} ${staticClass}`.trim();
 }

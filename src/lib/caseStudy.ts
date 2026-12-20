@@ -1,4 +1,8 @@
-import { isValidProjectSlug, listProjects, normalizeProjectSlug } from '../content/projects';
+import {
+  isValidProjectSlug,
+  listNavigableProjects,
+  normalizeProjectSlug,
+} from '../content/projects';
 import { PROJECTS } from '../content/projects.data';
 import type { ProjectEntry } from '../content/types';
 import { stepSlideIndex } from './workState';
@@ -31,7 +35,7 @@ export function getCaseStudyContext(
     return undefined;
   }
 
-  const published = listProjects(entries);
+  const published = listNavigableProjects(entries);
   const caseIndex = published.findIndex((entry) => normalizeProjectSlug(entry.slug) === normalized);
 
   if (caseIndex === -1) {

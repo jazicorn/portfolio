@@ -1,5 +1,5 @@
 import { ROUTES, getProjectPath } from '../config/site';
-import { listProjects } from '../content/projects';
+import { listNavigableProjects } from '../content/projects';
 import { PROJECTS } from '../content/projects.data';
 import type { ProjectEntry } from '../content/types';
 
@@ -31,7 +31,7 @@ export interface PrerenderPage {
 export function getPrerenderPages(entries: readonly ProjectEntry[] = PROJECTS): PrerenderPage[] {
   const uniquePaths = new Set<string>(Object.values(ROUTES));
 
-  for (const project of listProjects(entries)) {
+  for (const project of listNavigableProjects(entries)) {
     uniquePaths.add(getProjectPath(project.slug));
   }
 

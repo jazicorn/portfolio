@@ -31,10 +31,11 @@ describe('getPrerenderPages', () => {
     ]);
   });
 
-  it('appends published project routes in display order while excluding drafts', () => {
+  it('appends published project routes in display order while excluding drafts and coming-soon entries', () => {
     const entries: readonly ProjectEntry[] = [
       createFixtureProject({ slug: 'beta-app', title: 'Beta', year: 2025 }),
       createFixtureProject({ slug: 'alpha-app', title: 'Alpha', year: 2026 }),
+      createFixtureProject({ slug: 'upcoming-app', title: 'Upcoming', status: 'coming-soon' }),
       createFixtureProject({ slug: 'hidden-draft', title: 'Draft', status: 'draft' }),
     ];
 

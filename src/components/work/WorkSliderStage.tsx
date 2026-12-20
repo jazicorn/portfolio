@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent } from 'react';
 import { SITE_ASSETS } from '../../config/site';
+import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { formatSlideFraction, formatTwoDigitNumber, resolveSwipeDelta } from '../../lib/workState';
 import styles from './WorkSliderStage.module.css';
@@ -118,7 +119,9 @@ export function WorkSliderStage({
 
         <div className={styles.plateTop}>
           <p className={styles.plateTag}>{formatPlateTag(activeProject, activeIndex, total)}</p>
-          <span className={styles.dragBadge}>[ DRAG / SCRUB ]</span>
+          <span className={styles.dragBadge}>
+            {isProjectNavigable(activeProject) ? '[ DRAG / SCRUB ]' : '[ COMING SOON ]'}
+          </span>
         </div>
 
         <p className={styles.plateSummary}>{activeProject.summary}</p>

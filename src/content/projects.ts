@@ -46,10 +46,28 @@ export function isSafeProjectHref(href: string): boolean {
 }
 
 /**
- * Returns all published projects in deterministic display order without mutating input.
+ * Returns true when a project has a live case study page (`/work/$slug`).
+ */
+export function isProjectNavigable(entry: ProjectEntry): boolean {
+  return entry.status === 'published';
+}
+
+/**
+ * Returns all visible projects (`published` and `coming-soon`) in deterministic display order.
  */
 export function listProjects(entries: readonly ProjectEntry[] = PROJECTS): readonly ProjectEntry[] {
-  return entries.filter((entry) => entry.status === 'published').toSorted(compareProjects);
+  return entries
+    .filter((entry) => entry.status === 'published' || entry.status === 'coming-soon')
+    .toSorted(compareProjects);
+}
+
+/**
+ * Returns only published projects that resolve to live `/work/$slug` case study routes.
+ */
+export function listNavigableProjects(
+  entries: readonly ProjectEntry[] = PROJECTS,
+): readonly ProjectEntry[] {
+  return entries.filter(isProjectNavigable).toSorted(compareProjects);
 }
 
 /**

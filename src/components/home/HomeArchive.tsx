@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { ROUTES } from '../../config/site';
+import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { toggleExpandedSlug } from '../../lib/homeState';
 import styles from './HomeArchive.module.css';
@@ -66,13 +67,17 @@ export function HomeArchive({ projects }: HomeArchiveProps) {
                       {project.tags.length > 0 ? (
                         <span>{`STACK: ${project.tags.join(' / ')}`}</span>
                       ) : null}
-                      <Link
-                        className={styles.caseLink}
-                        params={{ slug: project.slug }}
-                        to="/work/$slug"
-                      >
-                        Read case study ↗
-                      </Link>
+                      {isProjectNavigable(project) ? (
+                        <Link
+                          className={styles.caseLink}
+                          params={{ slug: project.slug }}
+                          to="/work/$slug"
+                        >
+                          Read case study ↗
+                        </Link>
+                      ) : (
+                        <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
+                      )}
                     </div>
                   </div>
                 ) : null}

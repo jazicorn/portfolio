@@ -3,7 +3,9 @@ import {
   findProjectBySlug,
   getArchiveProjects,
   getFeaturedProjects,
+  isProjectNavigable,
   isSafeProjectHref,
+  listNavigableProjects,
   listProjects,
   listProjectTags,
   validateProjectCatalog,
@@ -56,6 +58,21 @@ describe('listProjects', () => {
       'newest',
       'pinned',
     ]);
+  });
+
+  it('includes coming-soon entries in visible lists while excluding them from navigable routes', () => {
+    const live = createFixtureProject({ slug: 'live-app', status: 'published' });
+    const upcoming = createFixtureProject({ slug: 'soon-app', status: 'coming-soon' });
+    const draft = createFixtureProject({ slug: 'draft-app', status: 'draft' });
+
+    expect(listProjects([live, upcoming, draft]).map((p) => p.slug)).toEqual([
+      'live-app',
+      'soon-app',
+    ]);
+    expect(listNavigableProjects([live, upcoming, draft]).map((p) => p.slug)).toEqual(['live-app']);
+    expect(isProjectNavigable(live)).toBe(true);
+    expect(isProjectNavigable(upcoming)).toBe(false);
+    expect(findProjectBySlug('soon-app', [live, upcoming, draft])).toBeUndefined();
   });
 });
 
