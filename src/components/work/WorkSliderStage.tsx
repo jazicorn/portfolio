@@ -1,9 +1,14 @@
-import { useRef, type PointerEvent } from 'react';
+import { lazy, useRef, useState, type PointerEvent } from 'react';
 import { SITE_ASSETS } from '../../config/site';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
+import { normalizeRibbonDragOffset } from '../../lib/threeStages';
 import { formatSlideFraction, formatTwoDigitNumber, resolveSwipeDelta } from '../../lib/workState';
+import { useStagePlayback } from '../../motion/useStagePlayback';
+import { StageBoundaryView } from '../motion/WebGLStageBoundary';
 import styles from './WorkSliderStage.module.css';
+
+const WorkSliderScene = lazy(() => import('./WorkSliderScene'));
 
 interface WaveLayer {
   readonly src: string;
@@ -35,8 +40,9 @@ export interface WorkSliderStageProps {
 }
 
 /**
- * Center wavefield slide stage and flanking prev/next peek cards for WorkArchiveSlider,
- * supporting pointer drag/scrub gestures.
+ * Center slide stage and flanking prev/next peek cards for WorkArchiveSlider,
+ * combining a lazy 3D curved exhibition ribbon with live pointer drag/scrub
+ * and an automatic 8-layer SVG wavefield fallback.
  */
 export function WorkSliderStage({
   activeProject,
@@ -50,10 +56,22 @@ export function WorkSliderStage({
   onStep,
 }: WorkSliderStageProps) {
   const dragStartXRef = useRef<number | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const stagePlayback = useStagePlayback({ requireWebGL2: true });
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = event.clientX;
     capturePointerSafely(event.currentTarget, event.pointerId);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) {
+      return;
+    }
+
+    const deltaPx = event.clientX - dragStartXRef.current;
+    const width = event.currentTarget.clientWidth;
+    setDragOffset(normalizeRibbonDragOffset(deltaPx, width));
   };
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -65,6 +83,7 @@ export function WorkSliderStage({
 
     const delta = resolveSwipeDelta(dragStartXRef.current, event.clientX);
     dragStartXRef.current = null;
+    setDragOffset(0);
 
     if (delta !== 0) {
       onStep(delta);
@@ -74,7 +93,24 @@ export function WorkSliderStage({
   const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
     releasePointerSafely(event.currentTarget, event.pointerId);
     dragStartXRef.current = null;
+    setDragOffset(0);
   };
+
+  const staticWavefield = (
+    <div aria-hidden="true" className={styles.wavefield}>
+      {WAVE_LAYERS.map((wave) => (
+        <img
+          alt=""
+          className={`${styles.waveLayer} ${wave.topClass}`}
+          decoding="async"
+          height={wave.height}
+          key={wave.src}
+          src={wave.src}
+          width={980}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <div className={styles.stageRow}>
@@ -97,31 +133,56 @@ export function WorkSliderStage({
         className={styles.activePlate}
         onPointerCancel={handlePointerCancel}
         onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
       >
         <span aria-hidden="true" className={styles.gridLine1} />
         <span aria-hidden="true" className={styles.gridLine2} />
         <span aria-hidden="true" className={styles.gridLine3} />
 
-        <div aria-hidden="true" className={styles.wavefield}>
-          {WAVE_LAYERS.map((wave) => (
-            <img
-              alt=""
-              className={`${styles.waveLayer} ${wave.topClass}`}
-              decoding="async"
-              height={wave.height}
-              key={wave.src}
-              src={wave.src}
-              width={980}
-            />
-          ))}
+        <div className={styles.stageBackdrop}>
+          <StageBoundaryView
+            className={styles.stageBoundary}
+            controller={stagePlayback}
+            label="Interactive 3D work exhibition ribbon"
+            renderStage={({ isPlaying }) => (
+              <WorkSliderScene
+                activeIndex={activeIndex}
+                dragOffset={dragOffset}
+                isPlaying={isPlaying}
+                onSelectIndex={onSelectIndex}
+                slideCount={total}
+              />
+            )}
+            showControl={false}
+            staticFallback={staticWavefield}
+          />
         </div>
 
         <div className={styles.plateTop}>
           <p className={styles.plateTag}>{formatPlateTag(activeProject, activeIndex, total)}</p>
-          <span className={styles.dragBadge}>
-            {isProjectNavigable(activeProject) ? '[ DRAG / SCRUB ]' : '[ COMING SOON ]'}
-          </span>
+          <div className={styles.plateControls}>
+            {stagePlayback.playback.canTogglePlayback ? (
+              <button
+                aria-label={
+                  stagePlayback.isUserPaused ? 'Play 3D archive ribbon' : 'Pause 3D archive ribbon'
+                }
+                aria-pressed={stagePlayback.isUserPaused}
+                className={styles.pauseButton}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  stagePlayback.togglePause();
+                }}
+                onPointerDown={(event) => event.stopPropagation()}
+                type="button"
+              >
+                {stagePlayback.isUserPaused ? '[ ▶ PLAY 3D ]' : '[ || PAUSE 3D ]'}
+              </button>
+            ) : null}
+            <span className={styles.dragBadge}>
+              {isProjectNavigable(activeProject) ? '[ DRAG / SCRUB ]' : '[ COMING SOON ]'}
+            </span>
+          </div>
         </div>
 
         <p className={styles.plateSummary}>{activeProject.summary}</p>
