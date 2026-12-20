@@ -3,7 +3,8 @@ import { SITE_ASSETS } from '../../config/site';
 import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useReducedMotion } from '../../motion/useReducedMotion';
-import { WebGLStageBoundary } from '../motion/WebGLStageBoundary';
+import { useStagePlayback } from '../../motion/useStagePlayback';
+import { StageBoundaryView } from '../motion/WebGLStageBoundary';
 import { HeroMascotVideoStage } from './HeroMascotVideoStage';
 import styles from './HomeHero.module.css';
 
@@ -20,6 +21,7 @@ export function HomeHero() {
   const easternTime = useEasternTime();
   const prefersReducedMotion = useReducedMotion();
   const pointer = usePointerCoordinates(!prefersReducedMotion);
+  const stagePlayback = useStagePlayback({ requireWebGL2: false });
 
   const mascotVisual = (
     <img
@@ -84,11 +86,10 @@ export function HomeHero() {
             width={14}
           />
 
-          <WebGLStageBoundary
+          <StageBoundaryView
             className={styles.stageBoundary}
+            controller={stagePlayback}
             label="Jazicorn living mascot stage"
-            pauseLabel="[ || PAUSE ]"
-            playLabel="[ ▶ PLAY ]"
             renderStage={({ isPlaying, reportError }) => (
               <HeroMascotVideoStage
                 isPlaying={isPlaying}
@@ -98,7 +99,7 @@ export function HomeHero() {
                 webmSrc={SITE_ASSETS.heroMascotVideoWebm}
               />
             )}
-            requireWebGL2={false}
+            showControl={false}
             staticFallback={mascotVisual}
           />
         </div>
@@ -121,6 +122,24 @@ export function HomeHero() {
           <span className={styles.hudCoords}>
             {`X: ${formatCoordinateValue(pointer.x)}  Y: ${formatCoordinateValue(pointer.y)}`}
           </span>
+          {stagePlayback.playback.canTogglePlayback ? (
+            <>
+              <span aria-hidden="true" className={styles.hudSeparator}>
+                ·
+              </span>
+              <button
+                aria-label={
+                  stagePlayback.isUserPaused ? 'Play mascot animation' : 'Pause mascot animation'
+                }
+                aria-pressed={stagePlayback.isUserPaused}
+                className={styles.hudPauseButton}
+                onClick={stagePlayback.togglePause}
+                type="button"
+              >
+                {stagePlayback.isUserPaused ? '[ ▶ PLAY ]' : '[ || PAUSE ]'}
+              </button>
+            </>
+          ) : null}
         </div>
       </div>
     </section>

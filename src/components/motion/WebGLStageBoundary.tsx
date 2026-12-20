@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
-import { useStagePlayback } from '../../motion/useStagePlayback';
+import { useStagePlayback, type StagePlaybackController } from '../../motion/useStagePlayback';
 import { StageErrorBoundary } from './StageErrorBoundary';
 import styles from './WebGLStageBoundary.module.css';
 
@@ -11,6 +11,17 @@ export interface StageRenderProps {
   readonly reportError: () => void;
 }
 
+export interface StageBoundaryViewProps {
+  readonly controller: StagePlaybackController;
+  readonly label: string;
+  readonly staticFallback: ReactNode;
+  readonly renderStage: (props: StageRenderProps) => ReactNode;
+  readonly pauseLabel?: string;
+  readonly playLabel?: string;
+  readonly showControl?: boolean;
+  readonly className?: string;
+}
+
 export interface WebGLStageBoundaryProps {
   readonly label: string;
   readonly staticFallback: ReactNode;
@@ -18,25 +29,26 @@ export interface WebGLStageBoundaryProps {
   readonly pauseLabel?: string;
   readonly playLabel?: string;
   readonly requireWebGL2?: boolean;
+  readonly showControl?: boolean;
   readonly className?: string;
 }
 
 /**
- * Client-only, lazy-ready WebGL 2 stage wrapper with automatic static fallback,
- * offscreen/hidden-tab pausing, error isolation, and an accessible pause/play toggle.
+ * Presentational stage wrapper driven by an existing `StagePlaybackController`,
+ * allowing callers to place the pause/play control elsewhere (e.g. a HUD bar)
+ * without registering duplicate visibility or intersection observers.
  */
-export function WebGLStageBoundary({
+export function StageBoundaryView({
+  controller,
   label,
   staticFallback,
   renderStage,
   pauseLabel = DEFAULT_PAUSE_LABEL,
   playLabel = DEFAULT_PLAY_LABEL,
-  requireWebGL2 = true,
+  showControl = true,
   className,
-}: WebGLStageBoundaryProps) {
-  const { playback, isUserPaused, containerRef, togglePause, reportError } = useStagePlayback({
-    requireWebGL2,
-  });
+}: StageBoundaryViewProps) {
+  const { playback, isUserPaused, containerRef, togglePause, reportError } = controller;
   const rootClassName = className ? `${styles.stage} ${className}` : styles.stage;
 
   return (
@@ -51,7 +63,7 @@ export function WebGLStageBoundary({
         staticFallback
       )}
 
-      {playback.canTogglePlayback ? (
+      {showControl && playback.canTogglePlayback ? (
         <button
           aria-pressed={isUserPaused}
           className={styles.control}
@@ -63,4 +75,14 @@ export function WebGLStageBoundary({
       ) : null}
     </div>
   );
+}
+
+/**
+ * Client-only, lazy-ready motion/WebGL stage wrapper with automatic static fallback,
+ * offscreen/hidden-tab pausing, error isolation, and an optional pause/play toggle.
+ */
+export function WebGLStageBoundary({ requireWebGL2 = true, ...rest }: WebGLStageBoundaryProps) {
+  const controller = useStagePlayback({ requireWebGL2 });
+
+  return <StageBoundaryView controller={controller} {...rest} />;
 }

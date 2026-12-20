@@ -217,6 +217,36 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hudSeparator {
+  color: var(--color-border-strong);
+}
+
+.hudPauseButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0 var(--space-2xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.hudPauseButton:hover,
+.hudPauseButton:focus-visible {
+  color: var(--color-ink-strong);
+}
+
+.hudPauseButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (min-width: 48rem) {
   .railLine[data-rail='mid-left'] {
     display: block;
