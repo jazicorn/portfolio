@@ -1,17 +1,27 @@
 import { Link } from '@tanstack/react-router';
 import { useRef, useState, type RefObject } from 'react';
+import { MASCOT_CLIPS, type MascotClipMedia } from '../config/mascotClips';
 import {
   OVERLAY_NAV_ITEMS,
-  SITE_ASSETS,
+  ROUTES,
   SITE_CONTACT,
   SITE_META,
   SOCIAL_LINKS,
+  type AppRoutePath,
   type OverlayNavItem,
 } from '../config/site';
 import { formatWorkCountLabel } from '../lib/navigation';
 import { useEasternTime } from '../lib/useEasternTime';
 import { useOverlayDialog } from '../lib/useOverlayDialog';
+import { MascotClipStage } from './motion/MascotClipStage';
 import styles from './NavigationOverlay.module.css';
+
+const OVERLAY_PREVIEW_CLIPS: Readonly<Record<AppRoutePath, MascotClipMedia>> = {
+  [ROUTES.work]: MASCOT_CLIPS.seatedCoding,
+  [ROUTES.about]: MASCOT_CLIPS.chromeHeadphones,
+  [ROUTES.contact]: MASCOT_CLIPS.checkingPhone,
+  [ROUTES.home]: MASCOT_CLIPS.handsInPockets,
+};
 
 export interface NavigationOverlayProps {
   readonly id: string;
@@ -110,12 +120,11 @@ export function NavigationOverlay({
               <span>ACTIVE PREVIEW</span>
               <span>{activeItem.figureLabel}</span>
             </div>
-            <img
-              alt=""
+            <MascotClipStage
               className={styles.previewImage}
-              decoding="async"
               height={326}
-              src={SITE_ASSETS.overlayPreview}
+              isDecorative
+              media={OVERLAY_PREVIEW_CLIPS[activeItem.to]}
               width={308}
             />
             <div className={styles.previewFooter}>

@@ -97,7 +97,8 @@ export function StatusView({ code, onRetry }: StatusViewProps) {
                     isPlaying={isPlaying}
                     onError={reportError}
                     posterSrc={config.mascot.posterSrc}
-                    videoSrc={config.mascot.videoSrc}
+                    videoSrc={config.mascot.mp4Src}
+                    webmSrc={config.mascot.webmSrc}
                   />
                 )}
                 showControl={false}

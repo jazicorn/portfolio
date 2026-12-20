@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
+import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { ROUTES, SITE_ASSETS, SITE_META } from '../../config/site';
 import type { ContactDeliveryMode, ContactSubmission } from '../../lib/contactForm';
 import { useEasternTime } from '../../lib/useEasternTime';
+import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './ContactConfirmation.module.css';
 
 export interface ContactConfirmationProps {
@@ -80,12 +82,10 @@ export function ContactConfirmation({
                 src={SITE_ASSETS.accentCornerBr}
                 width={14}
               />
-              <img
-                alt="Jazicorn Option B vinyl mascot celebrating with a peace sign"
+              <MascotClipStage
                 className={styles.mascotImage}
-                decoding="async"
                 height={272}
-                src={SITE_ASSETS.mascotPeaceSign}
+                media={MASCOT_CLIPS.dance}
                 width={210}
               />
             </div>

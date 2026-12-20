@@ -1,6 +1,8 @@
+import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { SITE_ASSETS, SITE_CONTACT, SOCIAL_LINKS } from '../../config/site';
 import { formatChannelDisplayUrl } from '../../lib/contactForm';
 import { useCopyEmail } from '../../lib/useCopyEmail';
+import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './ContactDetailsColumn.module.css';
 
 /**
@@ -90,12 +92,10 @@ export function ContactDetailsColumn() {
             src={SITE_ASSETS.accentCornerBr}
             width={14}
           />
-          <img
-            alt="Jazicorn Option B vinyl mascot holding up a peace sign"
+          <MascotClipStage
             className={styles.mascotImage}
-            decoding="async"
             height={272}
-            src={SITE_ASSETS.mascotPeaceSign}
+            media={MASCOT_CLIPS.checkingPhone}
             width={210}
           />
         </div>

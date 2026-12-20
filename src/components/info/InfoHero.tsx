@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router';
+import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { ROUTES, SITE_ASSETS, SITE_CONTACT, SITE_META } from '../../config/site';
 import type { ProfileDetails } from '../../content/profile';
 import { useEasternTime } from '../../lib/useEasternTime';
+import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './InfoHero.module.css';
 
 export interface InfoHeroProps {
@@ -102,12 +104,10 @@ export function InfoHero({ bioParagraphs, profile }: InfoHeroProps) {
               src={SITE_ASSETS.accentCornerBr}
               width={14}
             />
-            <img
-              alt="Jazicorn Option B vinyl mascot wearing chrome headphones"
+            <MascotClipStage
               className={styles.mascotImage}
-              decoding="async"
               height={268}
-              src={SITE_ASSETS.mascotChromeHeadphones}
+              media={MASCOT_CLIPS.chromeHeadphones}
               width={268}
             />
           </div>

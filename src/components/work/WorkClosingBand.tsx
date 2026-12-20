@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router';
+import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { ROUTES, SITE_ASSETS } from '../../config/site';
+import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './WorkClosingBand.module.css';
 
 /**
@@ -42,14 +44,13 @@ export function WorkClosingBand() {
           </div>
         </div>
 
-        <img
-          alt=""
+        <MascotClipStage
+          blendMode="multiply"
           className={styles.peekingMascot}
-          data-motion="parallax-peeking"
-          decoding="async"
+          dataMotion="parallax-peeking"
           height={180}
-          loading="lazy"
-          src={SITE_ASSETS.mascotPeekingFooter}
+          isDecorative
+          media={MASCOT_CLIPS.peekingFooter}
           width={180}
         />
       </div>

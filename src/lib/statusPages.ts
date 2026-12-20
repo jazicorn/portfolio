@@ -1,4 +1,5 @@
-import { ROUTES, SITE_ASSETS, SITE_CONTACT, SOCIAL_LINKS, type AppRoutePath } from '../config/site';
+import { MASCOT_CLIPS, type MascotClipMedia } from '../config/mascotClips';
+import { ROUTES, SITE_CONTACT, SOCIAL_LINKS, type AppRoutePath } from '../config/site';
 
 export type HttpStatusCode = 403 | 404 | 500 | 503;
 
@@ -25,13 +26,6 @@ export type StatusAction =
       readonly email: string;
     };
 
-export interface StatusMascotMedia {
-  readonly videoSrc: string;
-  readonly posterSrc: string;
-  readonly alt: string;
-  readonly stageLabel: string;
-}
-
 export interface StatusPageConfig {
   readonly code: HttpStatusCode;
   readonly theme: StatusTheme;
@@ -40,7 +34,7 @@ export interface StatusPageConfig {
   readonly headingAccent: string;
   readonly description: string;
   readonly statusSignal: string;
-  readonly mascot: StatusMascotMedia;
+  readonly mascot: MascotClipMedia;
   readonly primaryAction: StatusAction;
   readonly secondaryAction: StatusAction;
 }
@@ -63,12 +57,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     description:
       'The page you requested does not exist or may have moved. Head back home or browse selected work.',
     statusSignal: 'ROUTE UNMATCHED',
-    mascot: {
-      videoSrc: SITE_ASSETS.mascotSeatedCodingVideo,
-      posterSrc: SITE_ASSETS.mascotSeatedCoding,
-      alt: 'Jazicorn Option B vinyl mascot seated with a laptop',
-      stageLabel: 'Animated Jazicorn mascot seated with a laptop',
-    },
+    mascot: MASCOT_CLIPS.seatedCoding,
     primaryAction: { kind: 'route', label: '← RETURN HOME', to: ROUTES.home },
     secondaryAction: { kind: 'route', label: 'VIEW WORK INDEX ↗', to: ROUTES.work },
   },
@@ -81,12 +70,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     description:
       'Something failed on the edge runtime while fulfilling this request. Try reloading or reach out directly if it persists.',
     statusSignal: 'WORKER EXCEPTION',
-    mascot: {
-      videoSrc: SITE_ASSETS.mascotSeatedCodingVideo,
-      posterSrc: SITE_ASSETS.mascotSeatedCoding,
-      alt: 'Jazicorn Option B vinyl mascot seated with a laptop',
-      stageLabel: 'Animated Jazicorn mascot seated with a laptop',
-    },
+    mascot: MASCOT_CLIPS.seatedCoding,
     primaryAction: { kind: 'retry', label: '↻ RETRY REQUEST' },
     secondaryAction: { kind: 'route', label: 'CONTACT DIRECT ↗', to: ROUTES.contact },
   },
@@ -99,12 +83,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     description:
       'This resource is private or requires authorization. Return to the public portfolio or send a direct message for access.',
     statusSignal: 'ACCESS DENIED',
-    mascot: {
-      videoSrc: SITE_ASSETS.mascotHandsInPocketsVideo,
-      posterSrc: SITE_ASSETS.mascotHandsInPockets,
-      alt: 'Jazicorn Option B vinyl mascot standing with hands in pockets',
-      stageLabel: 'Animated Jazicorn mascot standing with hands in pockets',
-    },
+    mascot: MASCOT_CLIPS.handsInPockets,
     primaryAction: { kind: 'route', label: '← RETURN HOME', to: ROUTES.home },
     secondaryAction: { kind: 'route', label: 'CONTACT DIRECT ↗', to: ROUTES.contact },
   },
@@ -117,12 +96,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     description:
       'jazicorn.dev is briefly offline while new builds and edge updates roll out. Check back shortly or follow along on GitHub.',
     statusSignal: 'DEPLOY IN PROGRESS',
-    mascot: {
-      videoSrc: SITE_ASSETS.mascotChromeHeadphonesVideo,
-      posterSrc: SITE_ASSETS.mascotChromeHeadphones,
-      alt: 'Jazicorn Option B vinyl mascot wearing chrome headphones',
-      stageLabel: 'Animated Jazicorn mascot putting on chrome headphones',
-    },
+    mascot: MASCOT_CLIPS.chromeHeadphones,
     primaryAction: { kind: 'external', label: 'CHECK GITHUB ↗', href: GITHUB_URL },
     secondaryAction: { kind: 'mailto', label: 'EMAIL DIRECT ↗', email: SITE_CONTACT.email },
   },

@@ -38,12 +38,13 @@ describe('getStatusPageConfig', () => {
   });
 
   it.each(ALL_STATUS_CODES)(
-    'assigns local mp4 clip, static webp poster, and labels for HTTP %i',
+    'assigns optimized mp4/webm clips, static webp poster, and labels for HTTP %i',
     (code) => {
       const config = getStatusPageConfig(code);
 
       expect(config.code).toBe(code);
-      expect(config.mascot.videoSrc).toMatch(/^\/videos\/clips\/.+\.mp4$/);
+      expect(config.mascot.mp4Src).toMatch(/^\/videos\/mascot\/.+\.mp4$/);
+      expect(config.mascot.webmSrc).toMatch(/^\/videos\/mascot\/.+\.webm$/);
       expect(config.mascot.posterSrc).toMatch(/^\/images\/.+\.webp$/);
       expect(config.mascot.alt.length).toBeGreaterThan(0);
       expect(config.mascot.stageLabel.length).toBeGreaterThan(0);

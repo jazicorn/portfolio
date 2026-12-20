@@ -1,0 +1,21 @@
+.frame {
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-canvas);
+}
+
+.frame[data-blend='multiply'] {
+  mix-blend-mode: multiply;
+}
+
+.boundary {
+  width: 100%;
+  height: 100%;
+}
+
+.fallbackImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
+import { MASCOT_CLIPS } from '../../config/mascotClips';
+import { ROUTES, SITE_CONTACT } from '../../config/site';
 import { PROFILE_DETAILS } from '../../content/profile.data';
+import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './HomeAboutTeaser.module.css';
 
 /**
@@ -49,13 +51,10 @@ export function HomeAboutTeaser() {
         </div>
 
         <div className={styles.mascotWrap}>
-          <img
-            alt="Jazicorn Option B vinyl mascot seated cross-legged coding on a silver laptop"
+          <MascotClipStage
             className={styles.mascotImage}
-            decoding="async"
             height={240}
-            loading="lazy"
-            src={SITE_ASSETS.mascotSeatedCoding}
+            media={MASCOT_CLIPS.seatedCoding}
             width={240}
           />
         </div>

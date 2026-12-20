@@ -5,7 +5,9 @@ import { ContactDetailsColumn } from '../components/contact/ContactDetailsColumn
 import { ContactForm, type ContactSubmitSuccess } from '../components/contact/ContactForm';
 import { ContactStatusRail } from '../components/contact/ContactStatusRail';
 import styles from '../components/contact/ContactWorkspace.module.css';
-import { ROUTES, SITE_ASSETS } from '../config/site';
+import { MascotClipStage } from '../components/motion/MascotClipStage';
+import { MASCOT_CLIPS } from '../config/mascotClips';
+import { ROUTES } from '../config/site';
 import { buildPageHead } from '../lib/seo';
 
 export const Route = createFileRoute('/contact')({
@@ -72,14 +74,13 @@ function ContactPage() {
         </div>
       </div>
 
-      <img
-        alt=""
+      <MascotClipStage
+        blendMode="multiply"
         className={styles.peekingMascot}
-        data-motion="parallax-peeking"
-        decoding="async"
+        dataMotion="parallax-peeking"
         height={180}
-        loading="lazy"
-        src={SITE_ASSETS.mascotPeekingFooter}
+        isDecorative
+        media={MASCOT_CLIPS.peekingFooter}
         width={180}
       />
     </section>
