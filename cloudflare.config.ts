@@ -13,7 +13,7 @@ const config: CloudflareConfig = {
     env: {
       EMAIL: {
         type: 'send-email',
-        destinationAddress: 'hello@jazicorn.dev',
+        destinationAddress: 'jazicorndev@gmail.com',
       },
     },
   },

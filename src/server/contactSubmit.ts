@@ -85,7 +85,7 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
       return {
         ok: false,
         errorCode: 'bot-rejected',
-        message: 'Unable to process this request. Please email hello@jazicorn.dev directly.',
+        message: `Unable to process this request. Please email ${SITE_CONTACT.email} directly.`,
       };
     }
 
@@ -118,8 +118,7 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
       return {
         ok: false,
         errorCode: 'not-configured',
-        message:
-          'Contact verification is not configured on this environment. Please email hello@jazicorn.dev directly.',
+        message: `Contact verification is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
       };
     }
 
@@ -147,8 +146,7 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
       return {
         ok: false,
         errorCode: 'not-configured',
-        message:
-          'Email delivery is not configured on this environment. Please email hello@jazicorn.dev directly.',
+        message: `Email delivery is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
       };
     }
 
@@ -170,7 +168,7 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
       return {
         ok: false,
         errorCode: 'delivery-failed',
-        message: 'Message delivery failed temporarily. Please email hello@jazicorn.dev directly.',
+        message: `Message delivery failed temporarily. Please email ${SITE_CONTACT.email} directly.`,
       };
     }
   });

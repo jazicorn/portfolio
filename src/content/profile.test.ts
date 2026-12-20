@@ -12,8 +12,33 @@ describe('formatExperienceSubtitle', () => {
     expect(formatExperienceSubtitle([])).toBe('EXPERIENCE  ·  IN PREPARATION');
   });
 
-  it('computes earliest start year, PRESENT suffix, and zero-padded role count', () => {
-    expect(formatExperienceSubtitle(EXPERIENCE_ENTRIES)).toBe('2019 — PRESENT  ·  04 ROLES');
+  it('formats the live experience catalog with earliest year and zero-padded count', () => {
+    expect(formatExperienceSubtitle(EXPERIENCE_ENTRIES)).toBe('2022 — SELECTED ROLES  ·  03 ROLES');
+  });
+
+  it('uses PRESENT suffix when a role is flagged current', () => {
+    const activeEntries: readonly ExperienceEntry[] = [
+      {
+        id: 'current',
+        period: '2025 — NOW',
+        startYear: 2025,
+        isCurrent: true,
+        role: 'Engineer',
+        company: 'Example Co',
+        stack: ['TypeScript'],
+      },
+      {
+        id: 'prior',
+        period: '2022 — 2025',
+        startYear: 2022,
+        isCurrent: false,
+        role: 'Support',
+        company: 'Prior Co',
+        stack: ['SQL'],
+      },
+    ];
+
+    expect(formatExperienceSubtitle(activeEntries)).toBe('2022 — PRESENT  ·  02 ROLES');
   });
 
   it('uses SELECTED ROLES suffix when no role is flagged current', () => {

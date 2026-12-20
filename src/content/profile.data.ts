@@ -1,23 +1,19 @@
 import type { CapabilityGroup, ExperienceEntry, PrincipleItem, ProfileDetails } from './profile';
 
 /**
- * Profile quick-facts metadata for the Info route.
- * Temporary visual preview values (`currently`, `nowPlaying`) mirror the Figma mockup
- * and should be replaced with final personal details prior to production launch.
+ * Profile quick-facts metadata for the Info route and Home telemetry strip.
  */
 export const PROFILE_DETAILS: ProfileDetails = {
-  disciplines: 'Systems · Interactive · 3D',
-  currently: 'Lorem Studio · Lead Eng',
-  nowPlaying: 'Shibuya Ambient Vol. 2',
-  resumeHref: '/resume-preview.pdf',
+  disciplines: 'Backend · Web · Developer Tools',
+  currently: 'Building developer tools & AI platforms',
 };
 
 /**
  * Core engineering bio paragraphs displayed in the Info hero.
  */
 export const PROFILE_BIO: readonly string[] = [
-  'I design and engineer resilient web applications, editorial interfaces, and real-time interactive tools with an emphasis on strict type safety, speed, and tactile craft.',
-  'Working across systems architecture, modern CSS, accessibility, and progressive WebGL stages, I aim to ship software that stays fast on every device and calm under complexity.',
+  'I build developer tools, resilient web applications, and backend platforms to solve problems I’ve run into myself—bringing together full-lifecycle engineering and customer-facing root-cause investigation.',
+  'Across Java REST APIs, TypeScript, React, Python, and SQL, I focus on clean architecture, accessibility, automated testing, and AI-assisted workflows that stay reliable for both engineers and the people using the software.',
 ];
 
 /**
@@ -45,45 +41,35 @@ export const PROFILE_PRINCIPLES: readonly PrincipleItem[] = [
 ];
 
 /**
- * Temporary Figma visual preview placeholders for local layout review.
- * Replace with verified career history prior to production launch.
+ * Career experience ledger displayed on the Info route.
  */
 export const EXPERIENCE_ENTRIES: readonly ExperienceEntry[] = [
   {
-    id: 'lead-frontend-engineer',
-    period: '2024 — NOW',
-    startYear: 2024,
-    isCurrent: true,
-    role: 'Lead Frontend Engineer',
-    company: 'Lorem Studio',
-    stack: ['TypeScript', 'React', 'WebGL'],
+    id: 'thoughtworks-software-developer',
+    period: '2025 — 2026',
+    startYear: 2025,
+    isCurrent: false,
+    role: 'Software Developer',
+    company: 'Thoughtworks',
+    stack: ['Java', 'REST APIs', 'TypeScript', 'SQL'],
   },
   {
-    id: 'senior-design-engineer',
-    period: '2022 — 2024',
+    id: 'relativity-technical-support-specialist',
+    period: '2025',
+    startYear: 2025,
+    isCurrent: false,
+    role: 'Technical Support Specialist',
+    company: 'Relativity',
+    stack: ['SQL Server', 'Enterprise SaaS', 'Root Cause'],
+  },
+  {
+    id: 'leadventure-tech-support-specialist-iii',
+    period: '2022 — 2025',
     startYear: 2022,
     isCurrent: false,
-    role: 'Senior Design Engineer',
-    company: 'Kuro Interactive',
-    stack: ['Design Systems', 'Motion', 'GLSL'],
-  },
-  {
-    id: 'full-stack-developer',
-    period: '2020 — 2022',
-    startYear: 2020,
-    isCurrent: false,
-    role: 'Full-Stack Developer',
-    company: 'Vero Labs',
-    stack: ['Cloudflare', 'Node', 'Architecture'],
-  },
-  {
-    id: 'creative-developer',
-    period: '2019 — 2020',
-    startYear: 2019,
-    isCurrent: false,
-    role: 'Creative Developer',
-    company: 'Solis Digital',
-    stack: ['Interactive Web', 'CSS', 'Canvas'],
+    role: 'Tech Support Specialist III',
+    company: 'LeadVenture™',
+    stack: ['JavaScript', 'HTML/CSS', 'REST APIs'],
   },
 ];
 
@@ -92,36 +78,36 @@ export const EXPERIENCE_ENTRIES: readonly ExperienceEntry[] = [
  */
 export const CAPABILITY_GROUPS: readonly CapabilityGroup[] = [
   {
-    id: 'engineering-systems',
-    title: 'Engineering & Systems',
+    id: 'backend-systems',
+    title: 'Backend & Systems',
     items: [
-      'TypeScript & Modern JavaScript',
-      'React, TanStack Start, Vite & SSR Architecture',
-      'Cloudflare Workers, D1 & Edge Systems',
-      'Design Systems & Token Pipelines',
-      'Accessibility & Core Web Vitals',
+      'Java & REST API Services',
+      'SQL & Relational Databases (SQL Server)',
+      'TypeScript & Python',
+      'Root Cause Analysis & Debugging',
+      'Cloudflare Workers & Edge Architecture',
     ],
   },
   {
-    id: 'interactive-3d',
-    title: 'Interactive & 3D',
+    id: 'frontend-web-craft',
+    title: 'Frontend & Web Craft',
     items: [
-      'Three.js, WebGL & Custom GLSL Shaders',
-      'GSAP, Lenis Smooth Scroll & Physics',
-      'Micro-Interactions & Kinetic Type',
-      'Canvas & Generative ASCII Graphics',
-      'Reduced-Motion Progressive Fallbacks',
+      'React, TanStack Start & Vite',
+      'Modern HTML, CSS / LESS & Design Tokens',
+      'Accessibility (WCAG 2.2 AA) & SEO',
+      'Automated Testing (Vitest, Jest, Storybook)',
+      'Motion & Interactive Interfaces (GSAP, Lenis)',
     ],
   },
   {
-    id: 'design-tooling',
-    title: 'Design & Tooling',
+    id: 'ai-engineering-workflow',
+    title: 'AI & Engineering Workflow',
     items: [
-      'Figma Systems & Prototyping',
-      'Editorial Grid & Art Direction',
-      'Automated Testing & CI/CD Workflows',
-      'Technical Writing & Architecture Docs',
-      'Developer Tooling & CLI Utilities',
+      'Multi-Agent AI & RAG Pipelines (Pydantic AI)',
+      'Eval-Driven Development',
+      'AI-Assisted Engineering (Claude Code)',
+      'CI/CD & GitHub Actions',
+      'Technical Documentation & Cross-Team Comms',
     ],
   },
 ];

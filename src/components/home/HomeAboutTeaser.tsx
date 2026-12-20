@@ -25,8 +25,8 @@ export function HomeAboutTeaser() {
 
           <div className={styles.bioRow}>
             <p className={styles.bio}>
-              I build type-safe interfaces, edge-delivered web architectures, and expressive
-              interactive experiences with accessibility and speed treated as core engineering
+              I build developer tools, backend APIs, and resilient web platforms to solve problems
+              I’ve run into myself—treating accessibility, testing, and speed as core engineering
               requirements.
             </p>
             <Link className={styles.ctaButton} to={ROUTES.about}>

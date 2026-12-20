@@ -17,9 +17,9 @@ export const SITE_META = {
  * Verified contact and location details surfaced in site chrome and contact surfaces.
  */
 export const SITE_CONTACT = {
-  email: 'hello@jazicorn.dev',
-  location: 'United States · Remote',
-  availability: 'Open for select 2026 roles',
+  email: 'jazicorndev@gmail.com',
+  location: 'United States',
+  availability: 'Open for select 2027 roles',
 } as const;
 
 /**
@@ -150,14 +150,11 @@ export const OVERLAY_NAV_ITEMS: readonly OverlayNavItem[] = [
 ];
 
 /**
- * External channel links rendered in navigation and footer.
- * Temporary Figma visual preview placeholders — replace with verified profile URLs before launch.
+ * Verified external channel links rendered in navigation and footer.
  */
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.example/jazicorn' },
-  { label: 'LinkedIn', href: 'https://linkedin.example/in/jazicorn' },
-  { label: 'Read.cv', href: 'https://read.example/jazicorn' },
-  { label: 'X', href: 'https://x.example/jazicorn' },
+  { label: 'GitHub', href: 'https://github.com/jazicorn' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jasmine-anderson-dev/' },
 ];
 
 /**

@@ -105,8 +105,8 @@ export function HomeHero() {
         </div>
 
         <p className={styles.intro}>
-          Creative software engineer building resilient web systems and tactile interfaces — based
-          in the United States.
+          Software engineer building developer tools, platforms, and resilient web interfaces —
+          based in the United States.
         </p>
       </div>
 

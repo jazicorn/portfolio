@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { SITE_CONTACT } from '../../config/site';
 import {
   CONTACT_FIELD_LIMITS,
   hasContactFormErrors,
@@ -104,7 +105,7 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
     } catch (error) {
       console.error('Contact inquiry request failed.', error);
       setServerError(
-        'Could not reach the contact service. Please email hello@jazicorn.dev directly.',
+        `Could not reach the contact service. Please email ${SITE_CONTACT.email} directly.`,
       );
       setTurnstileResetCount((count) => count + 1);
     } finally {
