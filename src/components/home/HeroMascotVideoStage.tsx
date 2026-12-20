@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
 import styles from './HeroMascotVideoStage.module.css';
 
+const DEFAULT_VIDEO_LABEL = 'Animated Jazicorn Option B vinyl mascot loop';
+
 export interface HeroMascotVideoStageProps {
   readonly videoSrc: string;
   readonly webmSrc?: string;
   readonly posterSrc: string;
+  readonly ariaLabel?: string;
   readonly isPlaying: boolean;
   readonly onError: () => void;
 }
@@ -17,6 +20,7 @@ export function HeroMascotVideoStage({
   videoSrc,
   webmSrc,
   posterSrc,
+  ariaLabel = DEFAULT_VIDEO_LABEL,
   isPlaying,
   onError,
 }: HeroMascotVideoStageProps) {
@@ -44,7 +48,7 @@ export function HeroMascotVideoStage({
 
   return (
     <video
-      aria-label="Animated Jazicorn Option B vinyl mascot loop"
+      aria-label={ariaLabel}
       autoPlay
       className={styles.video}
       disablePictureInPicture

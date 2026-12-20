@@ -1,6 +1,7 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { NotFoundView } from '../components/NotFoundView';
+import { RouteErrorView } from '../components/RouteErrorView';
 import { SiteShell } from '../components/SiteShell';
 import { SmoothScrollProvider } from '../components/motion/SmoothScrollProvider';
 import { SITE_META } from '../config/site';
@@ -25,19 +26,19 @@ export const Route = createRootRoute({
       ],
     };
   },
+  shellComponent: RootDocument,
   component: RootComponent,
   notFoundComponent: NotFoundView,
+  errorComponent: RouteErrorView,
 });
 
 function RootComponent() {
   return (
-    <RootDocument>
-      <SmoothScrollProvider>
-        <SiteShell>
-          <Outlet />
-        </SiteShell>
-      </SmoothScrollProvider>
-    </RootDocument>
+    <SmoothScrollProvider>
+      <SiteShell>
+        <Outlet />
+      </SiteShell>
+    </SmoothScrollProvider>
   );
 }
 

@@ -7,7 +7,7 @@ import { useCopyEmail } from '../lib/useCopyEmail';
 import { useRouteMotion } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
-import { SiteHeader } from './SiteHeader';
+import { SiteHeader, type SiteHeaderTone } from './SiteHeader';
 import styles from './SiteShell.module.css';
 
 const MAIN_CONTENT_ID = 'main-content';
@@ -16,13 +16,14 @@ const MODAL_DIALOG_SELECTOR = '[role="dialog"][aria-modal="true"]';
 
 export interface SiteShellProps {
   readonly children: ReactNode;
+  readonly headerTone?: SiteHeaderTone;
 }
 
 /**
  * Shared semantic document layout composing the skip link, Figma top navigation,
  * main content landmark, dark footer, and full-screen navigation overlay.
  */
-export function SiteShell({ children }: SiteShellProps) {
+export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpenedOnPath, setMenuOpenedOnPath] = useState<string | null>(null);
   const isMenuOpen = menuOpenedOnPath === pathname;
@@ -53,6 +54,7 @@ export function SiteShell({ children }: SiteShellProps) {
         menuButtonRef={menuButtonRef}
         onOpenMenu={openMenu}
         overlayId={OVERLAY_DIALOG_ID}
+        tone={headerTone}
       />
 
       <main className={styles.main} id={MAIN_CONTENT_ID} ref={mainRef} tabIndex={-1}>
