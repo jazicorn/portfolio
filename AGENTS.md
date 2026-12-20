@@ -178,11 +178,23 @@ The standalone phrase `skip verification` changes verification only; it does not
 - Approval of a plan does not waive the coding standards. If the plan would force a violation, flag it before proceeding.
 - The same rule applies to "approved," "I approve," "go ahead," "do it," and "yes, do it."
 
-### Draft
+### Draft a commit message
 
-- For "draft" alone or at the start of a message, inspect staged and unstaged changes (`git diff`, `git status`). Draft a commit message summarizing them for review, using any following text as context. Do not run `git commit`.
-- The message must follow Conventional Commits guidelines: `type(scope): imperative summary`, first line 72 characters or fewer.
-- Use bullets after the first line, not paragraphs. Output the whole message in one copyable code block.
+When the message begins with `draft`, inspect `git status`, `git diff` and `git diff --cached`.
+Account for relevant untracked files. Treat additional text as context. Return the draft in one
+copyable code block, with no commit command:
+
+- Use Conventional Commits: `type(scope): imperative summary`, at most 72 characters.
+- Use only one scope in a draft commit message (do not list multiple or comma-separated scopes;
+  choose the single primary scope when changes span areas).
+- Treat `release` as a protected scope reserved for release commits
+  ([`.github/workflows/release.yml`](.github/workflows/release.yml)); never use `release` as the
+  scope in a draft commit message.
+- Follow with high-level, outcome-focused bullet points summarizing behavior and intent rather than
+  enumerating file paths, not paragraphs.
+- Keep each bullet point on a single line with no continuation indents.
+- Never create the commit. If Git metadata is unavailable, disclose the missing evidence instead of
+  inventing a diff.
 
 ---
 

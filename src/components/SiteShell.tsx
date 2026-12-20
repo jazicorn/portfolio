@@ -8,6 +8,7 @@ import { useRouteMotion } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader, type SiteHeaderTone } from './SiteHeader';
+import { SitePreloader } from './SitePreloader';
 import styles from './SiteShell.module.css';
 
 const MAIN_CONTENT_ID = 'main-content';
@@ -76,6 +77,8 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
         projectCount={projectCount}
         returnFocusRef={menuButtonRef}
       />
+
+      <SitePreloader />
     </div>
   );
 }
