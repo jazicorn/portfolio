@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { REDUCED_MOTION_QUERY } from '../motion/capabilities';
 import {
+  PRELOADER_SKIP_ATTRIBUTE,
   PRELOADER_STORAGE_KEY,
+  buildPreloaderBootstrapScript,
   computePreloaderProgress,
   readPreloaderSeen,
   shouldShowPreloader,
@@ -29,6 +32,17 @@ describe('shouldShowPreloader', () => {
     expect(shouldShowPreloader({ hasSeenInSession: false, prefersReducedMotion: true })).toBe(
       false,
     );
+  });
+});
+
+describe('buildPreloaderBootstrapScript', () => {
+  it('embeds the session key, reduced-motion query, and skip attribute', () => {
+    const script = buildPreloaderBootstrapScript();
+
+    expect(script).toContain(JSON.stringify(PRELOADER_STORAGE_KEY));
+    expect(script).toContain(JSON.stringify(PRELOADER_SKIP_ATTRIBUTE));
+    expect(script).toContain(JSON.stringify(REDUCED_MOTION_QUERY));
+    expect(script).toContain('document.documentElement.setAttribute');
   });
 });
 

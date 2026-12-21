@@ -5,6 +5,7 @@ import { RouteErrorView } from '../components/RouteErrorView';
 import { SiteShell } from '../components/SiteShell';
 import { SmoothScrollProvider } from '../components/motion/SmoothScrollProvider';
 import { SITE_META } from '../config/site';
+import { buildPreloaderBootstrapScript } from '../lib/preloaderState';
 import { buildPageHead, buildSiteIconLinks, buildSiteStructuredDataScript } from '../lib/seo';
 import globalCssUrl from '../styles/global.css?url';
 
@@ -24,7 +25,7 @@ export const Route = createRootRoute({
         { rel: 'stylesheet', href: globalCssUrl },
         ...defaultHead.links,
       ],
-      headScripts: [buildSiteStructuredDataScript()],
+      headScripts: [{ children: buildPreloaderBootstrapScript() }, buildSiteStructuredDataScript()],
     };
   },
   shellComponent: RootDocument,

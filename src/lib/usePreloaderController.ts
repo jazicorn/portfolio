@@ -51,7 +51,7 @@ interface ExitSequenceOptions {
  * Escape-key dismissal, and guaranteed cleanup on skip or unmount.
  */
 export function usePreloaderController(): PreloaderController {
-  const [phase, setPhase] = useState<PreloaderPhase>('hidden');
+  const [phase, setPhase] = useState<PreloaderPhase>('loading');
   const [progress, setProgress] = useState(0);
   const stopRunRef = useRef<(() => void) | null>(null);
 
@@ -75,7 +75,6 @@ export function usePreloaderController(): PreloaderController {
       return;
     }
 
-    setPhase('loading');
     const stopRun = startPreloaderRun({
       storage,
       onProgress: setProgress,

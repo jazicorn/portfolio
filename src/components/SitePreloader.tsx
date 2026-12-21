@@ -13,13 +13,13 @@ const SKIP_BUTTON_LABEL = '[ SKIP / ESC ]';
 
 /**
  * Full-viewport Obsidian Curtain preloader matching Figma Loading (`146:15` / `146:70` / `147:70`).
- * Runs once per browser session on initial client hydration, skips immediately for SSR and
- * `prefers-reduced-motion: reduce`, and lifts upward once fonts and readiness settle.
+ * Renders from the prerendered document so it covers the page before hydration, while the early
+ * bootstrap attribute hides it immediately for returning sessions and `prefers-reduced-motion`.
  */
 export function SitePreloader() {
   const { phase, progress, skip } = usePreloaderController();
 
-  if (phase === 'hidden' || phase === 'done') {
+  if (phase === 'done') {
     return null;
   }
 

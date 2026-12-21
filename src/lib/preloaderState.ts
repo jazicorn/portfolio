@@ -1,10 +1,13 @@
+import { REDUCED_MOTION_QUERY } from '../motion/capabilities';
+
 export const PRELOADER_STORAGE_KEY = 'jazicorn:preloader-seen';
+export const PRELOADER_SKIP_ATTRIBUTE = 'data-preloader-skip';
 export const PRELOADER_MIN_DURATION_MS = 950;
 export const PRELOADER_MAX_DURATION_MS = 1800;
 export const PRELOADER_READY_HOLD_MS = 220;
 export const PRELOADER_EXIT_DURATION_MS = 520;
 
-export type PreloaderPhase = 'hidden' | 'loading' | 'ready' | 'exiting' | 'done';
+export type PreloaderPhase = 'loading' | 'ready' | 'exiting' | 'done';
 
 export interface PreloaderVisibilityInput {
   readonly hasSeenInSession: boolean;
@@ -33,6 +36,14 @@ export function shouldShowPreloader({
   prefersReducedMotion,
 }: PreloaderVisibilityInput): boolean {
   return !hasSeenInSession && !prefersReducedMotion;
+}
+
+/**
+ * Builds the early inline bootstrap script that marks sessions which should skip the
+ * preloader before first paint, matching the client controller's visibility rules.
+ */
+export function buildPreloaderBootstrapScript(): string {
+  return `(function(){var seen=false;var reduce=false;try{seen=window.sessionStorage.getItem(${JSON.stringify(PRELOADER_STORAGE_KEY)})==='1';}catch(error){}try{reduce=!!(window.matchMedia&&window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches);}catch(error){}if(seen||reduce){document.documentElement.setAttribute(${JSON.stringify(PRELOADER_SKIP_ATTRIBUTE)},'true');}})();`;
 }
 
 /**
