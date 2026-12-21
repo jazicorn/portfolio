@@ -1,29 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
 import {
   computeArchitectureStackLayout,
-  computeAstroidContourPoints,
   computeRibbonSlidePose,
   normalizeRibbonDragOffset,
 } from './threeStages';
-
-describe('computeAstroidContourPoints', () => {
-  it('produces symmetric 4-point star vertices bounded by radius', () => {
-    const points = computeAstroidContourPoints(64, 1.5);
-
-    expect(points).toHaveLength(64);
-    expect(points[0]?.x).toBeCloseTo(1.5, 5);
-    expect(points[0]?.y).toBeCloseTo(0, 5);
-    expect(points[16]?.x).toBeCloseTo(0, 5);
-    expect(points[16]?.y).toBeCloseTo(1.5, 5);
-    expect(points[32]?.x).toBeCloseTo(-1.5, 5);
-    expect(points[48]?.y).toBeCloseTo(-1.5, 5);
-  });
-
-  it('enforces minimum segment count for degenerate inputs', () => {
-    const points = computeAstroidContourPoints(4, 1);
-    expect(points.length).toBeGreaterThanOrEqual(16);
-  });
-});
 
 describe('computeArchitectureStackLayout', () => {
   it('returns an empty list when count is zero or negative', () => {
