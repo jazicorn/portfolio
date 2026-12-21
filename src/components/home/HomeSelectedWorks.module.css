@@ -66,11 +66,11 @@
 .inner {
   position: relative;
   z-index: 1;
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-2xl) var(--gutter-inline);
+  padding: var(--space-section) var(--gutter-inline) var(--space-section-half);
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-section-half);
 }
 
 .header {
@@ -85,7 +85,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-3xl);
-  line-height: 1.05;
+  line-height: var(--leading-heading);
   letter-spacing: -0.03em;
   color: var(--color-ink-strong);
 }
@@ -102,6 +102,9 @@
 }
 
 .allWorkLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-inline);
   color: var(--color-ink-strong);
   font-weight: 500;
   text-decoration: none;
@@ -161,36 +164,18 @@
 .plateDark,
 .plateLight {
   min-height: 20rem;
-  padding: var(--space-lg);
-  border-radius: var(--radius-none);
-  text-decoration: none;
-  display: grid;
-  align-content: space-between;
-  gap: var(--space-lg);
-  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
-.plateDark:hover,
-.plateLight:hover {
-  opacity: 0.92;
-}
-
-.plateStatic,
-.plateStatic:hover {
-  opacity: 1;
+.plateStatic {
   cursor: default;
 }
 
 .plateDark {
-  background-color: var(--color-dark-surface-elevated);
-  color: var(--color-dark-ink);
-  border: 1px solid var(--color-dark-border);
+  composes: projectPlate darkProjectPlate from global;
 }
 
 .plateLight {
-  background-color: var(--color-surface-plate);
-  color: var(--color-ink-strong);
-  border: 1px solid var(--color-border);
+  composes: projectPlate from global;
 }
 
 .mediaFrame {
@@ -246,68 +231,36 @@
   color: var(--color-ink-strong);
 }
 
-.comingSoonSub {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-mono);
-}
-
-.plateDark .comingSoonSub {
-  color: var(--color-dark-ink-muted);
-}
-
-.plateLight .comingSoonSub {
-  color: var(--color-ink-muted);
-}
-
+.comingSoonPill,
+.comingSoonSub,
 .plateTag {
+  text-wrap: balance;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-mono);
 }
 
+.plateDark .comingSoonPill,
+.plateDark .comingSoonSub,
 .plateDark .plateTag {
   color: var(--color-dark-ink-muted);
 }
 
+.plateLight .comingSoonPill,
+.plateLight .comingSoonSub,
 .plateLight .plateTag {
   color: var(--color-ink-muted);
 }
 
 .plateSummary {
-  max-width: 44ch;
+  max-width: var(--measure-card);
+  text-wrap: pretty;
   font-size: var(--text-base);
   line-height: var(--leading-normal);
 }
 
-.viewCasePill,
-.comingSoonPill {
-  justify-self: start;
-  padding: var(--space-xs) var(--space-sm);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-mono);
-}
-
-.plateDark .viewCasePill {
-  background-color: var(--color-canvas);
-  color: var(--color-ink-strong);
-}
-
-.plateLight .viewCasePill {
-  background-color: var(--color-dark-surface);
-  color: var(--color-dark-ink);
-}
-
-.plateDark .comingSoonPill {
-  border: 1px solid var(--color-dark-border-strong);
-  color: var(--color-dark-ink-muted);
-}
-
-.plateLight .comingSoonPill {
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-ink-muted);
+.viewCasePill {
+  composes: caseAction from global;
 }
 
 .captionRow {

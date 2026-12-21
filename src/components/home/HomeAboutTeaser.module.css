@@ -1,7 +1,7 @@
 .section {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-2xl) var(--gutter-inline);
+  padding: var(--space-section-half) var(--gutter-inline) var(--space-section);
 }
 
 .layout {
@@ -44,8 +44,9 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-cta);
-  line-height: 0.98;
-  letter-spacing: -0.032em;
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-cta);
+  text-wrap: balance;
   color: var(--color-ink-strong);
 }
 
@@ -57,33 +58,19 @@
 }
 
 .bio {
-  max-width: 56ch;
+  max-width: var(--measure-prose);
+  text-wrap: balance;
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
 }
 
 .ctaButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--radius-none);
-  background-color: var(--color-dark-surface);
-  color: var(--color-dark-ink);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-mono);
-  text-decoration: none;
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.ctaButton:hover {
-  opacity: 0.85;
+  composes: actionControl from global;
 }
 
 .telemetryStrip {
+  text-wrap: pretty;
   list-style: none;
   margin: 0;
   padding: var(--space-md) 0 0;

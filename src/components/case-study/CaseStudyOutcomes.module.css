@@ -1,7 +1,7 @@
 .section {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-xl) var(--gutter-inline) var(--space-2xl);
+  padding: var(--space-section-half) var(--gutter-inline) var(--space-section);
 }
 
 .header {
@@ -18,8 +18,8 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-2xl);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   color: var(--color-ink-strong);
 }
 
@@ -58,6 +58,7 @@
 }
 
 .title {
+  text-wrap: balance;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.25rem;
@@ -67,6 +68,8 @@
 }
 
 .detail {
+  max-width: var(--measure-prose);
+  text-wrap: pretty;
   font-size: 0.9375rem;
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);

@@ -6,6 +6,8 @@
   --header-signal: var(--color-signal-light);
   --header-focus: var(--color-focus);
 
+  display: grid;
+  min-height: var(--nav-height);
   border-block-end: 1px solid var(--header-border);
   background-color: var(--header-bg);
 }
@@ -20,8 +22,8 @@
 }
 
 .inner {
-  max-width: var(--container-max);
-  min-height: var(--nav-height);
+  width: 100%;
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: var(--space-sm) var(--gutter-inline);
   display: flex;
@@ -77,6 +79,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-height: var(--control-height-compact);
   gap: var(--space-xs);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -102,6 +105,7 @@
 }
 
 .menuButton {
+  min-height: var(--control-height);
   padding: var(--space-2xs) 0;
   border: 0;
   border-radius: var(--radius-none);
@@ -112,7 +116,7 @@
   font-size: var(--text-xs);
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: opacity var(--duration-fast) var(--ease-standard);
+  text-underline-offset: 0.2em;
 }
 
 .brand:focus-visible,
@@ -123,8 +127,11 @@
   outline-offset: var(--focus-offset);
 }
 
-.menuButton:hover {
-  opacity: 0.7;
+.menuButton:hover,
+.navLink:hover,
+.navLinkActive:hover,
+.brand:hover .wordmark {
+  text-decoration: underline;
 }
 
 @media (min-width: 48rem) {

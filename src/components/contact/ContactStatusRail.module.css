@@ -4,7 +4,7 @@
 }
 
 .inner {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   min-height: 2.75rem;
   padding: var(--space-xs) var(--gutter-inline);

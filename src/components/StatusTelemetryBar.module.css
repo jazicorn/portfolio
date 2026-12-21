@@ -20,7 +20,7 @@
 }
 
 .inner {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: 0.875rem var(--gutter-inline);
   display: flex;

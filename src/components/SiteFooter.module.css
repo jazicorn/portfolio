@@ -13,7 +13,7 @@
 .inner {
   position: relative;
   z-index: 1;
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: var(--space-xl) var(--gutter-inline) var(--space-lg);
   display: grid;
@@ -49,28 +49,28 @@
   color: var(--color-dark-ink-secondary);
 }
 
-.itemLink {
-  text-decoration: none;
+.itemLink,
+.itemButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-inline);
   justify-self: start;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
-.itemLink:hover {
+.itemLink:hover,
+.itemButton:hover {
+  color: var(--color-dark-ink);
   text-decoration: underline;
 }
 
 .itemButton {
-  justify-self: start;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   text-align: start;
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.itemButton:hover {
-  opacity: 0.75;
-  text-decoration: underline;
 }
 
 .colophon {

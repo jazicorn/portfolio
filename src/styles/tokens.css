@@ -78,14 +78,23 @@
 
     /* Line Heights & Letter Spacing */
     --leading-display: 0.96;
+    --leading-headline: 0.98;
+    --leading-heading: 1.05;
     --leading-tight: 1.15;
+    --leading-lead: 1.6;
     --leading-normal: 1.62;
 
     --tracking-display: -0.035em;
+    --tracking-cta: -0.032em;
     --tracking-heading: -0.02em;
     --tracking-serif-accent: -0.005em;
     --tracking-mono: 0.08em;
     --tracking-mono-wide: 0.12em;
+
+    /* Reading measures */
+    --measure-summary: 34ch;
+    --measure-card: 44ch;
+    --measure-prose: 48ch;
 
     /* Sharp 0px Architecture & Spacing Scale */
     --radius-none: 0px;
@@ -98,12 +107,30 @@
     --space-xl: 3.5rem;
     --space-2xl: 5rem;
     --space-3xl: 7.5rem;
+    --space-section: clamp(var(--space-xl), 8vw, var(--space-2xl));
+    --space-section-half: calc(var(--space-section) / 2);
 
     /* Responsive Layout & Focus Geometry */
     --container-reading: 48rem;
     --container-max: 82rem;
     --gutter-inline: clamp(1.5rem, 4.44vw, 4rem);
+    /* Border-box frames include both gutters outside the content limit. */
+    --frame-max: calc(var(--container-max) + 2 * var(--gutter-inline));
+    --frame-inset: max(var(--gutter-inline), (100% - var(--container-max)) / 2);
+    --crosshair-offset: 0.375rem;
+    --crosshair-inset: calc(var(--gutter-inline) - var(--crosshair-offset));
     --nav-height: 4.75rem;
+
+    /* Interactive boundaries stay distinct from decorative hairlines. */
+    --color-control-border: color-mix(in srgb, var(--color-ink) 52%, transparent);
+    --color-dark-control-border: color-mix(in srgb, var(--color-dark-ink) 42%, transparent);
+    --control-height: 2.75rem;
+    --control-height-compact: 2rem;
+    --control-height-inline: 1.5rem;
+    --control-padding: var(--space-sm) var(--space-md);
+    --control-padding-compact: var(--space-2xs) var(--space-sm);
+    --control-icon-gap: var(--space-xs);
+    --plate-spacing: clamp(var(--space-md), 3vw, var(--space-lg));
 
     --focus-offset: 0.1875rem;
     --focus-width: 0.125rem;
@@ -113,6 +140,7 @@
     --duration-base: 220ms;
     --duration-slow: 420ms;
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --control-transition: var(--duration-fast) var(--ease-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {

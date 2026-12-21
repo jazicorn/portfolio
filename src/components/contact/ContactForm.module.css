@@ -42,10 +42,10 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
+  gap: var(--control-icon-gap);
+  min-height: var(--control-height);
   padding: 0.625rem 1rem;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-none);
   background-color: var(--color-canvas);
   color: var(--color-ink-secondary);
@@ -60,9 +60,10 @@
     color var(--duration-fast) var(--ease-standard);
 }
 
-.option:hover {
+.option:hover:not(:has(.optionInput:disabled)) {
   border-color: var(--color-ink-strong);
-  color: var(--color-ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .option:has(.optionInput:checked) {
@@ -125,7 +126,7 @@
   display: grid;
   gap: 0.625rem;
   padding: 0.75rem 0 1rem;
-  border-block-end: 1px solid var(--color-border-strong);
+  border-block-end: 1px solid var(--color-control-border);
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
@@ -152,6 +153,10 @@
 }
 
 @media (forced-colors: active) {
+  .option:has(.optionInput:checked) {
+    text-decoration: underline;
+  }
+
   .fieldBlock:focus-within,
   .fieldBlockError:focus-within {
     outline: var(--focus-width) solid transparent;
@@ -217,7 +222,7 @@
 .textarea::placeholder {
   font-weight: 400;
   color: var(--color-ink-muted);
-  opacity: 0.72;
+  opacity: 1;
 }
 
 .input:focus,
@@ -261,24 +266,8 @@
 }
 
 .submitButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1.125rem 2rem;
-  border: 0;
-  border-radius: var(--radius-none);
-  background-color: var(--color-dark-surface);
-  color: var(--color-dark-ink);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.submitButton:hover:not(:disabled) {
-  opacity: 0.88;
+  composes: actionControl from global;
+  padding-inline: var(--space-lg);
 }
 
 .submitButton:disabled {
@@ -288,7 +277,8 @@
 
 .submitMeta {
   font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
+  text-wrap: balance;
   letter-spacing: 0.06em;
   color: var(--color-ink-muted);
 }

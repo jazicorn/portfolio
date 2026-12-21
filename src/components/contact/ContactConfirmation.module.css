@@ -18,6 +18,12 @@
   gap: var(--space-lg);
 }
 
+@media (width < 24rem) {
+  .matCard {
+    padding-inline: var(--space-sm);
+  }
+}
+
 .swatchBar {
   position: absolute;
   inset-block-start: -1px;
@@ -177,13 +183,15 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: clamp(2.5rem, 6.6vw, 6rem);
-  line-height: 0.98;
+  line-height: var(--leading-headline);
   letter-spacing: -0.038em;
   color: var(--color-ink-strong);
 }
 
 .summary {
-  max-width: 48ch;
+  max-width: var(--measure-prose);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
@@ -196,40 +204,12 @@
   gap: var(--space-sm);
 }
 
-.primaryAction,
-.secondaryAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.875rem 1.5rem;
-  border-radius: var(--radius-none);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-mono);
-  text-decoration: none;
-  cursor: pointer;
-}
-
 .primaryAction {
-  background-color: var(--color-dark-surface);
-  color: var(--color-dark-ink);
-  font-weight: 600;
-}
-
-.primaryAction:hover {
-  opacity: 0.88;
+  composes: actionControl from global;
 }
 
 .secondaryAction {
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-canvas);
-  color: var(--color-ink-strong);
-  font-weight: 500;
-}
-
-.secondaryAction:hover {
-  border-color: var(--color-ink-strong);
+  composes: actionControl secondaryControl from global;
 }
 
 .statusBar {
@@ -238,7 +218,7 @@
 }
 
 .statusInner {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: 0.875rem var(--gutter-inline);
   display: flex;

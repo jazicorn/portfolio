@@ -1,9 +1,9 @@
 .wrapper {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-lg) var(--gutter-inline) var(--space-2xl);
+  padding: var(--space-section-half) var(--gutter-inline) var(--space-section);
   display: grid;
-  gap: var(--space-2xl);
+  gap: var(--space-section);
 }
 
 .section {
@@ -26,10 +26,11 @@
 
 .heading {
   max-width: 14ch;
+  text-wrap: balance;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-3xl);
-  line-height: 0.98;
+  line-height: var(--leading-headline);
   letter-spacing: -0.028em;
   color: var(--color-ink-strong);
 }
@@ -39,17 +40,21 @@
   gap: var(--space-md);
 }
 
+.leadParagraph,
+.bodyParagraph {
+  max-width: var(--measure-prose);
+  text-wrap: pretty;
+}
+
 .leadParagraph {
-  max-width: 62ch;
   font-size: var(--text-lg);
-  line-height: 1.6;
+  line-height: var(--leading-lead);
   color: var(--color-ink-strong);
 }
 
 .bodyParagraph {
-  max-width: 62ch;
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
 }
 

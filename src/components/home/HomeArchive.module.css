@@ -1,7 +1,7 @@
 .section {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-xl) var(--gutter-inline) var(--space-2xl);
+  padding: var(--space-section-half) var(--gutter-inline);
   display: grid;
   gap: var(--space-md);
 }

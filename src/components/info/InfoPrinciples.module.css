@@ -4,7 +4,7 @@
 }
 
 .inner {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
   padding: var(--space-xl) var(--gutter-inline);
   display: grid;
@@ -12,6 +12,7 @@
 }
 
 .crosshairRow {
+  margin-inline: calc(-1 * var(--crosshair-offset));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -31,13 +32,13 @@
 }
 
 .crosshair::before {
-  inset-block-start: 0.375rem;
+  inset-block-start: var(--crosshair-offset);
   inset-inline: 0;
   height: 1px;
 }
 
 .crosshair::after {
-  inset-inline-start: 0.375rem;
+  inset-inline-start: var(--crosshair-offset);
   inset-block: 0;
   width: 1px;
 }
@@ -77,7 +78,7 @@
   font-weight: 700;
   font-size: clamp(1.75rem, 2.8vw, 2.375rem);
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-heading);
   color: var(--color-dark-ink);
 }
 
@@ -87,6 +88,7 @@
 
 .description {
   max-width: 40ch;
+  text-wrap: pretty;
   font-size: var(--text-sm);
   line-height: 1.65;
   color: var(--color-dark-ink-muted);

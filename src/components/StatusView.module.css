@@ -10,7 +10,7 @@
   --status-primary-bg: var(--color-dark-surface);
   --status-primary-ink: var(--color-dark-ink);
   --status-secondary-bg: var(--color-canvas);
-  --status-secondary-border: var(--color-border-strong);
+  --status-secondary-border: var(--color-control-border);
   --status-secondary-hover-border: var(--color-ink-strong);
   --status-secondary-ink: var(--color-ink-strong);
   --status-stage-border: transparent;
@@ -41,7 +41,7 @@
   --status-primary-bg: var(--color-dark-ink);
   --status-primary-ink: var(--color-dark-surface);
   --status-secondary-bg: var(--color-dark-surface-elevated);
-  --status-secondary-border: var(--color-dark-border-strong);
+  --status-secondary-border: var(--color-dark-control-border);
   --status-secondary-hover-border: var(--color-dark-ink);
   --status-secondary-ink: var(--color-dark-ink);
   --status-stage-border: var(--color-dark-border-strong);
@@ -241,13 +241,14 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-display);
   color: var(--status-heading-color);
 }
 
 .description {
-  max-width: 48ch;
+  max-width: var(--measure-prose);
+  text-wrap: balance;
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
   color: var(--status-copy-color);
@@ -260,33 +261,15 @@
   gap: var(--space-sm);
 }
 
-.primaryAction,
-.secondaryAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.875rem 1.5rem;
-  border-radius: var(--radius-none);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-mono);
-  text-decoration: none;
-  cursor: pointer;
-}
-
 .primaryAction {
-  border: 1px solid transparent;
+  composes: actionControl from global;
   background-color: var(--status-primary-bg);
   color: var(--status-primary-ink);
-  font-weight: 600;
-}
-
-.primaryAction:hover {
-  opacity: 0.88;
 }
 
 .secondaryAction {
-  border: 1px solid var(--status-secondary-border);
+  composes: actionControl from global;
+  border-color: var(--status-secondary-border);
   background-color: var(--status-secondary-bg);
   color: var(--status-secondary-ink);
   font-weight: 500;

@@ -1,7 +1,7 @@
 .section {
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-2xl) var(--gutter-inline) var(--space-xl);
+  padding: var(--space-section) var(--gutter-inline) var(--space-section-half);
 }
 
 .grid {
@@ -70,7 +70,7 @@
 
 .plateNote {
   align-self: end;
-  max-width: 44ch;
+  max-width: var(--measure-card);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
 }
@@ -84,6 +84,7 @@
 }
 
 .caption {
+  text-wrap: pretty;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: 0.04em;

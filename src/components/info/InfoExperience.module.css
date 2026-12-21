@@ -11,9 +11,9 @@
 .inner {
   position: relative;
   z-index: 1;
-  max-width: var(--container-max);
+  max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-2xl) var(--gutter-inline) var(--space-xl);
+  padding: var(--space-section) var(--gutter-inline) var(--space-section-half);
 }
 
 .header {
@@ -30,8 +30,8 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: var(--text-2xl);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   color: var(--color-ink-strong);
 }
 
@@ -112,6 +112,7 @@
 }
 
 .role {
+  text-wrap: balance;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.375rem;

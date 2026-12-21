@@ -21,11 +21,154 @@
   a {
     color: inherit;
     text-underline-offset: 0.2em;
-    transition: opacity var(--duration-fast) var(--ease-standard);
   }
 
   a:hover {
-    opacity: 0.75;
+    text-decoration: underline;
+  }
+
+  /* Composed by CSS modules; surface-specific colors stay with each component. */
+  .actionControl,
+  .compactControl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--control-icon-gap);
+    border: 1px solid transparent;
+    border-radius: var(--radius-none);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: var(--tracking-mono);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition:
+      background-color var(--control-transition),
+      border-color var(--control-transition),
+      color var(--control-transition);
+  }
+
+  .actionControl {
+    min-height: var(--control-height);
+    padding: var(--control-padding);
+    font-size: var(--text-xs);
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-ink);
+  }
+
+  .secondaryControl,
+  .inverseControl {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-strong);
+  }
+
+  .secondaryControl {
+    border-color: var(--color-control-border);
+    font-weight: 500;
+  }
+
+  .compactControl {
+    min-height: var(--control-height-compact);
+    padding: var(--control-padding-compact);
+    font-size: var(--text-2xs);
+    background: transparent;
+    border-color: var(--color-control-border);
+    color: var(--color-ink-secondary);
+    font-weight: 500;
+  }
+
+  .copyControl {
+    /* Reserve both label widths, including mono tracking, during confirmation. */
+    min-inline-size: calc(10em + 2 * var(--space-sm));
+    white-space: nowrap;
+  }
+
+  :is(.secondaryControl, .compactControl):hover:not(:disabled) {
+    border-color: currentColor;
+    color: var(--color-ink-strong);
+  }
+
+  :is(.actionControl, .compactControl):is(:hover, :active):not(:disabled) {
+    text-decoration: underline;
+  }
+
+  :is(.actionControl, .compactControl):active:not(:disabled) {
+    text-decoration-thickness: 2px;
+  }
+
+  .viewSwitcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .viewSwitcher button {
+    min-height: var(--control-height-compact);
+    padding: var(--space-2xs);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    background: transparent;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color var(--control-transition);
+  }
+
+  .viewSwitcher button:hover:not(:disabled) {
+    border-block-end-color: currentColor;
+  }
+
+  /* Forced colors paints transparent borders, masking the selected view. */
+  @media (forced-colors: active) {
+    .viewSwitcher button:not([aria-pressed='true']) {
+      border-block-end-style: none;
+    }
+  }
+
+  .projectPlate {
+    display: grid;
+    align-content: space-between;
+    gap: var(--plate-spacing);
+    padding: var(--plate-spacing);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-none);
+    background-color: var(--color-surface-plate);
+    color: var(--color-ink-strong);
+    transition: border-color var(--control-transition);
+  }
+
+  .darkProjectPlate {
+    --plate-hover-rule: var(--color-dark-control-border);
+    --case-action-bg: var(--color-canvas);
+    --case-action-ink: var(--color-ink-strong);
+    border-color: var(--color-dark-border);
+    background-color: var(--color-dark-surface-elevated);
+    color: var(--color-dark-ink);
+  }
+
+  a.projectPlate {
+    text-decoration: none;
+  }
+
+  a.projectPlate:is(:hover, :focus-visible) {
+    border-color: var(--plate-hover-rule, var(--color-control-border));
+  }
+
+  .caseAction {
+    justify-self: start;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--case-action-bg, var(--color-dark-surface));
+    color: var(--case-action-ink, var(--color-dark-ink));
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-mono);
+  }
+
+  a.projectPlate:is(:hover, :focus-visible) .caseAction {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   :focus-visible {
