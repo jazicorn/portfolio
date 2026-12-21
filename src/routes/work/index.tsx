@@ -9,6 +9,7 @@ import { ROUTES } from '../../config/site';
 import { listProjects, listProjectTags } from '../../content/projects';
 import { buildPageHead } from '../../lib/seo';
 import { clampSlideIndex, filterProjectsByTag, type WorkLayoutMode } from '../../lib/workState';
+import { useRouteMotion } from '../../motion/useRouteMotion';
 
 export const Route = createFileRoute('/work/')({
   loader: () => {
@@ -37,6 +38,7 @@ export const Route = createFileRoute('/work/')({
 
 function WorkIndexPage() {
   const { projects, tags } = Route.useLoaderData();
+  useRouteMotion();
   const [layoutMode, setLayoutMode] = useState<WorkLayoutMode>('grid');
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [isSliderOpen, setIsSliderOpen] = useState(false);

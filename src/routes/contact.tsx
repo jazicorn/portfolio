@@ -9,6 +9,7 @@ import { MascotClipStage } from '../components/motion/MascotClipStage';
 import { MASCOT_CLIPS } from '../config/mascotClips';
 import { ROUTES } from '../config/site';
 import { buildPageHead } from '../lib/seo';
+import { useRouteMotion } from '../motion/useRouteMotion';
 
 export const Route = createFileRoute('/contact')({
   head: () => {
@@ -29,6 +30,7 @@ export const Route = createFileRoute('/contact')({
 
 function ContactPage() {
   const [result, setResult] = useState<ContactSubmitSuccess | null>(null);
+  useRouteMotion(result?.deliveryMode);
 
   if (result) {
     return (

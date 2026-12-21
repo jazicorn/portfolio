@@ -8,6 +8,7 @@ import { HomeSelectedWorks } from '../components/home/HomeSelectedWorks';
 import { ROUTES } from '../config/site';
 import { getFeaturedProjects, getHomeArchiveProjects } from '../content/projects';
 import { buildPageHead } from '../lib/seo';
+import { useRouteMotion } from '../motion/useRouteMotion';
 
 export const Route = createFileRoute('/')({
   loader: () => ({
@@ -27,6 +28,7 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   const { featuredProjects, archiveProjects } = Route.useLoaderData();
+  useRouteMotion();
 
   return (
     <>

@@ -5,7 +5,7 @@ import { listProjects } from '../content/projects';
 import { canHandleShortcut } from '../lib/navigation';
 import { PRELOADER_ACTIVE_ATTRIBUTE } from '../lib/preloaderState';
 import { useCopyEmail } from '../lib/useCopyEmail';
-import { useRouteMotion } from '../motion/useRouteMotion';
+import { RouteMotionScope } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader, type SiteHeaderTone } from './SiteHeader';
@@ -35,8 +35,6 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
   const mainRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const projectCount = listProjects().length;
-
-  useRouteMotion(mainRef, pathname);
 
   useEffect(() => {
     if (previousPath.current === pathname) return;
@@ -71,7 +69,7 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
       />
 
       <main className={styles.main} id={MAIN_CONTENT_ID} ref={mainRef} tabIndex={-1}>
-        {children}
+        <RouteMotionScope value={mainRef}>{children}</RouteMotionScope>
       </main>
 
       <SiteFooter

@@ -38,6 +38,10 @@ This keeps initial JavaScript bundles lean, prevents server/prerender runtime fa
 - [`.codex/engineering/REACT_CONVENTIONS.md`](../.codex/engineering/REACT_CONVENTIONS.md) (Section 1: Rendering and Hydration)
 - [`.codex/design/MOTION.md`](../.codex/design/MOTION.md) (Level 3 — Signature)
 
+Each page uses [`useRouteMotion`](../src/motion/useRouteMotion.ts) to start GSAP after React commits the page. `SiteShell` provides the shared `<main>` ref, but its mount does not signal that the lazy route has hydrated. Starting GSAP from the shell can change server-rendered styles before React checks them. The page owns cleanup when its content key changes, it unmounts, or reduced motion is enabled.
+
+**Three.js clock migration:** React Three Fiber 9.8.2 constructs `THREE.Clock` when it creates a canvas. Three.js has deprecated that constructor since r183. Changing the scenes' reads of `state.clock.elapsedTime` alone cannot remove the warning. [Upstream tracks removal in Fiber v10](https://github.com/pmndrs/react-three-fiber/issues/3741). When stable Fiber and Drei releases support the migration together, update both scenes to the supported timing API and verify pause, resume, and static fallback behavior.
+
 ### 2. Vite+ Script & Verification Alignment
 
 Vite+ consolidates linting, formatting, type-checking, and testing under `vp` (`vp dev`, `vp check`, `vp test`, `vp build`) instead of separate ESLint and Prettier setups.

@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { createContext, useContext, useLayoutEffect, type RefObject } from 'react';
 import {
   EDITORIAL_MOTION_CONFIG,
   computeCappedStagger,
@@ -9,20 +9,21 @@ import { loadGsapRuntime, type GsapRuntime } from './gsapRuntime';
 import { useIsMounted } from './useIsMounted';
 import { useReducedMotion } from './useReducedMotion';
 
+/** The shell owns the main landmark, but can hydrate before the lazy route inside it. */
+export const RouteMotionScope = createContext<RefObject<HTMLElement | null> | null>(null);
+
 /**
- * Registers restrained, route-scoped GSAP editorial choreography inside a container
- * and reverts all inline styles cleanly on route change, unmount, or reduced motion.
+ * Start motion from the committed page, never from the shell's navigation state.
+ * Pass a content key when the route swaps views without unmounting the page.
  */
-export function useRouteMotion(
-  containerRef: RefObject<HTMLElement | null>,
-  pathname: string,
-): void {
+export function useRouteMotion(contentKey?: string): void {
+  const containerRef = useContext(RouteMotionScope);
   const isMounted = useIsMounted();
   const prefersReducedMotion = useReducedMotion();
   const isEnabled = shouldEnableEditorialMotion({ isMounted, prefersReducedMotion });
 
-  useEffect(() => {
-    const container = containerRef.current;
+  useLayoutEffect(() => {
+    const container = containerRef?.current;
 
     if (!isEnabled || !container) {
       return;
@@ -32,7 +33,7 @@ export function useRouteMotion(
     let revertContext: (() => void) | undefined;
 
     void loadGsapRuntime().then((runtime) => {
-      if (isCancelled || !runtime || !containerRef.current) {
+      if (isCancelled || !runtime || containerRef.current !== container) {
         return;
       }
 
@@ -43,15 +44,15 @@ export function useRouteMotion(
         animatePeekingMascots(runtime, container);
       }, container);
 
-      runtime.ScrollTrigger.refresh();
       revertContext = () => ctx.revert();
+      runtime.ScrollTrigger.refresh();
     });
 
     return () => {
       isCancelled = true;
       revertContext?.();
     };
-  }, [containerRef, isEnabled, pathname]);
+  }, [containerRef, isEnabled, contentKey]);
 }
 
 function animateHeroTargets({ gsap }: GsapRuntime, container: HTMLElement): void {

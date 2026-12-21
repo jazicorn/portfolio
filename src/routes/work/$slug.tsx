@@ -8,6 +8,7 @@ import { CaseStudyOutcomes } from '../../components/case-study/CaseStudyOutcomes
 import { getProjectPath } from '../../config/site';
 import { getCaseStudyContext } from '../../lib/caseStudy';
 import { buildPageHead } from '../../lib/seo';
+import { useRouteMotion } from '../../motion/useRouteMotion';
 
 export const Route = createFileRoute('/work/$slug')({
   loader: ({ params }) => {
@@ -47,6 +48,7 @@ export const Route = createFileRoute('/work/$slug')({
 
 function ProjectDetailPage() {
   const { project, caseIndex, totalCases, nextProject, nextCaseIndex } = Route.useLoaderData();
+  useRouteMotion(project.slug);
 
   return (
     <article aria-labelledby="project-heading">

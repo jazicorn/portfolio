@@ -13,6 +13,7 @@ import {
   PROFILE_PRINCIPLES,
 } from '../content/profile.data';
 import { buildPageHead } from '../lib/seo';
+import { useRouteMotion } from '../motion/useRouteMotion';
 
 export const Route = createFileRoute('/about')({
   head: () => {
@@ -32,6 +33,8 @@ export const Route = createFileRoute('/about')({
 });
 
 function AboutPage() {
+  useRouteMotion();
+
   return (
     <article aria-labelledby="about-heading">
       <InfoHero bioParagraphs={PROFILE_BIO} profile={PROFILE_DETAILS} />
