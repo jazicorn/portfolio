@@ -55,45 +55,40 @@ export function WorkSliderStage({
   onSelectIndex,
   onStep,
 }: WorkSliderStageProps) {
-  const dragStartXRef = useRef<number | null>(null);
+  const drag = useRef<{ id: number; startX: number } | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const stagePlayback = useStagePlayback({ requireWebGL2: true });
+  const canDrag = total > 1;
+  const isNavigable = isProjectNavigable(activeProject);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    dragStartXRef.current = event.clientX;
+    if (!canDrag || !event.isPrimary || event.button !== 0 || drag.current) return;
+    drag.current = { id: event.pointerId, startX: event.clientX };
     capturePointerSafely(event.currentTarget, event.pointerId);
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) {
+    if (drag.current?.id !== event.pointerId) {
       return;
     }
 
-    const deltaPx = event.clientX - dragStartXRef.current;
+    const deltaPx = event.clientX - drag.current.startX;
     const width = event.currentTarget.clientWidth;
     setDragOffset(normalizeRibbonDragOffset(deltaPx, width));
   };
 
-  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    releasePointerSafely(event.currentTarget, event.pointerId);
-
-    if (dragStartXRef.current === null) {
-      return;
-    }
-
-    const delta = resolveSwipeDelta(dragStartXRef.current, event.clientX);
-    dragStartXRef.current = null;
+  const resetDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
     setDragOffset(0);
-
-    if (delta !== 0) {
-      onStep(delta);
-    }
+    releasePointerSafely(event.currentTarget, event.pointerId);
   };
 
-  const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
-    releasePointerSafely(event.currentTarget, event.pointerId);
-    dragStartXRef.current = null;
-    setDragOffset(0);
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.id !== event.pointerId) return;
+    const delta = resolveSwipeDelta(drag.current.startX, event.clientX);
+    resetDrag(event);
+    if (delta !== 0) onStep(delta);
   };
 
   const staticWavefield = (
@@ -131,7 +126,9 @@ export function WorkSliderStage({
 
       <div
         className={styles.activePlate}
-        onPointerCancel={handlePointerCancel}
+        data-draggable={canDrag}
+        onLostPointerCapture={resetDrag}
+        onPointerCancel={resetDrag}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -179,9 +176,11 @@ export function WorkSliderStage({
                 {stagePlayback.isUserPaused ? '[ ▶ PLAY 3D ]' : '[ || PAUSE 3D ]'}
               </button>
             ) : null}
-            <span className={styles.dragBadge}>
-              {isProjectNavigable(activeProject) ? '[ DRAG / SCRUB ]' : '[ COMING SOON ]'}
-            </span>
+            {canDrag || !isNavigable ? (
+              <span className={styles.dragBadge}>
+                {isNavigable ? '[ DRAG / SCRUB ]' : '[ COMING SOON ]'}
+              </span>
+            ) : null}
           </div>
         </div>
 

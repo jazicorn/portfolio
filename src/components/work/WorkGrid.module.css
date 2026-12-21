@@ -63,21 +63,19 @@
 }
 
 .grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-xl);
+  composes: projectGrid from global;
 }
 
-.itemWide,
+.itemWide {
+  composes: projectWide from global;
+}
+
 .itemNarrow {
-  min-width: 0;
+  composes: projectNarrow from global;
 }
 
 .card {
-  display: grid;
-  gap: var(--space-sm);
+  composes: projectCard from global;
 }
 
 .plateDark,
@@ -233,10 +231,20 @@
   gap: var(--space-sm);
 }
 
-@media (width < 24rem) {
+@media (width < 48rem) {
+  .captionRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
   .captionMeta {
-    width: 100%;
-    justify-content: space-between;
+    display: contents;
+  }
+
+  .sliderJump {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
 
@@ -252,19 +260,13 @@
   color: var(--color-ink-muted);
 }
 
-@media (min-width: 64rem) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-2xl) var(--space-xl);
-    align-items: start;
-  }
+@container site (min-width: 64rem) {
+  .itemWide:only-child {
+    /* Center a single result without stretching its seven-column plate. */
+    --column-pitch: calc((100% + var(--project-column-gap)) / var(--project-columns));
 
-  .itemWide {
-    grid-column: span 7;
-  }
-
-  .itemNarrow {
-    grid-column: span 5;
-    margin-block-start: var(--space-2xl);
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(var(--column-pitch) * var(--project-wide-span) - var(--project-column-gap));
   }
 }

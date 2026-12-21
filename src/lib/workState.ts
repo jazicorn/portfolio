@@ -10,6 +10,11 @@ export interface AdjacentSlideIndices {
 const SLIDE_NUMBER_PAD_LENGTH = 2;
 export const DEFAULT_SWIPE_THRESHOLD_PX = 48;
 
+/** Distinguish repeated project names by their position in the filtered view. */
+export function formatSlideDescription(title: string, index: number, total: number): string {
+  return `${title}, project ${clampSlideIndex(index, total) + 1} of ${total}`;
+}
+
 /**
  * Filters a project list by a case-insensitive tag match, returning all projects when no tag is selected.
  */

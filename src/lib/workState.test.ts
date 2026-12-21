@@ -4,6 +4,7 @@ import {
   clampSlideIndex,
   filterProjectsByTag,
   formatSlideCounter,
+  formatSlideDescription,
   formatSlideFraction,
   formatTwoDigitNumber,
   getAdjacentSlideIndices,
@@ -73,6 +74,12 @@ describe('slide index navigation helpers', () => {
 });
 
 describe('slide formatting helpers', () => {
+  it('distinguishes identically named projects and uses the filtered catalog size', () => {
+    expect(formatSlideDescription('Coming soon', 1, 4)).toBe('Coming soon, project 2 of 4');
+    expect(formatSlideDescription('Coming soon', 2, 4)).toBe('Coming soon, project 3 of 4');
+    expect(formatSlideDescription('Portfolio', 0, 1)).toBe('Portfolio, project 1 of 1');
+  });
+
   it('formats zero-padded counters and fractions', () => {
     expect(formatTwoDigitNumber(4)).toBe('04');
     expect(formatSlideCounter(1, 5)).toBe('02 OF 05');

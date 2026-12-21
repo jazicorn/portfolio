@@ -1,8 +1,16 @@
 import { Link } from '@tanstack/react-router';
 import { ROUTES, SITE_CONTACT, SITE_META, SOCIAL_LINKS } from '../config/site';
-import { formatWorkCountLabel, getRouteFooterLabel } from '../lib/navigation';
+import {
+  COPY_EMAIL_KEY,
+  MENU_KEY,
+  formatWorkCountLabel,
+  getRouteFooterLabel,
+} from '../lib/navigation';
+import { reducedMotion, shortcutsDisabled } from '../lib/sitePreferences';
+import type { CopyEmailController } from '../lib/useCopyEmail';
 import { useEasternTime } from '../lib/useEasternTime';
-import { useReducedMotion } from '../motion/useReducedMotion';
+import { useShortcutPreference } from '../lib/useShortcutPreference';
+import { useMotionPreference } from '../motion/useReducedMotion';
 import styles from './SiteFooter.module.css';
 
 const CHECKER_CELL_INDICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] as const;
@@ -25,9 +33,9 @@ const COLOPHON_EMBLEM = `   +  ·  ·  +\n  / \\   / \\\n /___\\ /___\\\n  J  A 
 export interface SiteFooterProps {
   readonly pathname: string;
   readonly projectCount: number;
-  readonly isEmailCopied: boolean;
+  readonly clipboard: CopyEmailController;
   readonly onOpenMenu: () => void;
-  readonly onCopyEmail: () => void;
+  readonly onBackToTop: () => void;
 }
 
 /**
@@ -37,20 +45,16 @@ export interface SiteFooterProps {
 export function SiteFooter({
   pathname,
   projectCount,
-  isEmailCopied,
+  clipboard,
   onOpenMenu,
-  onCopyEmail,
+  onBackToTop,
 }: SiteFooterProps) {
   const easternTime = useEasternTime();
-  const prefersReducedMotion = useReducedMotion();
+  const shortcuts = useShortcutPreference();
   const routeLabel = getRouteFooterLabel(pathname);
-
-  const handleBackToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
-  };
+  let copyLabel = shortcuts ? `Copy email [ ${COPY_EMAIL_KEY} ]` : 'Copy email';
+  if (clipboard.isCopied) copyLabel = 'Email copied ✓';
+  if (clipboard.hasFailed) copyLabel = 'Copy failed';
 
   return (
     <footer className={styles.footer}>
@@ -84,8 +88,14 @@ export function SiteFooter({
             <Link className={styles.itemLink} to={ROUTES.contact}>
               A—3 Contact
             </Link>
-            <button className={styles.itemButton} onClick={onOpenMenu} type="button">
-              A—4 Menu [ M ]
+            <button
+              aria-haspopup="dialog"
+              aria-keyshortcuts={shortcuts ? MENU_KEY : undefined}
+              className={styles.itemButton}
+              onClick={onOpenMenu}
+              type="button"
+            >
+              {shortcuts ? `A—4 Menu [ ${MENU_KEY} ]` : 'A—4 Menu'}
             </button>
           </nav>
 
@@ -115,17 +125,24 @@ export function SiteFooter({
             <a className={styles.itemLink} href={`mailto:${SITE_CONTACT.email}`}>
               {`${SITE_CONTACT.email} ↗`}
             </a>
-            <button className={styles.itemButton} onClick={onCopyEmail} type="button">
-              {isEmailCopied ? 'Email copied ✓' : 'Copy email [ C ]'}
+            <button
+              aria-keyshortcuts={shortcuts ? COPY_EMAIL_KEY : undefined}
+              className={styles.itemButton}
+              onClick={clipboard.copyEmail}
+              type="button"
+            >
+              {copyLabel}
             </button>
-            <button className={styles.itemButton} onClick={handleBackToTop} type="button">
+            <button className={styles.itemButton} onClick={onBackToTop} type="button">
               Back to top ↑
             </button>
-            <span aria-live="polite" className={styles.srOnly}>
-              {isEmailCopied ? `Copied ${SITE_CONTACT.email} to clipboard.` : ''}
+            <span className={clipboard.hasFailed ? styles.copyError : 'srOnly'} role="status">
+              {clipboard.message}
             </span>
           </section>
         </div>
+
+        <FooterPreferences shortcuts={shortcuts} />
 
         <div className={styles.colophon}>
           <pre aria-hidden="true" className={styles.asciiEmblem}>
@@ -154,5 +171,33 @@ export function SiteFooter({
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterPreferences({ shortcuts }: { readonly shortcuts: boolean }) {
+  const { system, reduced } = useMotionPreference();
+  const motionState = reduced ? 'ON' : 'OFF';
+  return (
+    <div aria-label="Accessibility preferences" className={styles.preferences} role="group">
+      <button
+        aria-pressed={shortcuts}
+        className={styles.itemButton}
+        onClick={shortcutsDisabled.toggle}
+        type="button"
+      >
+        Single-key shortcuts
+        <span aria-hidden="true">{shortcuts ? '[ ON ]' : '[ OFF ]'}</span>
+      </button>
+      <button
+        aria-disabled={system}
+        aria-pressed={reduced}
+        className={styles.itemButton}
+        onClick={system ? undefined : reducedMotion.toggle}
+        type="button"
+      >
+        Reduce motion
+        <span aria-hidden={!system}>{system ? '[ ON · SYSTEM ]' : `[ ${motionState} ]`}</span>
+      </button>
+    </div>
   );
 }

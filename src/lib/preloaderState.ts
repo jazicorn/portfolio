@@ -1,4 +1,5 @@
 import { REDUCED_MOTION_QUERY } from '../motion/capabilities';
+import { PREFERENCE_ON, REDUCE_MOTION_KEY } from './sitePreferences';
 
 export const PRELOADER_STORAGE_KEY = 'jazicorn:preloader-seen';
 export const PRELOADER_ACTIVE_ATTRIBUTE = 'data-preloader-active';
@@ -52,6 +53,7 @@ export function buildPreloaderBootstrapScript(): string {
     var active=${JSON.stringify(PRELOADER_ACTIVE_ATTRIBUTE)}, skip=${JSON.stringify(PRELOADER_SKIP_ID)};
     var complete=${JSON.stringify(PRELOADER_COMPLETE_EVENT)}, options={capture:true};
     try {
+      if(window.localStorage.getItem(${JSON.stringify(REDUCE_MOTION_KEY)})===${JSON.stringify(PREFERENCE_ON)}) return;
       if(window.sessionStorage.getItem(key)==='1'||window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches) return;
     } catch(e) { return; }
     function release(){

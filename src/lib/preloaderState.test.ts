@@ -12,6 +12,7 @@ import {
   writePreloaderSeen,
   type StorageLike,
 } from './preloaderState';
+import { PREFERENCE_ON, REDUCE_MOTION_KEY } from './sitePreferences';
 
 function createMemoryStorage(): StorageLike {
   const store = new Map<string, string>();
@@ -38,7 +39,11 @@ describe('shouldShowPreloader', () => {
 });
 
 describe('buildPreloaderBootstrapScript', () => {
-  function visit(storage = createMemoryStorage(), reduced = false) {
+  function visit(
+    storage = createMemoryStorage(),
+    reduced = false,
+    localStorage = createMemoryStorage(),
+  ) {
     const attributes = new Map<string, string>();
     const skip = { id: PRELOADER_SKIP_ID, focus: vi.fn() };
     const document = Object.assign(new EventTarget(), {
@@ -51,7 +56,7 @@ describe('buildPreloaderBootstrapScript', () => {
     let expire: (() => void) | undefined;
     runInNewContext(buildPreloaderBootstrapScript(), {
       document,
-      window: { sessionStorage: storage, matchMedia: () => ({ matches: reduced }) },
+      window: { sessionStorage: storage, localStorage, matchMedia: () => ({ matches: reduced }) },
       setTimeout: (callback: () => void) => {
         expire = callback;
       },
@@ -86,6 +91,12 @@ describe('buildPreloaderBootstrapScript', () => {
 
   it('leaves the page exposed on reduced-motion visits', () => {
     expect(visit(createMemoryStorage(), true).attributes.size).toBe(0);
+  });
+
+  it('honors the saved site setting before hydration on a fresh session', () => {
+    const saved = createMemoryStorage();
+    saved.setItem(REDUCE_MOTION_KEY, PREFERENCE_ON);
+    expect(visit(createMemoryStorage(), false, saved).attributes.size).toBe(0);
   });
 });
 

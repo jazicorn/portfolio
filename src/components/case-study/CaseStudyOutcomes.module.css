@@ -38,7 +38,7 @@
 
 .row,
 .rowHighlighted {
-  padding-block: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
   border-block-end: 1px solid var(--color-border);
   display: grid;
   gap: var(--space-xs);
@@ -46,7 +46,6 @@
 
 .rowHighlighted {
   background-color: var(--color-wash-sky);
-  padding-inline: var(--space-md);
 }
 
 .category {

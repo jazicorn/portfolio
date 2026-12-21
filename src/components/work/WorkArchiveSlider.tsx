@@ -7,6 +7,7 @@ import { useOverlayDialog } from '../../lib/useOverlayDialog';
 import {
   clampSlideIndex,
   formatSlideCounter,
+  formatSlideDescription,
   formatTwoDigitNumber,
   getAdjacentSlideIndices,
   stepSlideIndex,
@@ -40,6 +41,7 @@ export function WorkArchiveSlider({
 }: WorkArchiveSliderProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const nextButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useOverlayDialog({
     isOpen: isOpen && projects.length > 0,
@@ -53,6 +55,11 @@ export function WorkArchiveSlider({
   const safeIndex = clampSlideIndex(activeIndex, total);
 
   useSliderArrowKeys({ isOpen, total, safeIndex, onChangeIndex });
+
+  // A case-study link can disappear under keyboard focus when the slide changes.
+  useEffect(() => {
+    if (isOpen && document.activeElement === document.body) nextButtonRef.current?.focus();
+  }, [isOpen, safeIndex]);
 
   if (!isOpen || total === 0) {
     return null;
@@ -88,9 +95,12 @@ export function WorkArchiveSlider({
       role="dialog"
     >
       <div className={styles.topBar}>
-        <p aria-live="polite" className={styles.counter}>
+        <p aria-hidden="true" className={styles.counter}>
           {`ARCHIVE SLIDER  //  ${formatSlideCounter(safeIndex, total)}`}
         </p>
+        <span aria-atomic="true" className="srOnly" role="status">
+          {formatSlideDescription(activeProject.title, safeIndex, total)}
+        </span>
 
         <div aria-label="Switch work view" className={styles.viewSwitcher} role="group">
           <button
@@ -177,6 +187,7 @@ export function WorkArchiveSlider({
               className={styles.nextButton}
               disabled={!hasMultiple}
               onClick={() => handleStep(1)}
+              ref={nextButtonRef}
               type="button"
             >
               NEXT →
@@ -206,7 +217,9 @@ export function WorkArchiveSlider({
           })}
         </nav>
 
-        <p className={styles.hints}>USE ← / → KEYS OR DRAG TO SCRUB · [ ESC ] TO CLOSE</p>
+        <p className={styles.hints}>
+          {hasMultiple ? 'USE ← / → KEYS OR DRAG TO SCRUB · ' : null}[ ESC ] TO CLOSE
+        </p>
       </div>
     </div>
   );

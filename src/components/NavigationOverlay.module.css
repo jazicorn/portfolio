@@ -91,6 +91,8 @@
 }
 
 .displayLabel {
+  hyphens: auto;
+  overflow-wrap: anywhere;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: clamp(2.125rem, 6vw, 5.375rem);
@@ -107,6 +109,18 @@
 
 .navItemActive .arrow {
   opacity: 1;
+}
+
+@container site (width < 20rem) {
+  .navItem,
+  .navItemActive {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-xs);
+  }
+
+  .displayLabel {
+    grid-area: 2 / 1 / auto / -1;
+  }
 }
 
 .previewCard {
@@ -194,7 +208,7 @@
   color: var(--color-dark-ink-muted);
 }
 
-@media (min-width: 64rem) {
+@container site (min-width: 64rem) {
   .body {
     grid-template-columns: minmax(0, 1fr) 22.25rem;
   }

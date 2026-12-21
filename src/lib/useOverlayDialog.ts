@@ -52,11 +52,12 @@ export function useOverlayDialog({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
       restoreBackground();
-      const target =
-        trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected
-          ? trigger
-          : returnFocusRef.current;
-      target?.focus({ preventScroll: true });
+      if (trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected) {
+        trigger.focus({ preventScroll: true });
+      } else {
+        // Switching Work layouts can remove the original button below the fold.
+        returnFocusRef.current?.focus();
+      }
     };
   }, [isOpen, dialogRef, initialFocusRef, returnFocusRef, onClose]);
 }

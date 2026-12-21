@@ -2,9 +2,24 @@ import { describe, expect, it } from 'vite-plus/test';
 import {
   formatEasternTime,
   formatWorkCountLabel,
+  getChromeShortcut,
   getRouteFooterLabel,
   isShortcutEventEligible,
 } from './navigation';
+
+describe('getChromeShortcut', () => {
+  it('disables both letter shortcuts without claiming other navigation keys', () => {
+    expect(getChromeShortcut('m', false, false)).toBeNull();
+    expect(getChromeShortcut('C', false, false)).toBeNull();
+    expect(getChromeShortcut('ArrowRight', true, false)).toBeNull();
+  });
+
+  it('allows closing the menu but blocks clipboard changes behind it', () => {
+    expect(getChromeShortcut('M', true, true)).toBe('menu');
+    expect(getChromeShortcut('c', true, true)).toBeNull();
+    expect(getChromeShortcut('c', true, false)).toBe('copy');
+  });
+});
 
 describe('getRouteFooterLabel', () => {
   it('maps known static routes and trailing slashes to uppercase footer labels', () => {

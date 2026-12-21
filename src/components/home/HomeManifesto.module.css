@@ -8,8 +8,9 @@
   place-items: center;
 }
 
-.manifesto :focus-visible {
+.manifesto:focus-visible {
   outline-color: var(--color-dark-focus);
+  outline-offset: calc(-1 * (var(--focus-offset) + var(--focus-width)));
 }
 
 .gridOverlay {

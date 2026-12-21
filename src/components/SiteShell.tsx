@@ -2,9 +2,11 @@ import { useRouterState } from '@tanstack/react-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SITE_CONTACT } from '../config/site';
 import { listProjects } from '../content/projects';
-import { canHandleShortcut } from '../lib/navigation';
+import { canHandleShortcut, getChromeShortcut } from '../lib/navigation';
 import { PRELOADER_ACTIVE_ATTRIBUTE } from '../lib/preloaderState';
 import { useCopyEmail } from '../lib/useCopyEmail';
+import { useShortcutPreference } from '../lib/useShortcutPreference';
+import { useReducedMotion } from '../motion/useReducedMotion';
 import { RouteMotionScope } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
 import { SiteFooter } from './SiteFooter';
@@ -33,6 +35,8 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
   const [menuOpenedOnPath, setMenuOpenedOnPath] = useState<string | null>(null);
   const isMenuOpen = menuOpenedOnPath === pathname;
   const mainRef = useRef<HTMLElement | null>(null);
+  const skipLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const projectCount = listProjects().length;
 
@@ -50,13 +54,22 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
     () => setMenuOpenedOnPath((prev) => (prev === pathname ? null : pathname)),
     [pathname],
   );
-  const { isCopied, copyEmail } = useCopyEmail(SITE_CONTACT.email);
+  const clipboard = useCopyEmail(SITE_CONTACT.email);
 
-  useGlobalChromeShortcuts({ isMenuOpen, onToggleMenu: toggleMenu, onCopyEmail: copyEmail });
+  useGlobalChromeShortcuts({
+    isMenuOpen,
+    onToggleMenu: toggleMenu,
+    onCopyEmail: clipboard.copyEmail,
+  });
+
+  const backToTop = () => {
+    skipLinkRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+  };
 
   return (
-    <div className={styles.shell}>
-      <a className={styles.skipLink} href={`#${MAIN_CONTENT_ID}`}>
+    <div className={styles.shell} data-reduced-motion={prefersReducedMotion}>
+      <a className={styles.skipLink} href={`#${MAIN_CONTENT_ID}`} ref={skipLinkRef}>
         Skip to content
       </a>
 
@@ -73,8 +86,8 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
       </main>
 
       <SiteFooter
-        isEmailCopied={isCopied}
-        onCopyEmail={copyEmail}
+        clipboard={clipboard}
+        onBackToTop={backToTop}
         onOpenMenu={openMenu}
         pathname={pathname}
         projectCount={projectCount}
@@ -104,27 +117,24 @@ function useGlobalChromeShortcuts({
   onToggleMenu,
   onCopyEmail,
 }: GlobalShortcutsOptions): void {
+  const enabled = useShortcutPreference();
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const key = event.key.toLowerCase();
-      if (key !== 'm' && key !== 'c') return;
+      const action = getChromeShortcut(event.key, enabled, isMenuOpen);
+      if (!action) return;
       if (document.documentElement.hasAttribute(PRELOADER_ACTIVE_ATTRIBUTE)) return;
       if (!canHandleShortcut(event, hasExternalModalOpen())) return;
 
-      if (key === 'm') {
-        event.preventDefault();
-        onToggleMenu();
-      } else if (!isMenuOpen) {
-        event.preventDefault();
-        onCopyEmail();
-      }
+      event.preventDefault();
+      if (action === 'menu') onToggleMenu();
+      else onCopyEmail();
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isMenuOpen, onToggleMenu, onCopyEmail]);
+  }, [enabled, isMenuOpen, onToggleMenu, onCopyEmail]);
 }
 
 function hasExternalModalOpen(): boolean {

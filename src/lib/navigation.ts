@@ -3,6 +3,18 @@ import { ROUTES, SITE_META } from '../config/site';
 const EASTERN_TIME_ZONE = 'America/New_York';
 const EDITABLE_TAG_NAMES = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 
+export const MENU_KEY = 'M';
+export const COPY_EMAIL_KEY = 'C';
+
+/** Only the menu shortcut remains available while the navigation overlay is open. */
+export function getChromeShortcut(key: string, enabled: boolean, menuOpen: boolean) {
+  if (!enabled) return null;
+  const normalized = key.toUpperCase();
+  if (normalized === MENU_KEY) return 'menu';
+  if (normalized === COPY_EMAIL_KEY && !menuOpen) return 'copy';
+  return null;
+}
+
 export interface ShortcutEligibilityInput {
   readonly targetTagName: string | null;
   readonly isContentEditable: boolean;

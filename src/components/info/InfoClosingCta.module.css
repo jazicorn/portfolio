@@ -34,10 +34,7 @@
 }
 
 .headlineRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-md);
+  composes: closingHeadline from global;
 }
 
 .headline {
@@ -103,18 +100,6 @@
   object-fit: contain;
   mix-blend-mode: multiply;
   pointer-events: none;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }
 
 @media (min-width: 48rem) {

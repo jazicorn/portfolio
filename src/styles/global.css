@@ -18,6 +18,18 @@
     min-height: 100dvh;
   }
 
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   a {
     color: inherit;
     text-underline-offset: 0.2em;
@@ -124,6 +136,52 @@
     .viewSwitcher button:not([aria-pressed='true']) {
       border-block-end-style: none;
     }
+  }
+
+  .projectGrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-section-half);
+  }
+
+  .projectWide,
+  .projectNarrow {
+    min-width: 0;
+  }
+
+  @container site (min-width: 64rem) {
+    .projectGrid {
+      --project-columns: 12;
+      --project-wide-span: 7;
+      --project-column-gap: var(--space-xl);
+
+      grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+      gap: var(--space-2xl) var(--project-column-gap);
+      align-items: start;
+    }
+
+    .projectWide {
+      grid-column: span var(--project-wide-span);
+    }
+
+    .projectNarrow {
+      grid-column: span calc(var(--project-columns) - var(--project-wide-span));
+      margin-block-start: var(--space-2xl);
+    }
+  }
+
+  .projectCard {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  /* Wrap the heading text while keeping its arrow alongside the final line. */
+  .closingHeadline {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-md);
   }
 
   .projectPlate {

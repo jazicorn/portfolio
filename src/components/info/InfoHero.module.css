@@ -219,7 +219,18 @@
   flex-shrink: 0;
 }
 
-@media (min-width: 64rem) {
+@container site (48rem <= width < 64rem) {
+  .bioGrid {
+    grid-template-columns: var(--mascot-size) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .bioColumn {
+    grid-column: 1 / -1;
+  }
+}
+
+@container site (min-width: 64rem) {
   .monogramMask {
     display: block;
     position: absolute;

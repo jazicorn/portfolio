@@ -73,7 +73,7 @@
 .inner {
   max-width: var(--frame-max);
   margin-inline: auto;
-  padding: var(--space-lg) var(--gutter-inline) var(--space-section-half);
+  padding: var(--space-lg) var(--gutter-inline) 0;
   display: grid;
   gap: var(--space-lg);
 }

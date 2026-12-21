@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ContactConfirmation } from '../components/contact/ContactConfirmation';
 import { ContactDetailsColumn } from '../components/contact/ContactDetailsColumn';
 import { ContactForm, type ContactSubmitSuccess } from '../components/contact/ContactForm';
@@ -30,20 +30,31 @@ export const Route = createFileRoute('/contact')({
 
 function ContactPage() {
   const [result, setResult] = useState<ContactSubmitSuccess | null>(null);
+  const workspace = useRef<HTMLElement>(null);
+  const resetPending = useRef(false);
   useRouteMotion(result?.deliveryMode);
+
+  useEffect(() => {
+    if (result || !resetPending.current) return;
+    resetPending.current = false;
+    workspace.current?.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.focus();
+  }, [result]);
 
   if (result) {
     return (
       <ContactConfirmation
         deliveryMode={result.deliveryMode}
-        onReset={() => setResult(null)}
+        onReset={() => {
+          resetPending.current = true;
+          setResult(null);
+        }}
         submission={result.submission}
       />
     );
   }
 
   return (
-    <section aria-labelledby="contact-heading" className={styles.workspace}>
+    <section aria-labelledby="contact-heading" className={styles.workspace} ref={workspace}>
       <ContactStatusRail />
 
       <div className={styles.workspaceBody}>

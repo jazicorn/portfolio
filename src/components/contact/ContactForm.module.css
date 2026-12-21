@@ -16,11 +16,11 @@
 }
 
 .fieldset {
+  container-type: inline-size;
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  display: grid;
-  gap: var(--space-sm);
 }
 
 .legend {
@@ -33,6 +33,7 @@
 }
 
 .optionRow {
+  margin-block-start: var(--space-sm);
   display: flex;
   flex-wrap: wrap;
   gap: 0.625rem;
@@ -58,6 +59,24 @@
     background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
+}
+
+@container (width < 34rem) {
+  .optionRow {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: var(--space-xs);
+  }
+
+  .option {
+    padding-inline: var(--space-sm);
+  }
+}
+
+@container (width < 16rem) {
+  .optionRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 .option:hover:not(:has(.optionInput:disabled)) {
@@ -206,6 +225,7 @@
 
 .input,
 .textarea {
+  min-width: 0;
   width: 100%;
   padding: 0;
   border: 0;

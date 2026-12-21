@@ -1,7 +1,7 @@
 import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { SITE_ASSETS, SITE_CONTACT, SOCIAL_LINKS } from '../../config/site';
 import { formatChannelDisplayUrl } from '../../lib/contactForm';
-import { useCopyEmail } from '../../lib/useCopyEmail';
+import { CopyEmailButton } from '../CopyEmailButton';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './ContactDetailsColumn.module.css';
 
@@ -10,8 +10,6 @@ import styles from './ContactDetailsColumn.module.css';
  * with copyable direct email, channel rows, and bracketed Peace Sign mascot.
  */
 export function ContactDetailsColumn() {
-  const { isCopied, copyEmail } = useCopyEmail(SITE_CONTACT.email);
-
   return (
     <div className={styles.column}>
       <header className={styles.intro} data-motion="hero">
@@ -33,9 +31,7 @@ export function ContactDetailsColumn() {
               {SITE_CONTACT.email}
             </a>
           </div>
-          <button className={styles.copyButton} onClick={copyEmail} type="button">
-            {isCopied ? '[ COPIED ✓ ]' : '[ COPY ]'}
-          </button>
+          <CopyEmailButton className={styles.copyButton} label="[ COPY ]" />
         </li>
 
         {SOCIAL_LINKS.map((link) => (
@@ -57,10 +53,6 @@ export function ContactDetailsColumn() {
           </li>
         ))}
       </ul>
-
-      <span aria-live="polite" className={styles.srOnly}>
-        {isCopied ? `Copied ${SITE_CONTACT.email} to clipboard.` : ''}
-      </span>
 
       <figure className={styles.mascotFigure}>
         <div className={styles.mascotStage}>

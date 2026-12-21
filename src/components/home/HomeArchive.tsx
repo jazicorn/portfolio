@@ -40,7 +40,7 @@ export function HomeArchive({ projects }: HomeArchiveProps) {
           return (
             <li className={isExpanded ? styles.rowExpanded : styles.row} key={project.slug}>
               <button
-                aria-controls={panelId}
+                aria-controls={isExpanded ? panelId : undefined}
                 aria-expanded={isExpanded}
                 className={styles.rowTrigger}
                 onClick={() => setExpandedSlug((prev) => toggleExpandedSlug(prev, project.slug))}

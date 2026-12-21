@@ -1,6 +1,6 @@
 import { Fragment, lazy, useState } from 'react';
 import { SITE_ASSETS } from '../../config/site';
-import type { ProjectArchitecture } from '../../content/types';
+import type { ProjectArchitecture, ProjectArchitectureStage } from '../../content/types';
 import { useStagePlayback } from '../../motion/useStagePlayback';
 import { StageBoundaryView } from '../motion/WebGLStageBoundary';
 import styles from './CaseStudyArchitecture.module.css';
@@ -29,16 +29,6 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
   const safeActiveIndex = stageCount > 0 ? Math.min(activeIndex, stageCount - 1) : 0;
   const activeStage = architecture.stages[safeActiveIndex];
 
-  const staticFallback = (
-    <div className={styles.stageFallback}>
-      <p className={styles.fallbackMeta}>
-        {activeStage
-          ? `ACTIVE LAYER // ${activeStage.label.toUpperCase()} — ${activeStage.title}`
-          : 'SYSTEM ARCHITECTURE'}
-      </p>
-    </div>
-  );
-
   return (
     <section aria-labelledby="case-architecture-heading" className={styles.band}>
       <div aria-hidden="true" className={styles.viewfinderMask}>
@@ -66,14 +56,14 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
         {stageCount > 0 ? (
           <div className={styles.stackFrame}>
             <div className={styles.stackHud}>
-              <p className={styles.stackReadout}>
+              <p className={styles.stackReadout} id="architecture-readout">
                 {activeStage
                   ? `${activeStage.label.toUpperCase()}  //  ${activeStage.title.toUpperCase()}`
                   : 'ISOMETRIC STACK'}
               </p>
-              <div className={styles.stackControls}>
-                <span className={styles.stackHint}>[ DRAG TO ORBIT · CLICK LAYER ]</span>
-                {stagePlayback.playback.canTogglePlayback ? (
+              {stagePlayback.playback.canTogglePlayback ? (
+                <div className={styles.stackControls}>
+                  <span className={styles.stackHint}>[ DRAG TO ORBIT · CLICK LAYER ]</span>
                   <button
                     aria-label={
                       stagePlayback.isUserPaused
@@ -87,27 +77,27 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
                   >
                     {stagePlayback.isUserPaused ? '[ ▶ PLAY ]' : '[ || PAUSE ]'}
                   </button>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
             </div>
 
-            <div className={styles.stackCanvasWrap}>
-              <StageBoundaryView
-                className={styles.stackBoundary}
-                controller={stagePlayback}
-                label="Interactive 3D system architecture layer stack"
-                renderStage={({ isPlaying }) => (
-                  <ArchitectureStackScene
-                    activeIndex={safeActiveIndex}
-                    isPlaying={isPlaying}
-                    onSelectIndex={setActiveIndex}
-                    stageCount={stageCount}
-                  />
-                )}
-                showControl={false}
-                staticFallback={staticFallback}
-              />
-            </div>
+            <StageBoundaryView
+              className={styles.stackBoundary}
+              controller={stagePlayback}
+              label="System architecture layer stack"
+              renderStage={({ isPlaying }) => (
+                <ArchitectureStackScene
+                  activeIndex={safeActiveIndex}
+                  isPlaying={isPlaying}
+                  onSelectIndex={setActiveIndex}
+                  stageCount={stageCount}
+                />
+              )}
+              showControl={false}
+              staticFallback={
+                <StaticArchitectureStack activeStage={activeStage} stages={architecture.stages} />
+              }
+            />
           </div>
         ) : null}
 
@@ -154,5 +144,25 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
         ) : null}
       </div>
     </section>
+  );
+}
+
+interface StaticArchitectureStackProps {
+  readonly stages: readonly ProjectArchitectureStage[];
+  readonly activeStage: ProjectArchitectureStage | undefined;
+}
+
+/** Paint from the bottom up so each layer covers the rear edge of the layer below it. */
+function StaticArchitectureStack({ stages, activeStage }: StaticArchitectureStackProps) {
+  return (
+    <div aria-labelledby="architecture-readout" className={styles.stageFallback} role="img">
+      {stages.toReversed().map((stage) => (
+        <span
+          className={styles.slab}
+          data-active={stage === activeStage}
+          key={`${stage.label}-${stage.title}`}
+        />
+      ))}
+    </div>
   );
 }

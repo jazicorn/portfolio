@@ -58,8 +58,9 @@ export function SiteHeader({
           </nav>
 
           <button
-            aria-controls={overlayId}
+            aria-controls={isMenuOpen ? overlayId : undefined}
             aria-expanded={isMenuOpen}
+            aria-haspopup="dialog"
             className={styles.menuButton}
             onClick={onOpenMenu}
             ref={menuButtonRef}

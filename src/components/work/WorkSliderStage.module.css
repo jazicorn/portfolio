@@ -21,12 +21,15 @@
   display: grid;
   align-content: space-between;
   gap: var(--space-md);
+}
+
+.activePlate[data-draggable='true'] {
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
 }
 
-.activePlate:active {
+.activePlate[data-draggable='true']:active {
   cursor: grabbing;
 }
 

@@ -9,7 +9,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-section-half);
 }
 
 .itemWide,
@@ -20,7 +20,7 @@
 .figure {
   margin: 0;
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
 }
 
 .plateLight,
@@ -91,7 +91,7 @@
   color: var(--color-ink-muted);
 }
 
-@media (min-width: 64rem) {
+@container site (min-width: 64rem) {
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-xl);

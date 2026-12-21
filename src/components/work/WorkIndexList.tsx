@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { toggleExpandedSlug } from '../../lib/homeState';
+import { formatSlideDescription } from '../../lib/workState';
 import { WorkEmptyState } from './WorkEmptyState';
 import styles from './WorkIndexList.module.css';
 
@@ -54,35 +55,39 @@ export function WorkIndexList({
                   </span>
                 </button>
 
-                {isExpanded ? (
-                  <div className={styles.panel} id={panelId}>
-                    <p className={styles.summary}>{project.summary}</p>
-                    <div className={styles.panelMeta}>
-                      <span>{`ROLE: ${project.role}`}</span>
-                      {project.tags.length > 0 ? (
-                        <span>{`STACK: ${project.tags.join(' / ')}`}</span>
-                      ) : null}
-                      <button
-                        className={styles.sliderAction}
-                        onClick={() => onOpenSliderAt(index)}
-                        type="button"
-                      >
-                        [ OPEN IN SLIDER ]
-                      </button>
-                      {isProjectNavigable(project) ? (
-                        <Link
-                          className={styles.caseLink}
-                          params={{ slug: project.slug }}
-                          to="/work/$slug"
+                <div hidden={!isExpanded} id={panelId}>
+                  {isExpanded ? (
+                    <div className={styles.panel}>
+                      <p className={styles.summary}>{project.summary}</p>
+                      <div className={styles.panelMeta}>
+                        <span>{`ROLE: ${project.role}`}</span>
+                        {project.tags.length > 0 ? (
+                          <span>{`STACK: ${project.tags.join(' / ')}`}</span>
+                        ) : null}
+                        <button
+                          aria-haspopup="dialog"
+                          aria-label={`Open in slider: ${formatSlideDescription(project.title, index, projects.length)}`}
+                          className={styles.sliderAction}
+                          onClick={() => onOpenSliderAt(index)}
+                          type="button"
                         >
-                          Read case study ↗
-                        </Link>
-                      ) : (
-                        <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
-                      )}
+                          [ OPEN IN SLIDER ]
+                        </button>
+                        {isProjectNavigable(project) ? (
+                          <Link
+                            className={styles.caseLink}
+                            params={{ slug: project.slug }}
+                            to="/work/$slug"
+                          >
+                            Read case study ↗
+                          </Link>
+                        ) : (
+                          <span className={styles.comingSoonLabel}>CASE STUDY COMING SOON</span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ) : null}
+                  ) : null}
+                </div>
               </li>
             );
           })}

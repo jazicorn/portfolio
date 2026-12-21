@@ -1,6 +1,9 @@
 .shell {
+  /* Container queries resolve rem against the reader's current text size. */
+  container: site / inline-size;
   min-height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
 }
 
@@ -24,6 +27,14 @@
   transform: translateY(0);
 }
 
+.shell[data-reduced-motion='true'] {
+  --duration-fast: 0ms;
+  --duration-base: 0ms;
+  --duration-slow: 0ms;
+  --control-transition: 0ms;
+}
+
 .main {
   width: 100%;
+  overflow-wrap: anywhere;
 }

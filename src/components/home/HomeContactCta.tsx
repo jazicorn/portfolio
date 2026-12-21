@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
 import { ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
-import { useCopyEmail } from '../../lib/useCopyEmail';
+import { CopyEmailButton } from '../CopyEmailButton';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './HomeContactCta.module.css';
 
@@ -10,8 +10,6 @@ import styles from './HomeContactCta.module.css';
  * flush above the dark footer with peeking mascot and accessible copy-email control.
  */
 export function HomeContactCta() {
-  const { isCopied, copyEmail } = useCopyEmail(SITE_CONTACT.email);
-
   return (
     <section aria-labelledby="closing-cta-heading" className={styles.band}>
       <div className={styles.inner}>
@@ -40,15 +38,10 @@ export function HomeContactCta() {
             <a className={styles.emailLink} href={`mailto:${SITE_CONTACT.email}`}>
               {SITE_CONTACT.email.toUpperCase()}
             </a>
-            <button className={styles.copyButton} onClick={copyEmail} type="button">
-              {isCopied ? '[ COPIED ✓ ]' : '[ COPY EMAIL ]'}
-            </button>
+            <CopyEmailButton className={styles.copyButton} />
             <Link className={styles.formLink} to={ROUTES.contact}>
               OPEN CONTACT FORM ↗
             </Link>
-            <span aria-live="polite" className={styles.srOnly}>
-              {isCopied ? `Copied ${SITE_CONTACT.email} to clipboard.` : ''}
-            </span>
           </div>
         </div>
 

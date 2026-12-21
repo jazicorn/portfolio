@@ -1,7 +1,7 @@
 .column {
   display: grid;
   align-content: start;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .intro {
@@ -20,6 +20,7 @@
 
 .headingLine {
   display: block;
+  hyphens: auto;
 }
 
 .summary {
@@ -42,7 +43,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   padding-block: 1rem;
   border-block-end: 1px solid var(--color-border);
 }
@@ -103,14 +104,51 @@
 .mascotFigure {
   margin: 0;
   display: grid;
+  justify-self: center;
   justify-items: start;
   gap: var(--space-sm);
 }
 
+@container site (48rem <= width < 64rem) {
+  .column {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+  }
+}
+
+@container site (min-width: 64rem) {
+  .column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    /* The heading can borrow a little space without crossing the divider. */
+    display: flex;
+    flex-direction: column;
+    width: min-content;
+    min-width: 100%;
+    max-width: calc(100% + var(--space-lg));
+  }
+
+  .headingLine {
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  .mascotFigure {
+    justify-self: start;
+  }
+}
+
 .mascotStage {
   position: relative;
-  width: 14.625rem;
-  height: 18.5rem;
+  width: min(14.625rem, 100%);
+  aspect-ratio: 234 / 296;
+  grid-template-columns: minmax(0, 1fr);
   padding: 0.75rem;
   display: grid;
   place-items: center;
@@ -160,16 +198,4 @@
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-mono);
   color: var(--color-ink-muted);
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }

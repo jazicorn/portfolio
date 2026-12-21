@@ -92,6 +92,14 @@ describe('deriveStagePlayback', () => {
 });
 
 describe('reduceStageSignals', () => {
+  it('keeps a manually paused stage paused after site motion is restored', () => {
+    const paused = createInteractiveSignals({ isUserPaused: true });
+    const reduced = reduceStageSignals(paused, { type: 'SET_REDUCED_MOTION', value: true });
+    expect(deriveStagePlayback(reduced).mode).toBe('static-fallback');
+    const restored = reduceStageSignals(reduced, { type: 'SET_REDUCED_MOTION', value: false });
+    expect(deriveStagePlayback(restored).pauseReason).toBe('user');
+  });
+
   it('waits for viewport confirmation before starting playback after hydration', () => {
     const hydrated = reduceStageSignals(INITIAL_STAGE_SIGNALS, {
       type: 'HYDRATED',

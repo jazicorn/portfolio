@@ -5,7 +5,12 @@ import styles from './HomeManifesto.module.css';
  */
 export function HomeManifesto() {
   return (
-    <section aria-labelledby="manifesto-heading" className={styles.manifesto} id="manifesto">
+    <section
+      aria-labelledby="manifesto-heading"
+      className={styles.manifesto}
+      id="manifesto"
+      tabIndex={-1}
+    >
       <div aria-hidden="true" className={styles.gridOverlay}>
         <span className={styles.horizontalRule} />
         <span className={styles.verticalRule} />

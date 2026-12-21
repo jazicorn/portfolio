@@ -6,7 +6,7 @@
 
 .layout {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-section-half);
   align-items: center;
 }
 
@@ -54,7 +54,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-lg);
+  gap: var(--space-md) var(--space-lg);
 }
 
 .bio {
@@ -94,10 +94,10 @@
   object-fit: contain;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-2xl);
+    gap: var(--space-section);
   }
 
   .mascotWrap {

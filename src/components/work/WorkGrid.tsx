@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { formatProjectIndex } from '../../lib/homeState';
+import { formatSlideDescription } from '../../lib/workState';
 import { WorkEmptyState } from './WorkEmptyState';
 import styles from './WorkGrid.module.css';
 
@@ -38,6 +39,7 @@ export function WorkGrid({ projects, activeTag, onResetFilter, onOpenSliderAt }:
                 key={project.slug}
                 onOpenSliderAt={onOpenSliderAt}
                 project={project}
+                total={projects.length}
               />
             ))}
           </ul>
@@ -48,12 +50,13 @@ export function WorkGrid({ projects, activeTag, onResetFilter, onOpenSliderAt }:
 }
 
 interface WorkGridCardProps {
+  readonly total: number;
   readonly project: ProjectEntry;
   readonly index: number;
   readonly onOpenSliderAt: (index: number) => void;
 }
 
-function WorkGridCard({ project, index, onOpenSliderAt }: WorkGridCardProps) {
+function WorkGridCard({ project, index, total, onOpenSliderAt }: WorkGridCardProps) {
   const isDarkPlate = index % 2 === 0;
   const isWideCard = index % 3 === 0;
   const isNavigable = isProjectNavigable(project);
@@ -128,6 +131,8 @@ function WorkGridCard({ project, index, onOpenSliderAt }: WorkGridCardProps) {
 
           <div className={styles.captionMeta}>
             <button
+              aria-haspopup="dialog"
+              aria-label={`Slider: ${formatSlideDescription(project.title, index, total)}`}
               className={styles.sliderJump}
               onClick={() => onOpenSliderAt(index)}
               type="button"
