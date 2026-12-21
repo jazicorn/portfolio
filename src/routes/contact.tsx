@@ -43,46 +43,42 @@ function ContactPage() {
     <section aria-labelledby="contact-heading" className={styles.workspace}>
       <ContactStatusRail />
 
-      <div aria-hidden="true" className={styles.swatchStrip}>
-        <span className={styles.swatchSakura} />
-        <span className={styles.swatchButter} />
-        <span className={styles.swatchSky} />
-        <span className={styles.swatchLilac} />
-      </div>
-
-      <div aria-hidden="true" className={styles.splitMask}>
-        <span className={styles.rightPane} />
-        <span className={styles.horizonRule} />
-        <span className={styles.intersectionCross} />
-        <span className={styles.desktopSwatch}>
+      <div className={styles.workspaceBody}>
+        <div aria-hidden="true" className={styles.swatchStrip}>
           <span className={styles.swatchSakura} />
           <span className={styles.swatchButter} />
           <span className={styles.swatchSky} />
           <span className={styles.swatchLilac} />
-        </span>
-      </div>
-
-      <div className={styles.inner}>
-        <div aria-hidden="true" className={styles.crosshairRow}>
-          <span className={styles.crosshair} />
-          <span className={styles.crosshair} />
         </div>
 
-        <div className={styles.grid}>
-          <ContactDetailsColumn />
-          <ContactForm onSubmitSuccess={setResult} />
+        <div aria-hidden="true" className={styles.splitMask}>
+          <div className={styles.splitBackdrop}>
+            <span className={styles.rightPane} />
+          </div>
         </div>
-      </div>
 
-      <MascotClipStage
-        blendMode="multiply"
-        className={styles.peekingMascot}
-        dataMotion="parallax-peeking"
-        height={180}
-        isDecorative
-        media={MASCOT_CLIPS.peekingFooter}
-        width={180}
-      />
+        <div className={styles.inner}>
+          <div aria-hidden="true" className={styles.crosshairRow}>
+            <span className={styles.crosshair} />
+            <span className={styles.crosshair} />
+          </div>
+
+          <div className={styles.grid}>
+            <ContactDetailsColumn />
+            <ContactForm onSubmitSuccess={setResult} />
+          </div>
+        </div>
+
+        <MascotClipStage
+          blendMode="multiply"
+          className={styles.peekingMascot}
+          dataMotion="parallax-peeking"
+          height={180}
+          isDecorative
+          media={MASCOT_CLIPS.peekingFooter}
+          width={180}
+        />
+      </div>
     </section>
   );
 }

@@ -4,6 +4,10 @@
   background-color: var(--color-canvas);
 }
 
+.workspaceBody {
+  position: relative;
+}
+
 .splitMask {
   display: none;
 }
@@ -75,7 +79,7 @@
 
 .grid {
   display: grid;
-  gap: var(--space-2xl);
+  gap: var(--space-xl);
   align-items: start;
 }
 
@@ -91,6 +95,12 @@
   pointer-events: none;
 }
 
+@media (min-width: 48rem) {
+  .grid {
+    gap: var(--space-2xl);
+  }
+}
+
 @media (min-width: 64rem) {
   .swatchStrip {
     display: none;
@@ -103,57 +113,48 @@
     pointer-events: none;
   }
 
+  .splitBackdrop {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter-inline);
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: var(--space-3xl);
+  }
+
   .rightPane {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 43%;
-    inset-inline-end: 0;
+    grid-column: 2;
+    position: relative;
+    height: 100%;
+    margin-inline-start: calc(var(--space-3xl) / -2);
     background-color: var(--color-surface-panel);
     border-inline-start: 1px solid var(--color-border-subtle);
   }
 
-  .horizonRule {
-    position: absolute;
-    inset-block-start: 56.5%;
-    inset-inline: 0;
-    height: 1px;
-    background-color: var(--color-border-subtle);
-  }
-
-  .intersectionCross {
-    position: absolute;
-    inset-block-start: calc(56.5% - 0.5625rem);
-    inset-inline-start: calc(43% - 0.5625rem);
-    width: 1.1875rem;
-    height: 1.1875rem;
-  }
-
-  .intersectionCross::before,
-  .intersectionCross::after {
+  .rightPane::before {
     content: '';
     position: absolute;
-    background-color: var(--color-ink-muted);
-  }
-
-  .intersectionCross::before {
-    inset-block-start: 0.5625rem;
-    inset-inline: 0;
-    height: 1px;
-  }
-
-  .intersectionCross::after {
-    inset-inline-start: 0.5625rem;
     inset-block: 0;
-    width: 1px;
+    inset-inline-start: 100%;
+    width: 100vmax;
+    background-color: var(--color-surface-panel);
   }
 
-  .desktopSwatch {
+  .rightPane::after {
+    content: '';
     position: absolute;
     inset-block-start: 0;
-    inset-inline-start: 43%;
-    display: grid;
-    grid-template-columns: repeat(4, 2.75rem);
+    inset-inline-start: 0;
+    width: 11rem;
     height: 0.25rem;
+    background: linear-gradient(
+      to right,
+      var(--color-swatch-sakura) 0 25%,
+      var(--color-swatch-butter) 25% 50%,
+      var(--color-swatch-sky) 50% 75%,
+      var(--color-swatch-lilac) 75% 100%
+    );
   }
 
   .grid {

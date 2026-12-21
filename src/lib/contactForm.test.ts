@@ -4,6 +4,7 @@ import {
   createContactSubmission,
   extractFirstName,
   formatChannelDisplayUrl,
+  getFirstErrorField,
   hasContactFormErrors,
   INITIAL_CONTACT_VALUES,
   validateContactForm,
@@ -72,6 +73,14 @@ describe('validateContactForm', () => {
     expect(errors.name).toBeDefined();
     expect(errors.organizationUrl).toBeDefined();
     expect(errors.message).toBeDefined();
+  });
+});
+
+describe('getFirstErrorField', () => {
+  it('returns the first invalid field in visual order or null when valid', () => {
+    expect(getFirstErrorField({})).toBeNull();
+    expect(getFirstErrorField({ message: 'Required.', email: 'Invalid.' })).toBe('email');
+    expect(getFirstErrorField({ message: 'Required.' })).toBe('message');
   });
 });
 

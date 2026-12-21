@@ -1,10 +1,9 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { SITE_CONTACT } from '../../config/site';
 import {
-  CONTACT_FIELD_LIMITS,
+  getFirstErrorField,
   hasContactFormErrors,
   INITIAL_CONTACT_VALUES,
-  INQUIRY_OPTIONS,
   validateContactForm,
   type ContactDeliveryMode,
   type ContactFormErrors,
@@ -15,6 +14,8 @@ import {
 } from '../../lib/contactForm';
 import { submitContactInquiry } from '../../server/contactSubmit';
 import { CONTACT_TURNSTILE_ACTION } from '../../server/turnstile';
+import { CONTACT_FIELD_IDS } from './contactFieldConfig';
+import { ContactTextFields, InquiryTypeFieldset } from './ContactFormFields';
 import { TurnstileWidget } from './TurnstileWidget';
 import styles from './ContactForm.module.css';
 
@@ -32,7 +33,7 @@ export interface ContactFormProps {
 /**
  * Interactive Contact inquiry form matching Figma 02.3 — Contact Form with
  * inquiry type selector, Lilac Mist active-focus fields, Turnstile verification,
- * honeypot guard, inline validation, and Cmd+Enter submit.
+ * honeypot guard, inline validation, and Cmd/Ctrl+Enter submit.
  */
 export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_CONTACT_VALUES);
@@ -58,6 +59,7 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
 
   const handleSelectInquiry = (inquiryType: InquiryType) => {
     setValues((prev) => ({ ...prev, inquiryType }));
+    setServerError(null);
   };
 
   const submitCurrentValues = async () => {
@@ -70,6 +72,7 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
     if (hasContactFormErrors(validationErrors)) {
       setErrors(validationErrors);
       setServerError(null);
+      focusFirstInvalidField(validationErrors);
       return;
     }
 
@@ -98,6 +101,7 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
 
       if (result.fieldErrors) {
         setErrors(result.fieldErrors);
+        focusFirstInvalidField(result.fieldErrors);
       }
 
       setServerError(result.message);
@@ -126,7 +130,13 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
   };
 
   return (
-    <form className={styles.form} noValidate onKeyDown={handleFormKeyDown} onSubmit={handleSubmit}>
+    <form
+      aria-busy={isSubmitting}
+      className={styles.form}
+      noValidate
+      onKeyDown={handleFormKeyDown}
+      onSubmit={handleSubmit}
+    >
       <div aria-hidden="true" className={styles.honeypot}>
         <label htmlFor="contact-website">Website</label>
         <input
@@ -140,151 +150,18 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
         />
       </div>
 
-      <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>INQUIRY TYPE</legend>
-        <div className={styles.optionRow} role="radiogroup">
-          {INQUIRY_OPTIONS.map((option) => {
-            const isSelected = values.inquiryType === option.id;
+      <InquiryTypeFieldset
+        disabled={isSubmitting}
+        onSelect={handleSelectInquiry}
+        selected={values.inquiryType}
+      />
 
-            return (
-              <button
-                aria-checked={isSelected}
-                className={isSelected ? styles.optionButtonActive : styles.optionButton}
-                key={option.id}
-                onClick={() => handleSelectInquiry(option.id)}
-                role="radio"
-                type="button"
-              >
-                <span
-                  aria-hidden="true"
-                  className={isSelected ? styles.optionDotActive : styles.optionDot}
-                >
-                  {isSelected ? '●' : '○'}
-                </span>
-                <span>{option.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <div className={errors.name ? styles.fieldBlockError : styles.fieldBlock}>
-        <div className={styles.labelRow}>
-          <label className={styles.label} htmlFor="contact-name">
-            YOUR NAME
-          </label>
-          <span aria-hidden="true" className={styles.focusBadge}>
-            ACTIVE FOCUS
-          </span>
-        </div>
-        <input
-          aria-describedby={errors.name ? 'contact-name-error' : undefined}
-          aria-invalid={Boolean(errors.name)}
-          autoComplete="name"
-          className={styles.input}
-          id="contact-name"
-          maxLength={CONTACT_FIELD_LIMITS.nameMax}
-          name="name"
-          onChange={(event) => updateField('name', event.target.value)}
-          placeholder="Alex Rivera"
-          required
-          type="text"
-          value={values.name}
-        />
-        {errors.name ? (
-          <p className={styles.errorText} id="contact-name-error" role="alert">
-            {errors.name}
-          </p>
-        ) : null}
-      </div>
-
-      <div className={errors.email ? styles.fieldBlockError : styles.fieldBlock}>
-        <div className={styles.labelRow}>
-          <label className={styles.label} htmlFor="contact-email">
-            EMAIL ADDRESS
-          </label>
-          <span aria-hidden="true" className={styles.focusBadge}>
-            ACTIVE FOCUS
-          </span>
-        </div>
-        <input
-          aria-describedby={errors.email ? 'contact-email-error' : undefined}
-          aria-invalid={Boolean(errors.email)}
-          autoComplete="email"
-          className={styles.input}
-          id="contact-email"
-          maxLength={CONTACT_FIELD_LIMITS.emailMax}
-          name="email"
-          onChange={(event) => updateField('email', event.target.value)}
-          placeholder="alex@studio.example"
-          required
-          type="email"
-          value={values.email}
-        />
-        {errors.email ? (
-          <p className={styles.errorText} id="contact-email-error" role="alert">
-            {errors.email}
-          </p>
-        ) : null}
-      </div>
-
-      <div className={errors.organizationUrl ? styles.fieldBlockError : styles.fieldBlock}>
-        <div className={styles.labelRow}>
-          <label className={styles.label} htmlFor="contact-org">
-            ORGANIZATION OR LINK (OPTIONAL)
-          </label>
-          <span aria-hidden="true" className={styles.focusBadge}>
-            ACTIVE FOCUS
-          </span>
-        </div>
-        <input
-          aria-describedby={errors.organizationUrl ? 'contact-org-error' : undefined}
-          aria-invalid={Boolean(errors.organizationUrl)}
-          autoComplete="organization"
-          className={styles.input}
-          id="contact-org"
-          maxLength={CONTACT_FIELD_LIMITS.organizationUrlMax}
-          name="organizationUrl"
-          onChange={(event) => updateField('organizationUrl', event.target.value)}
-          placeholder="https://"
-          type="text"
-          value={values.organizationUrl}
-        />
-        {errors.organizationUrl ? (
-          <p className={styles.errorText} id="contact-org-error" role="alert">
-            {errors.organizationUrl}
-          </p>
-        ) : null}
-      </div>
-
-      <div className={errors.message ? styles.fieldBlockError : styles.fieldBlock}>
-        <div className={styles.labelRow}>
-          <label className={styles.label} htmlFor="contact-message">
-            TELL ME ABOUT YOUR PROJECT OR ROLE
-          </label>
-          <span aria-hidden="true" className={styles.focusBadge}>
-            ACTIVE FOCUS
-          </span>
-        </div>
-        <textarea
-          aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          aria-invalid={Boolean(errors.message)}
-          className={styles.textarea}
-          id="contact-message"
-          maxLength={CONTACT_FIELD_LIMITS.messageMax}
-          name="message"
-          onChange={(event) => updateField('message', event.target.value)}
-          placeholder="Timeline, scope, or just say hi..."
-          required
-          rows={4}
-          value={values.message}
-        />
-        {errors.message ? (
-          <p className={styles.errorText} id="contact-message-error" role="alert">
-            {errors.message}
-          </p>
-        ) : null}
-      </div>
+      <ContactTextFields
+        disabled={isSubmitting}
+        errors={errors}
+        onChange={updateField}
+        values={values}
+      />
 
       {TURNSTILE_SITE_KEY ? (
         <TurnstileWidget
@@ -307,8 +184,18 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
           <span aria-hidden="true">↗</span>
         </button>
 
-        <p className={styles.submitMeta}>NO TRACKERS · DIRECT TO INBOX · [ ⌘↵ TO SEND ]</p>
+        <p className={styles.submitMeta}>NO TRACKERS · DIRECT TO INBOX · [ ⌘/CTRL ↵ TO SEND ]</p>
       </div>
     </form>
   );
+}
+
+function focusFirstInvalidField(errors: ContactFormErrors): void {
+  const field = getFirstErrorField(errors);
+
+  if (!field) {
+    return;
+  }
+
+  document.getElementById(CONTACT_FIELD_IDS[field])?.focus();
 }

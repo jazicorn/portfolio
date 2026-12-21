@@ -54,6 +54,13 @@ export const INQUIRY_OPTIONS: readonly InquiryOption[] = [
   { id: 'hello', label: 'HELLO' },
 ];
 
+const CONTACT_FORM_FIELD_ORDER: readonly ContactFormField[] = [
+  'name',
+  'email',
+  'organizationUrl',
+  'message',
+];
+
 /**
  * Validates contact form fields and returns a map of field-specific error messages.
  */
@@ -99,6 +106,13 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
  */
 export function hasContactFormErrors(errors: ContactFormErrors): boolean {
   return Object.keys(errors).length > 0;
+}
+
+/**
+ * Returns the first field in visual order that has a validation error, or null when valid.
+ */
+export function getFirstErrorField(errors: ContactFormErrors): ContactFormField | null {
+  return CONTACT_FORM_FIELD_ORDER.find((field) => Boolean(errors[field])) ?? null;
 }
 
 /**

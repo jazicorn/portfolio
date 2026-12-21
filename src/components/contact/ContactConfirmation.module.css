@@ -198,6 +198,10 @@
 
 .primaryAction,
 .secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   padding: 0.875rem 1.5rem;
   border-radius: var(--radius-none);
   font-family: var(--font-mono);
