@@ -76,7 +76,7 @@ export function HomeManifesto() {
           />
         </div>
 
-        <p className={styles.eyebrow}>JAZICORN // SYSTEMS &amp; INTERACTIVE ENGINEERING</p>
+        <p className={styles.eyebrow}>JAZICORN // DEVELOPER TOOLS &amp; PLATFORM SYSTEMS</p>
         <h2 className={styles.statement} id="manifesto-heading">
           <span className={styles.statementLine}>Thinking in systems.</span>
           <span className={styles.statementLine}>

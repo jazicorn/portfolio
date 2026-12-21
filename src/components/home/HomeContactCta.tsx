@@ -18,7 +18,9 @@ export function HomeContactCta() {
         <div className={styles.content}>
           <div className={styles.eyebrowRow}>
             <img alt="" height={14} src={SITE_ASSETS.accentGeoSakura} width={14} />
-            <p className={styles.eyebrow}>INQUIRIES // SELECT 2026 AVAILABILITY</p>
+            <p
+              className={styles.eyebrow}
+            >{`INQUIRIES // ${SITE_CONTACT.availability.toUpperCase()}`}</p>
           </div>
 
           <div className={styles.headlineRow}>

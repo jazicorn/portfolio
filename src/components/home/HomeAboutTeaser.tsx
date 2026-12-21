@@ -22,14 +22,14 @@ export function HomeAboutTeaser() {
           </div>
 
           <h2 className={styles.statement} id="about-teaser-heading">
-            Meticulously engineered web systems &amp; tactile digital craft.
+            Meticulously engineered web systems, developer tools &amp; platforms.
           </h2>
 
           <div className={styles.bioRow}>
             <p className={styles.bio}>
-              I build developer tools, backend APIs, and resilient web platforms to solve problems
-              I’ve run into myself—treating accessibility, testing, and speed as core engineering
-              requirements.
+              I build developer tools and backend platforms for problems I’ve run into
+              myself—treating contracts, tests, and accessibility as engineering requirements rather
+              than polish.
             </p>
             <Link className={styles.ctaButton} to={ROUTES.about}>
               <span>READ FULL INFO</span>

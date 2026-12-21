@@ -98,8 +98,8 @@ export function WorkHeader({
             <span className={styles.serifAccent}>Work.</span>
           </h1>
           <p className={styles.summary}>
-            Software architecture, interactive systems, and tactile web interfaces engineered for
-            clarity, accessibility, and speed.
+            Developer tools, platform architecture, and web interfaces built with design and
+            thoughtfulness in mind.
           </p>
         </div>
 

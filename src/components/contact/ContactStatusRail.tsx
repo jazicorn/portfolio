@@ -1,3 +1,4 @@
+import { SITE_CONTACT } from '../../config/site';
 import { useEasternTime } from '../../lib/useEasternTime';
 import styles from './ContactStatusRail.module.css';
 
@@ -15,7 +16,7 @@ export function ContactStatusRail() {
         <p className={styles.muted}>{timeLabel}</p>
         <p className={styles.availability}>
           <span aria-hidden="true" className={styles.signalDot} />
-          <span>OPEN FOR SELECT 2026 ROLES &amp; COLLABORATIONS</span>
+          <span>{SITE_CONTACT.availability.toUpperCase()}</span>
         </p>
         <p className={styles.muted}>TYPICAL RESPONSE &lt; 24H</p>
       </div>

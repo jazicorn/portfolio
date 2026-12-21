@@ -31,12 +31,12 @@ export function WorkEmptyState({ activeTag, onResetFilter }: WorkEmptyStateProps
     <div className={styles.plate}>
       <p className={styles.eyebrow}>WORK ARCHIVE // IN PREPARATION</p>
       <p className={styles.body}>
-        Selected engineering case studies and interactive builds are being finalized and will
-        populate this index automatically once published.
+        Selected engineering case studies are being finalized and will populate this index
+        automatically once published.
       </p>
       <div className={styles.links}>
         <Link className={styles.link} to={ROUTES.about}>
-          READ STUDIO PRACTICE ↗
+          READ ENGINEERING APPROACH ↗
         </Link>
         <Link className={styles.link} to={ROUTES.contact}>
           DIRECT INQUIRIES ↗

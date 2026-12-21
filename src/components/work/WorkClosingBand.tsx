@@ -15,14 +15,14 @@ export function WorkClosingBand() {
         <div className={styles.content}>
           <div className={styles.eyebrowRow}>
             <img alt="" height={13} src={SITE_ASSETS.accentApertureRing} width={13} />
-            <p className={styles.eyebrow}>NEXT DESTINATION // STUDIO PRACTICE</p>
+            <p className={styles.eyebrow}>NEXT DESTINATION // ENGINEERING APPROACH</p>
           </div>
 
           <div className={styles.headlineRow}>
             <h2 className={styles.headline} id="work-closing-heading">
               <Link className={styles.headlineLink} to={ROUTES.about}>
-                <span>Studio </span>
-                <span className={styles.serifAccent}>Practice.</span>
+                <span>Engineering </span>
+                <span className={styles.serifAccent}>Approach.</span>
               </Link>
             </h2>
             <img

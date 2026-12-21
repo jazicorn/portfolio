@@ -19,7 +19,7 @@ export const Route = createFileRoute('/about')({
     const head = buildPageHead({
       title: 'Info',
       description:
-        'Background, engineering principles, experience, and capabilities of Jasmine Anderson (Jazicorn).',
+        'Background, engineering principles, and experience across developer tools, APIs, and backend platforms.',
       pathname: ROUTES.about,
     });
 

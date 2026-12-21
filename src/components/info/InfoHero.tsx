@@ -38,9 +38,9 @@ export function InfoHero({ bioParagraphs, profile }: InfoHeroProps) {
         <header className={styles.statementBlock} data-motion="hero">
           <p className={styles.eyebrow}>{eyebrowText}</p>
           <h1 className={styles.heading} id="about-heading">
-            <span>Creative developer crafting quiet systems &amp; </span>
-            <span className={styles.serifAccent}>playful</span>
-            <span> digital objects.</span>
+            <span>Creative developer building interactive systems, </span>
+            <span className={styles.serifAccent}>developer tools</span>
+            <span> &amp; the platforms behind them.</span>
           </h1>
         </header>
 

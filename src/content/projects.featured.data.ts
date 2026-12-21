@@ -11,10 +11,10 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
     slug: 'jazicorn-dev',
     title: 'jazicorn.dev',
     summary:
-      'Personal developer portfolio engineered on React 19, TanStack Start, Vite+, and Cloudflare Workers—pairing WCAG 2.2 AA monochrome design tokens, Google Flow mascot animation, and a fail-closed contact backend.',
+      'Personal portfolio built as a small production system: prerendered TanStack Start routes on Cloudflare Workers, validated content, WCAG 2.2 AA tokens, and a fail-closed contact boundary.',
     year: 2026,
     role: 'Design & Software Engineer',
-    discipline: 'Web Systems · Design Tokens · Edge',
+    discipline: 'Edge Architecture · Design Systems · Accessibility',
     status: 'published',
     featured: true,
     sortOrder: 1,
@@ -27,7 +27,7 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
       id: 'jazicorn-fig-01',
       label: 'FIG. 01  //  PORTFOLIO SYSTEM OVERVIEW',
       caption:
-        'FIG. 01 — Monochrome-first editorial architecture with whisper-pastel route washes and Option B mascot identity.',
+        'FIG. 01 — Prerendered editorial architecture with monochrome surfaces, pastel route washes, and Option B mascot identity.',
       tone: 'dark',
       src: SITE_ASSETS.ogImage,
       alt: 'jazicorn.dev monochrome editorial portfolio preview with Option B mascot',
@@ -36,12 +36,12 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
     },
     sections: [
       {
-        eyebrow: 'CONTEXT  //  PROBLEM & APPROACH',
-        heading: 'Building a fast portfolio without sacrificing craft.',
-        accentWord: 'craft.',
+        eyebrow: 'CONTEXT  //  CONSTRAINTS & APPROACH',
+        heading: 'A portfolio treated as a production system.',
+        accentWord: 'production system.',
         paragraphs: [
-          'Developer portfolios often drift toward either heavy client-side JS bundles or generic dark-mode templates. jazicorn.dev was engineered from a clean slate around sharp 0px editorial geometry, strict WCAG 2.2 AA contrast tokens, and static edge prerendering.',
-          'Every motion layer—GSAP + Lenis ScrollTrigger choreography and the Google Flow looping mascot stage—loads strictly on the client with reduced-motion parity, keyboard controls, and zero layout shift.',
+          'Most portfolios sit at one extreme: a heavy client-side bundle, or a template with no system behind it. jazicorn.dev treats a personal site as a small production platform—typed content validated at build time, prerendered routes, immutable edge assets, and a contact path that fails closed.',
+          'The visual layer follows the same constraints: WCAG 2.2 AA token pairs, sharp 0px geometry, and opt-in GSAP + Lenis motion that falls back to static renders under reduced motion. The craft is the output; the constraints are the method.',
         ],
       },
     ],
@@ -57,7 +57,8 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
         {
           label: 'STAGE 02',
           title: 'Prerender & Lean Media',
-          description: 'Static HTML + sitemap.xml alongside 720p WebM/MP4 video and WebP artwork.',
+          description:
+            'Static HTML and sitemap.xml from the same typed catalog, alongside 720p WebM/MP4 video and WebP artwork.',
         },
         {
           label: 'STAGE 03',
@@ -68,24 +69,25 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
         {
           label: 'STAGE 04',
           title: 'Fail-Closed Contact API',
-          description: 'Server-side Turnstile siteverify gating Cloudflare Email Sending delivery.',
+          description:
+            'Server-side Turnstile siteverify gates Cloudflare Email Sending; missing secrets fail closed instead of sending.',
         },
       ],
       highlights: [
         {
-          title: 'WCAG 2.2 AA Token System',
+          title: 'Validated Content Pipeline',
           description:
-            'Every light canvas, pastel wash, and obsidian surface pairing is luminance-verified in Vanilla CSS Modules with zero CSS-in-JS overhead.',
+            'Project and profile catalogs are typed and unit-tested, so publishing a case study cannot silently ship an unsafe link or a missing field.',
         },
         {
-          title: 'Reduced-Motion Parity',
+          title: 'WCAG 2.2 AA Token System',
           description:
-            'GSAP choreography, Lenis scrolling, and the Hero mascot loop pause cleanly or fall back to crisp static renders under prefers-reduced-motion.',
+            'Every light canvas, pastel wash, and obsidian surface pairing is luminance-verified in Vanilla CSS Modules with zero runtime styling dependency.',
         },
         {
           title: 'Fail-Closed Server Boundary',
           description:
-            'The contact server function validates payloads, honeypots, and canonical Turnstile action/hostname checks before touching the Workers EMAIL binding.',
+            'The contact server function validates payloads, honeypots, and canonical Turnstile action and hostname checks before touching the Workers EMAIL binding.',
         },
       ],
     },
@@ -115,7 +117,7 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
     ],
     outcomes: [
       {
-        category: 'MEDIA BUDGET',
+        category: 'PERFORMANCE BUDGET',
         title: '96.9% WebP artwork savings & 57% video reduction',
         detail:
           'Resized mascot assets from 3.6 MB down to 111.6 KB in WebP and compressed the 48s Google Flow hero loop to 3.0 MB WebM / 4.0 MB MP4.',

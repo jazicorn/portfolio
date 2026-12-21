@@ -132,7 +132,7 @@ export function SiteFooter({
             {COLOPHON_EMBLEM}
           </pre>
           <div className={styles.colophonMeta}>
-            <p>:: J A Z I C O R N // S Y S T E M S &amp; I N T E R F A C E S ::</p>
+            <p>:: J A Z I C O R N // D E V E L O P E R T O O L S &amp; S Y S T E M S ::</p>
             <p>DM SANS + INSTRUMENT SERIF ITALIC + IBM PLEX MONO · SHARP 0PX MONOCHROME</p>
           </div>
         </div>

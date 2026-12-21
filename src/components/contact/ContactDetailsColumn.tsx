@@ -20,8 +20,8 @@ export function ContactDetailsColumn() {
           <span className={styles.serifAccent}>conversation.</span>
         </h1>
         <p className={styles.summary}>
-          Available for select 2026 engineering roles, design-engineering partnerships, and
-          interactive web systems. Reach out directly by email or use the inquiry form.
+          Available for backend, platform, and developer-tools roles. Reach out directly by email or
+          use the inquiry form.
         </p>
       </header>
 

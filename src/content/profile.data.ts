@@ -4,8 +4,8 @@ import type { CapabilityGroup, ExperienceEntry, PrincipleItem, ProfileDetails } 
  * Profile quick-facts metadata for the Info route and Home telemetry strip.
  */
 export const PROFILE_DETAILS: ProfileDetails = {
-  disciplines: 'Backend · Web · Developer Tools',
-  currently: 'Building developer tools & AI platforms',
+  disciplines: 'Developer Tools · Backend · Platform Systems',
+  currently: 'Building local-first tools & MCP servers',
 };
 
 /**
@@ -13,7 +13,7 @@ export const PROFILE_DETAILS: ProfileDetails = {
  */
 export const PROFILE_BIO: readonly string[] = [
   'I build developer tools, resilient web applications, and backend platforms to solve problems I’ve run into myself—bringing together full-lifecycle engineering and customer-facing root-cause investigation.',
-  'Across Java REST APIs, TypeScript, React, Python, and SQL, I focus on clean architecture, accessibility, automated testing, and AI-assisted workflows that stay reliable for both engineers and the people using the software.',
+  'Across TypeScript, Go, Java, Python, and SQL, I focus on clear API and data contracts, testable boundaries, accessibility, and documentation that lets the next engineer move without guesswork.',
 ];
 
 /**
@@ -78,36 +78,36 @@ export const EXPERIENCE_ENTRIES: readonly ExperienceEntry[] = [
  */
 export const CAPABILITY_GROUPS: readonly CapabilityGroup[] = [
   {
-    id: 'backend-systems',
-    title: 'Backend & Systems',
+    id: 'backend-platform-systems',
+    title: 'Backend & Platform Systems',
     items: [
-      'Java & REST API Services',
-      'SQL & Relational Databases (SQL Server)',
-      'TypeScript & Python',
-      'Root Cause Analysis & Debugging',
-      'Cloudflare Workers & Edge Architecture',
+      'API & Data Contract Design',
+      'TypeScript, Go, Java & Python',
+      'SQL & Relational Data Modeling (SQL Server)',
+      'Root Cause Analysis & Failure Recovery',
+      'Cloudflare Workers, D1 & Edge Architecture',
     ],
   },
   {
-    id: 'frontend-web-craft',
-    title: 'Frontend & Web Craft',
+    id: 'web-interface-engineering',
+    title: 'Web & Interface Engineering',
     items: [
       'React, TanStack Start & Vite',
-      'Modern HTML, CSS / LESS & Design Tokens',
-      'Accessibility (WCAG 2.2 AA) & SEO',
+      'Design Tokens & Accessible UI (WCAG 2.2 AA)',
       'Automated Testing (Vitest, Jest, Storybook)',
-      'Motion & Interactive Interfaces (GSAP, Lenis)',
+      'Performance Budgets & Core Web Vitals',
+      'Editorial Motion with Reduced-Motion Parity',
     ],
   },
   {
-    id: 'ai-engineering-workflow',
-    title: 'AI & Engineering Workflow',
+    id: 'developer-tooling-ai',
+    title: 'Developer Tooling & AI',
     items: [
-      'Multi-Agent AI & RAG Pipelines (Pydantic AI)',
-      'Eval-Driven Development',
-      'AI-Assisted Engineering (Claude Code)',
+      'MCP Servers & Agent Tooling',
+      'Local-First CLIs (Go, Node.js)',
+      'RAG Pipelines & Eval-Driven Development',
       'CI/CD & GitHub Actions',
-      'Technical Documentation & Cross-Team Comms',
+      'Technical Documentation, ADRs & Cross-Team Comms',
     ],
   },
 ];
