@@ -14,7 +14,8 @@ export const Route = createFileRoute('/contact')({
   head: () => {
     const head = buildPageHead({
       title: 'Contact',
-      description: 'Direct contact channels and inquiry form for Jasmine Anderson (Jazicorn).',
+      description:
+        'Get in touch with Jasmine Anderson (Jazicorn) about an engineering role, a technical question, or a project you’re working on.',
       pathname: ROUTES.contact,
     });
 

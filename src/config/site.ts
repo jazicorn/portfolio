@@ -1,3 +1,6 @@
+/** The edition can launch ahead of the calendar year. Historical dates stay in the content. */
+export const PORTFOLIO_YEAR = 2027;
+
 /**
  * Core site-wide metadata and route path constants for jazicorn.dev.
  */
@@ -7,10 +10,11 @@ export const SITE_META = {
   monogram: 'J—A',
   author: 'Jasmine Anderson',
   titleSeparator: '—',
-  description: 'Jasmine Anderson (Jazicorn) builds developer tools, APIs, and backend platforms.',
+  description:
+    'Jasmine Anderson (Jazicorn) is a software engineer building developer tools, backend platforms, and experiences for the web.',
   lang: 'en',
   origin: 'https://jazicorn.dev',
-  copyrightYear: 2026,
+  copyrightYear: PORTFOLIO_YEAR,
 } as const;
 
 /**
@@ -19,7 +23,7 @@ export const SITE_META = {
 export const SITE_CONTACT = {
   email: 'hello@jazicorn.dev',
   location: 'United States',
-  availability: 'Open for select 2027 roles',
+  availability: `Open to select roles in ${PORTFOLIO_YEAR}`,
 } as const;
 
 /**

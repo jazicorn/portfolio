@@ -22,17 +22,16 @@ export function HomeAboutTeaser() {
           </div>
 
           <h2 className={styles.statement} id="about-teaser-heading">
-            Meticulously engineered web systems, developer tools &amp; platforms.
+            I build the tools I wish I had.
           </h2>
 
           <div className={styles.bioRow}>
             <p className={styles.bio}>
-              I build developer tools and backend platforms for problems I’ve run into
-              myself—treating contracts, tests, and accessibility as engineering requirements rather
-              than polish.
+              Most of my projects start with something that frustrates me. A repetitive workflow, a
+              missing tool, or a problem that deserves a better solution.
             </p>
             <Link className={styles.ctaButton} to={ROUTES.about}>
-              <span>READ FULL INFO</span>
+              <span>MORE ABOUT ME</span>
               <span aria-hidden="true">↗</span>
             </Link>
           </div>

@@ -22,8 +22,8 @@ export function HomeManifesto() {
           <span className={styles.statementLine}>Building with care.</span>
         </h2>
         <p className={styles.supporting}>
-          Focused on resilient front-end architecture, strict performance budgets, and deliberate
-          visual craft.
+          I care about how software works, how it feels, and how easily someone else can build on
+          it.
         </p>
       </div>
     </section>

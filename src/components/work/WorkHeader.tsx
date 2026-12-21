@@ -97,8 +97,8 @@ export function WorkHeader({
             Selected Work.
           </h1>
           <p className={styles.summary}>
-            Developer tools, platform architecture, and web interfaces built with design and
-            thoughtfulness in mind.
+            A collection of tools, platforms, and experiments — and the engineering decisions behind
+            them.
           </p>
         </div>
 

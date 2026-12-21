@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { SITE_ASSETS } from '../../config/site';
+import { SITE_ASSETS, SITE_META } from '../../config/site';
 import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useReducedMotion } from '../../motion/useReducedMotion';
@@ -25,7 +25,7 @@ export function HomeHero() {
 
   const mascotVisual = (
     <img
-      alt="Jazicorn Option B vinyl mascot standing in silver streetwear"
+      alt="Jazicorn, a unicorn in silver streetwear"
       className={styles.mascotImage}
       decoding="async"
       fetchPriority="high"
@@ -91,6 +91,7 @@ export function HomeHero() {
             label="Jazicorn living mascot stage"
             renderStage={({ isPlaying, reportError }) => (
               <HeroMascotVideoStage
+                ariaLabel="Jazicorn, an animated unicorn in silver streetwear"
                 isPlaying={isPlaying}
                 onError={reportError}
                 posterSrc={SITE_ASSETS.mascotStandingHero}
@@ -104,8 +105,8 @@ export function HomeHero() {
         </div>
 
         <p className={styles.intro}>
-          Software engineer building developer tools, platforms, and resilient web interfaces —
-          based in the United States.
+          I’m {SITE_META.author}, a software engineer building developer tools, backend platforms,
+          and experiences for the web.
         </p>
       </div>
 

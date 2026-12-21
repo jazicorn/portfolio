@@ -12,8 +12,8 @@ export const PROFILE_DETAILS: ProfileDetails = {
  * Core engineering bio paragraphs displayed in the Info hero.
  */
 export const PROFILE_BIO: readonly string[] = [
-  'I build developer tools, resilient web applications, and backend platforms to solve problems I’ve run into myself—bringing together full-lifecycle engineering and customer-facing root-cause investigation.',
-  'Across TypeScript, Go, Java, Python, and SQL, I focus on clear API and data contracts, testable boundaries, accessibility, and documentation that lets the next engineer move without guesswork.',
+  'My path into engineering started in technical support, where I learned to work backwards from a problem, ask better questions, and understand what software looks like from the other side.',
+  'Today, I build developer tools, APIs, and backend systems. I’m particularly interested in local-first software, AI tooling, and making complex systems easier to work with.',
 ];
 
 /**
@@ -24,19 +24,19 @@ export const PROFILE_PRINCIPLES: readonly PrincipleItem[] = [
     id: 'performance',
     titleLines: ['Performance', 'is craft.'],
     description:
-      'Lean bundles, zero layout shift, and edge-first static delivery respect every visitor’s time and device before a single transition runs.',
+      'I think about what you’re waiting for on a slow connection. On this site, the writing arrives as HTML so you can read it while the animations load.',
   },
   {
-    id: 'restraint',
-    titleLines: ['Restraint makes', 'detail louder.'],
+    id: 'clarity',
+    titleLines: ['Make the next', 'step clear.'],
     description:
-      'Sharp geometry, disciplined typography, and clear visual hierarchy let intentional moments carry weight instead of competing for attention.',
+      'A good error message tells you what went wrong and what to try next. I want that same clarity in an API, a README, or a whole interface.',
   },
   {
     id: 'playfulness',
     titleLines: ['Playfulness belongs', 'in systems.'],
     description:
-      'Interactive craft, motion, and expressive character work best when built on accessible, keyboard-operable, reduced-motion-safe foundations.',
+      'I want the site to feel like me, even with motion turned off. That’s why I chose a still pose for each place Jazicorn shows up.',
   },
 ];
 

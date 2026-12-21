@@ -24,6 +24,8 @@ export function ContactConfirmation({
 }: ContactConfirmationProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const easternTime = useEasternTime();
+  const isPreview = deliveryMode === 'preview';
+  const statusLabel = isPreview ? 'PREVIEW' : 'SENT';
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -97,10 +99,12 @@ export function ContactConfirmation({
                 ref={headingRef}
                 tabIndex={-1}
               >
-                Message received.
+                {isPreview ? 'Message preview.' : 'Message received.'}
               </h1>
               <p className={styles.summary}>
-                {`Thank you, ${submission.firstName} — I’ll reply to ${submission.email} within 24 hours.`}
+                {isPreview
+                  ? 'This is a local preview. No email was sent.'
+                  : `Thanks, ${submission.firstName}! I’ll reply to ${submission.email}, usually within 24 hours.`}
               </p>
             </div>
 
@@ -124,14 +128,12 @@ export function ContactConfirmation({
       <div className={styles.statusBar}>
         <div className={styles.statusInner}>
           <p className={styles.statusMuted}>
-            {easternTime ? `DISPATCHED  //  ${easternTime}` : 'DISPATCHED'}
+            {easternTime ? `${statusLabel}  //  ${easternTime}` : statusLabel}
           </p>
           <p className={styles.statusActive}>
             <span>STATUS</span>
             <span aria-hidden="true" className={styles.signalDot} />
-            <span>
-              {deliveryMode === 'delivered' ? 'DELIVERED TO INBOX' : 'LOCAL PREVIEW MODE'}
-            </span>
+            <span>{isPreview ? 'LOCAL PREVIEW MODE' : 'MESSAGE SENT'}</span>
           </p>
           <p className={styles.statusMuted}>{`${SITE_META.title.toUpperCase()}  /  CONTACT`}</p>
         </div>

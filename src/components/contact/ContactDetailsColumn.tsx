@@ -20,8 +20,8 @@ export function ContactDetailsColumn() {
           <span className={styles.headingLine}>conversation.</span>
         </h1>
         <p className={styles.summary}>
-          Available for backend, platform, and developer-tools roles. Reach out directly by email or
-          use the inquiry form.
+          Have a role in mind, a technical question, or something interesting you’re building? I’d
+          love to hear about it.
         </p>
       </header>
 

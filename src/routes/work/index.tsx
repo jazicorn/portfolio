@@ -23,7 +23,7 @@ export const Route = createFileRoute('/work/')({
     const head = buildPageHead({
       title: 'Work',
       description:
-        'Developer tools, platform systems, and selected engineering case studies by Jasmine Anderson.',
+        'Explore Jasmine Anderson’s projects and the engineering decisions behind them, from API design to accessible web animation.',
       pathname: ROUTES.work,
     });
 

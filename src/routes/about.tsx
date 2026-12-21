@@ -19,7 +19,7 @@ export const Route = createFileRoute('/about')({
     const head = buildPageHead({
       title: 'Info',
       description:
-        'Background, engineering principles, and experience across developer tools, APIs, and backend platforms.',
+        'How Jasmine Anderson went from technical support to software engineering, and why she cares about the tools developers use every day.',
       pathname: ROUTES.about,
     });
 
