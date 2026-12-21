@@ -96,11 +96,11 @@ All semantic text and signal pairings were computed using the WCAG 2.x relative-
 
 Self-hosted via `@fontsource` in [`src/styles/fonts.css`](../src/styles/fonts.css) with `font-display: swap`:
 
-| Role                       | Package & Weights                                    | Token          | Usage Rules                                                                                                                                                                                            |
-| -------------------------- | ---------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Display & UI Sans**      | `@fontsource-variable/dm-sans` (`opsz.css`, 400–700) | `--font-sans`  | Primary headlines, UI chrome, and body copy with `font-optical-sizing: auto`. Tight display tracking (`-0.035em`).                                                                                     |
-| **Editorial Serif Accent** | `@fontsource/instrument-serif` (`400-italic.css`)    | `--font-serif` | Scaled at `--serif-accent-scale` (`1.15×`), tracking `-0.005em`. Use sparingly: max 1 accented word per authored statement (2–3 beats/page). Do not use on section H2s, card titles, or project names. |
-| **Telemetry & Index Mono** | `@fontsource/ibm-plex-mono` (`400`, `500`, `600`)    | `--font-mono`  | Coordinates, route indices (`A—1`), metadata tags, HUD telemetry, and `[                                                                                                                               |     | PAUSE ]` controls (`--tracking-mono: 0.08em`). |
+| Role                        | Package & Weights                                    | Token          | Usage Rules                                                                                                        |
+| --------------------------- | ---------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Display & UI Sans**       | `@fontsource-variable/dm-sans` (`opsz.css`, 400–700) | `--font-sans`  | Primary headlines, UI chrome, and body copy with `font-optical-sizing: auto`. Tight display tracking (`-0.035em`). |
+| **Preloader Serif Caption** | `@fontsource/instrument-serif` (`400-italic.css`)    | `--font-serif` | Reserved for the preloader status caption (`Loading systems.` / `Ready.`) with italic 400 and tracking `-0.005em`. |
+| **Telemetry & Index Mono**  | `@fontsource/ibm-plex-mono` (`400`, `500`, `600`)    | `--font-mono`  | Coordinates, route indices (`A—1`), metadata tags, HUD telemetry, and `[                                           |     | PAUSE ]` controls (`--tracking-mono: 0.08em`). |
 
 ---
 

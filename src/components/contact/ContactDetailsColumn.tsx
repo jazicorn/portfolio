@@ -17,7 +17,7 @@ export function ContactDetailsColumn() {
       <header className={styles.intro} data-motion="hero">
         <h1 className={styles.heading} id="contact-heading">
           <span className={styles.headingLine}>Start a</span>
-          <span className={styles.serifAccent}>conversation.</span>
+          <span className={styles.headingLine}>conversation.</span>
         </h1>
         <p className={styles.summary}>
           Available for backend, platform, and developer-tools roles. Reach out directly by email or

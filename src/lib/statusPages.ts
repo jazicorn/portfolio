@@ -30,8 +30,7 @@ export interface StatusPageConfig {
   readonly code: HttpStatusCode;
   readonly theme: StatusTheme;
   readonly eyebrow: string;
-  readonly headingLead: string;
-  readonly headingAccent: string;
+  readonly heading: string;
   readonly description: string;
   readonly statusSignal: string;
   readonly mascot: MascotClipMedia;
@@ -52,8 +51,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     code: 404,
     theme: 'light',
     eyebrow: 'ERROR 404  //  ROUTE NOT FOUND',
-    headingLead: 'Signal ',
-    headingAccent: 'lost.',
+    heading: 'Signal lost.',
     description:
       'The page you requested does not exist or may have moved. Head back home or browse selected work.',
     statusSignal: 'ROUTE UNMATCHED',
@@ -65,8 +63,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     code: 500,
     theme: 'dark',
     eyebrow: 'ERROR 500  //  UNEXPECTED SERVER EXCEPTION',
-    headingLead: 'System ',
-    headingAccent: 'fault.',
+    heading: 'System fault.',
     description:
       'Something failed on the edge runtime while fulfilling this request. Try reloading or reach out directly if it persists.',
     statusSignal: 'WORKER EXCEPTION',
@@ -78,8 +75,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     code: 403,
     theme: 'sakura',
     eyebrow: 'ERROR 403  //  PERMISSION REQUIRED',
-    headingLead: 'Access ',
-    headingAccent: 'restricted.',
+    heading: 'Access restricted.',
     description:
       'This resource is private or requires authorization. Return to the public portfolio or send a direct message for access.',
     statusSignal: 'ACCESS DENIED',
@@ -91,8 +87,7 @@ export const STATUS_PAGES: Readonly<Record<HttpStatusCode, StatusPageConfig>> = 
     code: 503,
     theme: 'sky',
     eyebrow: 'STATUS 503  //  SCHEDULED MAINTENANCE',
-    headingLead: 'Tuning ',
-    headingAccent: 'systems.',
+    heading: 'Tuning systems.',
     description:
       'jazicorn.dev is briefly offline while new builds and edge updates roll out. Check back shortly or follow along on GitHub.',
     statusSignal: 'DEPLOY IN PROGRESS',

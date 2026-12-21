@@ -15,12 +15,6 @@ export interface CaseStudyContext {
   readonly nextCaseIndex: number | null;
 }
 
-export interface SplitHeadingResult {
-  readonly before: string;
-  readonly accent: string | null;
-  readonly after: string;
-}
-
 /**
  * Resolves a published case study together with its position in the catalog
  * and the wrapping next case study for hand-off navigation.
@@ -69,32 +63,6 @@ export function getCaseStudyContext(
     totalCases,
     nextProject,
     nextCaseIndex: nextProject ? nextCaseIndex : null,
-  };
-}
-
-/**
- * Splits a heading around the first case-insensitive match of an optional accent word
- * so the caller can style one word with Instrument Serif italic without raw HTML injection.
- */
-export function splitHeadingAccent(heading: string, accentWord?: string): SplitHeadingResult {
-  const target = accentWord?.trim();
-
-  if (!target) {
-    return { before: heading, accent: null, after: '' };
-  }
-
-  const matchIndex = heading.toLowerCase().indexOf(target.toLowerCase());
-
-  if (matchIndex === -1) {
-    return { before: heading, accent: null, after: '' };
-  }
-
-  const matchEnd = matchIndex + target.length;
-
-  return {
-    before: heading.slice(0, matchIndex),
-    accent: heading.slice(matchIndex, matchEnd),
-    after: heading.slice(matchEnd),
   };
 }
 

@@ -94,8 +94,7 @@ export function WorkHeader({
 
         <div className={styles.titleRow} data-motion="hero">
           <h1 className={styles.heading} id="work-heading">
-            <span>Selected </span>
-            <span className={styles.serifAccent}>Work.</span>
+            Selected Work.
           </h1>
           <p className={styles.summary}>
             Developer tools, platform architecture, and web interfaces built with design and

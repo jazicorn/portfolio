@@ -25,8 +25,7 @@ export function HomeContactCta() {
 
           <div className={styles.headlineRow}>
             <h2 className={styles.headline} id="closing-cta-heading">
-              <span>Have something in mind? Let’s </span>
-              <span className={styles.serifAccent}>talk.</span>
+              Have something in mind? Let’s talk.
             </h2>
             <img
               alt=""

@@ -21,8 +21,7 @@ export function WorkClosingBand() {
           <div className={styles.headlineRow}>
             <h2 className={styles.headline} id="work-closing-heading">
               <Link className={styles.headlineLink} to={ROUTES.about}>
-                <span>Engineering </span>
-                <span className={styles.serifAccent}>Approach.</span>
+                Engineering Approach.
               </Link>
             </h2>
             <img

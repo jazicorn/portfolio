@@ -22,15 +22,6 @@
   display: block;
 }
 
-.serifAccent {
-  display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: calc(1em * var(--serif-accent-scale));
-  letter-spacing: var(--tracking-serif-accent);
-}
-
 .summary {
   max-width: 42ch;
   font-size: var(--text-base);

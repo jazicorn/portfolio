@@ -97,8 +97,7 @@ export function ContactConfirmation({
                 ref={headingRef}
                 tabIndex={-1}
               >
-                <span>Message </span>
-                <span className={styles.serifAccent}>received.</span>
+                Message received.
               </h1>
               <p className={styles.summary}>
                 {`Thank you, ${submission.firstName} — I’ll reply to ${submission.email} within 24 hours.`}

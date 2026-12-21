@@ -112,18 +112,6 @@
   letter-spacing: var(--tracking-display);
 }
 
-.leadText {
-  font-style: normal;
-}
-
-.accentWord {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: calc(1em * var(--serif-accent-scale));
-  letter-spacing: var(--tracking-serif-accent);
-}
-
 .arrow {
   font-family: var(--font-mono);
   font-size: clamp(1.25rem, 2.2vw, 2rem);

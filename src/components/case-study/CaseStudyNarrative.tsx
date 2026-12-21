@@ -1,5 +1,4 @@
 import type { ProjectSection } from '../../content/types';
-import { splitHeadingAccent } from '../../lib/caseStudy';
 import styles from './CaseStudyNarrative.module.css';
 
 export interface CaseStudyNarrativeProps {
@@ -17,7 +16,6 @@ export function CaseStudyNarrative({ sections }: CaseStudyNarrativeProps) {
   return (
     <div className={styles.wrapper}>
       {sections.map((section, index) => {
-        const headingParts = splitHeadingAccent(section.heading, section.accentWord);
         const headingId = `case-narrative-${index}`;
 
         return (
@@ -27,11 +25,7 @@ export function CaseStudyNarrative({ sections }: CaseStudyNarrativeProps) {
                 <p className={styles.eyebrow}>{section.eyebrow.toUpperCase()}</p>
               ) : null}
               <h2 className={styles.heading} id={headingId}>
-                <span>{headingParts.before}</span>
-                {headingParts.accent ? (
-                  <span className={styles.serifAccent}>{headingParts.accent}</span>
-                ) : null}
-                <span>{headingParts.after}</span>
+                {section.heading}
               </h2>
             </div>
 

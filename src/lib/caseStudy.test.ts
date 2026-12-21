@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import type { ProjectEntry } from '../content/types';
-import { formatExternalHostLabel, getCaseStudyContext, splitHeadingAccent } from './caseStudy';
+import { formatExternalHostLabel, getCaseStudyContext } from './caseStudy';
 
 function createProject(
   slug: string,
@@ -56,35 +56,6 @@ describe('getCaseStudyContext', () => {
     expect(getCaseStudyContext('draft-secret', catalog)).toBeUndefined();
     expect(getCaseStudyContext('unknown', catalog)).toBeUndefined();
     expect(getCaseStudyContext('../bad', catalog)).toBeUndefined();
-  });
-});
-
-describe('splitHeadingAccent', () => {
-  it('splits the first case-insensitive match while preserving original casing', () => {
-    expect(splitHeadingAccent('Designing clarity inside dense spatial data.', 'data.')).toEqual({
-      before: 'Designing clarity inside dense spatial ',
-      accent: 'data.',
-      after: '',
-    });
-
-    expect(splitHeadingAccent('Built for tactile interfaces', 'TACTILE')).toEqual({
-      before: 'Built for ',
-      accent: 'tactile',
-      after: ' interfaces',
-    });
-  });
-
-  it('returns the full heading unsplit when accentWord is omitted or absent', () => {
-    expect(splitHeadingAccent('System Overview')).toEqual({
-      before: 'System Overview',
-      accent: null,
-      after: '',
-    });
-    expect(splitHeadingAccent('System Overview', 'missing')).toEqual({
-      before: 'System Overview',
-      accent: null,
-      after: '',
-    });
   });
 });
 

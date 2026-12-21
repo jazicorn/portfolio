@@ -100,10 +100,7 @@ export function NavigationOverlay({
                     to={item.to}
                   >
                     <span className={styles.indexLabel}>{item.indexLabel}</span>
-                    <span className={styles.displayLabel}>
-                      <span className={styles.leadText}>{item.leadText}</span>
-                      <span className={styles.accentWord}>{item.accentWord}</span>
-                    </span>
+                    <span className={styles.displayLabel}>{item.label}</span>
                     <span aria-hidden="true" className={styles.arrow}>
                       ↗
                     </span>

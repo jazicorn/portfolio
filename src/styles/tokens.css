@@ -75,7 +75,6 @@
     --text-3xl: clamp(2.125rem, 4.6vw, 4rem);
     --text-cta: clamp(2.25rem, 5.4vw, 4.875rem);
     --text-display: clamp(2.75rem, 8vw, 7.25rem);
-    --serif-accent-scale: 1.15;
 
     /* Line Heights & Letter Spacing */
     --leading-display: 0.96;

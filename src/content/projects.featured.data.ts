@@ -38,7 +38,6 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
       {
         eyebrow: 'CONTEXT  //  CONSTRAINTS & APPROACH',
         heading: 'A portfolio treated as a production system.',
-        accentWord: 'production system.',
         paragraphs: [
           'Most portfolios sit at one extreme: a heavy client-side bundle, or a template with no system behind it. jazicorn.dev treats a personal site as a small production platform—typed content validated at build time, prerendered routes, immutable edge assets, and a contact path that fails closed.',
           'The visual layer follows the same constraints: WCAG 2.2 AA token pairs, sharp 0px geometry, and opt-in GSAP + Lenis motion that falls back to static renders under reduced motion. The craft is the output; the constraints are the method.',

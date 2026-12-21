@@ -109,14 +109,6 @@
   color: var(--color-ink-strong);
 }
 
-.serifAccent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: calc(1em * var(--serif-accent-scale));
-  letter-spacing: var(--tracking-serif-accent);
-}
-
 .stageFrame {
   position: relative;
   width: min(14.5rem, 72vw);

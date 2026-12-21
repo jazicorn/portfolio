@@ -29,7 +29,6 @@ export interface ProjectLink {
 export interface ProjectSection {
   readonly eyebrow?: string;
   readonly heading: string;
-  readonly accentWord?: string;
   readonly paragraphs: readonly string[];
 }
 

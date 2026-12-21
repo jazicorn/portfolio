@@ -108,8 +108,7 @@ export function StatusView({ code, onRetry }: StatusViewProps) {
 
             <div className={styles.copyBlock}>
               <h1 className={styles.heading} id={headingId}>
-                <span>{config.headingLead}</span>
-                <span className={styles.serifAccent}>{config.headingAccent}</span>
+                {config.heading}
               </h1>
               <p className={styles.description}>{config.description}</p>
             </div>

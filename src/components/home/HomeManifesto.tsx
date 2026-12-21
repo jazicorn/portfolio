@@ -19,9 +19,7 @@ export function HomeManifesto() {
         <p className={styles.eyebrow}>JAZICORN // DEVELOPER TOOLS &amp; PLATFORM SYSTEMS</p>
         <h2 className={styles.statement} id="manifesto-heading">
           <span className={styles.statementLine}>Thinking in systems.</span>
-          <span className={styles.statementLine}>
-            Building with <span className={styles.serifAccent}>care.</span>
-          </span>
+          <span className={styles.statementLine}>Building with care.</span>
         </h2>
         <p className={styles.supporting}>
           Focused on resilient front-end architecture, strict performance budgets, and deliberate

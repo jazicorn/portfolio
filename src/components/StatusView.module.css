@@ -246,14 +246,6 @@
   color: var(--status-heading-color);
 }
 
-.serifAccent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: calc(1em * var(--serif-accent-scale));
-  letter-spacing: var(--tracking-serif-accent);
-}
-
 .description {
   max-width: 48ch;
   font-size: var(--text-lg);

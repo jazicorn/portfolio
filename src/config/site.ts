@@ -103,8 +103,7 @@ export interface NavItem {
 export interface OverlayNavItem {
   readonly indexLabel: string;
   readonly figureLabel: string;
-  readonly leadText: string;
-  readonly accentWord: string;
+  readonly label: string;
   readonly previewCaption: string;
   readonly to: AppRoutePath;
 }
@@ -130,32 +129,28 @@ export const OVERLAY_NAV_ITEMS: readonly OverlayNavItem[] = [
   {
     indexLabel: 'A — 1',
     figureLabel: 'FIG. 01',
-    leadText: 'Selected ',
-    accentWord: 'Work',
+    label: 'Selected Work',
     previewCaption: 'WORK INDEX',
     to: ROUTES.work,
   },
   {
     indexLabel: 'A — 2',
     figureLabel: 'FIG. 02',
-    leadText: 'Engineering ',
-    accentWord: 'Approach',
+    label: 'Engineering Approach',
     previewCaption: 'INFO & CAPABILITIES',
     to: ROUTES.about,
   },
   {
     indexLabel: 'A — 3',
     figureLabel: 'FIG. 03',
-    leadText: 'Contact & ',
-    accentWord: 'Direct',
+    label: 'Contact & Direct',
     previewCaption: 'DIRECT INQUIRIES',
     to: ROUTES.contact,
   },
   {
     indexLabel: 'A — 4',
     figureLabel: 'FIG. 04',
-    leadText: 'Return ',
-    accentWord: 'Home',
+    label: 'Return Home',
     previewCaption: 'JAZICORN.DEV',
     to: ROUTES.home,
   },

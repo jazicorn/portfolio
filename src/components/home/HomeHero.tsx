@@ -52,8 +52,7 @@ export function HomeHero() {
 
       <div className={styles.content} data-motion="hero">
         <h1 className={styles.greeting} id="home-hero-heading">
-          <span>Hello, I’m </span>
-          <span className={styles.serifAccent}>Jazicorn.</span>
+          Hello, I’m Jazicorn.
         </h1>
 
         <div className={styles.stageFrame}>
