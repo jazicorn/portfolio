@@ -45,7 +45,6 @@ export function NavigationOverlay({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const easternTime = useEasternTime(isOpen);
 
   useOverlayDialog({
     isOpen,
@@ -78,7 +77,7 @@ export function NavigationOverlay({
     >
       <div className={styles.topBar}>
         <p className={styles.topLabel}>{`${SITE_META.wordmark}   /   NAVIGATION OVERLAY`}</p>
-        {easternTime ? <p className={styles.telemetry}>{easternTime}</p> : null}
+        <OverlayClock />
         <button className={styles.closeButton} onClick={onClose} ref={closeButtonRef} type="button">
           [close ×]
         </button>
@@ -153,4 +152,9 @@ export function NavigationOverlay({
       </div>
     </div>
   );
+}
+
+function OverlayClock() {
+  const easternTime = useEasternTime();
+  return easternTime ? <p className={styles.telemetry}>{easternTime}</p> : null;
 }

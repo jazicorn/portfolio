@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ROUTES } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES } from '../../config/site';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { toggleExpandedSlug } from '../../lib/homeState';
@@ -27,7 +27,7 @@ export function HomeArchive({ projects }: HomeArchiveProps) {
         <h2 className={styles.heading} id="archive-heading">
           Archive
         </h2>
-        <Link className={styles.headerLink} to={ROUTES.work}>
+        <Link activeOptions={DESTINATION_MATCH} className={styles.headerLink} to={ROUTES.work}>
           FULL WORK INDEX ↗
         </Link>
       </header>

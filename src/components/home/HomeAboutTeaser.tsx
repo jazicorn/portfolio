@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
-import { ROUTES, SITE_CONTACT } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_CONTACT } from '../../config/site';
 import { PROFILE_DETAILS } from '../../content/profile.data';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './HomeAboutTeaser.module.css';
@@ -30,7 +30,7 @@ export function HomeAboutTeaser() {
               Most of my projects start with something that frustrates me. A repetitive workflow, a
               missing tool, or a problem that deserves a better solution.
             </p>
-            <Link className={styles.ctaButton} to={ROUTES.about}>
+            <Link activeOptions={DESTINATION_MATCH} className={styles.ctaButton} to={ROUTES.about}>
               <span>MORE ABOUT ME</span>
               <span aria-hidden="true">↗</span>
             </Link>

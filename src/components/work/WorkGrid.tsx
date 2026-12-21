@@ -76,7 +76,8 @@ function WorkGridCard({ project, index, total, onOpenSliderAt }: WorkGridCardPro
             className={styles.mediaImage}
             decoding="async"
             height={project.heroMedia.height ?? 630}
-            loading="lazy"
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            loading={index === 0 ? 'eager' : 'lazy'}
             src={project.heroMedia.src}
             width={project.heroMedia.width ?? 1200}
           />

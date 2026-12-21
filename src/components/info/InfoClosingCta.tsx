@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
-import { ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_ASSETS, SITE_CONTACT } from '../../config/site';
 import { CopyEmailButton } from '../CopyEmailButton';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './InfoClosingCta.module.css';
@@ -37,7 +37,7 @@ export function InfoClosingCta() {
               {SITE_CONTACT.email.toUpperCase()}
             </a>
             <CopyEmailButton className={styles.copyButton} />
-            <Link className={styles.formLink} to={ROUTES.contact}>
+            <Link activeOptions={DESTINATION_MATCH} className={styles.formLink} to={ROUTES.contact}>
               OPEN CONTACT FORM ↗
             </Link>
           </div>

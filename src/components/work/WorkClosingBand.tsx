@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
-import { ROUTES, SITE_ASSETS } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_ASSETS } from '../../config/site';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './WorkClosingBand.module.css';
 
@@ -20,7 +20,11 @@ export function WorkClosingBand() {
 
           <div className={styles.headlineRow}>
             <h2 className={styles.headline} id="work-closing-heading">
-              <Link className={styles.headlineLink} to={ROUTES.about}>
+              <Link
+                activeOptions={DESTINATION_MATCH}
+                className={styles.headlineLink}
+                to={ROUTES.about}
+              >
                 Engineering Approach.
               </Link>
             </h2>
@@ -34,10 +38,18 @@ export function WorkClosingBand() {
           </div>
 
           <div className={styles.actionRow}>
-            <Link className={styles.secondaryLink} to={ROUTES.about}>
+            <Link
+              activeOptions={DESTINATION_MATCH}
+              className={styles.secondaryLink}
+              to={ROUTES.about}
+            >
               CAPABILITIES &amp; BACKGROUND ↗
             </Link>
-            <Link className={styles.secondaryLink} to={ROUTES.contact}>
+            <Link
+              activeOptions={DESTINATION_MATCH}
+              className={styles.secondaryLink}
+              to={ROUTES.contact}
+            >
               DIRECT INQUIRIES ↗
             </Link>
           </div>

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import type { RefObject } from 'react';
-import { ROUTES } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES } from '../../config/site';
 import { formatTwoDigitNumber, type WorkLayoutMode } from '../../lib/workState';
 import styles from './WorkHeader.module.css';
 
@@ -40,7 +40,7 @@ export function WorkHeader({
     <section aria-labelledby="work-heading" className={styles.section}>
       <div className={styles.rail}>
         <div className={styles.railInner}>
-          <Link className={styles.backLink} to={ROUTES.home}>
+          <Link activeOptions={DESTINATION_MATCH} className={styles.backLink} to={ROUTES.home}>
             ← HOME
           </Link>
 

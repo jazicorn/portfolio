@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
-import { ROUTES, SITE_ASSETS } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_ASSETS } from '../../config/site';
 import type { ProjectEntry } from '../../content/types';
 import { formatProjectIndex } from '../../lib/homeState';
 import { MascotClipStage } from '../motion/MascotClipStage';
@@ -52,7 +52,11 @@ export function CaseStudyNextHandoff({ nextProject, nextCaseIndex }: CaseStudyNe
             ) : (
               <div className={styles.headlineRow}>
                 <h2 className={styles.headline} id="next-case-heading">
-                  <Link className={styles.headlineLink} to={ROUTES.work}>
+                  <Link
+                    activeOptions={DESTINATION_MATCH}
+                    className={styles.headlineLink}
+                    to={ROUTES.work}
+                  >
                     All Works
                   </Link>
                 </h2>
@@ -67,10 +71,18 @@ export function CaseStudyNextHandoff({ nextProject, nextCaseIndex }: CaseStudyNe
             )}
 
             <div className={styles.actionRow}>
-              <Link className={styles.secondaryLink} to={ROUTES.work}>
+              <Link
+                activeOptions={DESTINATION_MATCH}
+                className={styles.secondaryLink}
+                to={ROUTES.work}
+              >
                 ALL WORK INDEX ↗
               </Link>
-              <Link className={styles.secondaryLink} to={ROUTES.contact}>
+              <Link
+                activeOptions={DESTINATION_MATCH}
+                className={styles.secondaryLink}
+                to={ROUTES.contact}
+              >
                 DIRECT INQUIRIES ↗
               </Link>
             </div>

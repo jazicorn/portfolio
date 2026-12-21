@@ -31,6 +31,7 @@ export function CaseStudyHeroPlate({ project, liveLink }: CaseStudyHeroPlateProp
               alt={project.heroMedia.alt ?? `${project.title} visual overview`}
               className={styles.heroImage}
               decoding="async"
+              fetchPriority="high"
               height={project.heroMedia.height ?? 608}
               src={project.heroMedia.src}
               width={project.heroMedia.width ?? 1312}

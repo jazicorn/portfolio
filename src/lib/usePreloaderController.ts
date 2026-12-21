@@ -110,7 +110,7 @@ function startPreloaderRun({
     readyTimer: null,
     exitTimer: null,
   };
-  const startTime = performance.now();
+  const startTime = Number(document.documentElement.getAttribute(PRELOADER_ACTIVE_ATTRIBUTE));
   const readiness = createReadinessTracker();
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') onSkip();

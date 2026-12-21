@@ -62,10 +62,10 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
     onCopyEmail: clipboard.copyEmail,
   });
 
-  const backToTop = () => {
+  const backToTop = useCallback(() => {
     skipLinkRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
-  };
+  }, [prefersReducedMotion]);
 
   return (
     <div className={styles.shell} data-reduced-motion={prefersReducedMotion}>

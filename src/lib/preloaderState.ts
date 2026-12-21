@@ -43,11 +43,11 @@ export function shouldShowPreloader({
 
 /**
  * Opt in only after installing dismissal and a watchdog independent of React.
- * Allow one extra loading window for hydration before the normal animation budget.
+ * Share the loading window with hydration instead of starting it over on mount.
  */
 export function buildPreloaderBootstrapScript(): string {
-  const deadline =
-    PRELOADER_MAX_DURATION_MS * 2 + PRELOADER_READY_HOLD_MS + PRELOADER_EXIT_DURATION_MS;
+  const revealDuration = PRELOADER_READY_HOLD_MS + PRELOADER_EXIT_DURATION_MS;
+  const deadline = PRELOADER_MAX_DURATION_MS + revealDuration;
   return `(function(){
     var root=document.documentElement, key=${JSON.stringify(PRELOADER_STORAGE_KEY)};
     var active=${JSON.stringify(PRELOADER_ACTIVE_ATTRIBUTE)}, skip=${JSON.stringify(PRELOADER_SKIP_ID)};
@@ -71,11 +71,16 @@ export function buildPreloaderBootstrapScript(): string {
       if(button){ event.preventDefault(); button.focus({preventScroll:true}); }
     }
     function click(event){ if(event.target.id===skip) release(); }
-    var timer=setTimeout(release,${deadline});
+    function expire(){
+      var button=document.getElementById(skip);
+      if(!button||!button.closest('[data-phase="ready"],[data-phase="exiting"]')) return release();
+      timer=setTimeout(release,${revealDuration});
+    }
+    var timer=setTimeout(expire,${deadline});
     document.addEventListener('keydown', keyboard, options);
     document.addEventListener('click', click, options);
     document.addEventListener(complete, release);
-    root.setAttribute(active,'true');
+    root.setAttribute(active,String(performance.now()));
   })();`;
 }
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 const DEFAULT_FEEDBACK_DURATION_MS = 2500;
 
@@ -54,5 +54,8 @@ export function useCopyEmail(
   let message = '';
   if (isCopied) message = `Copied ${email} to clipboard.`;
   if (hasFailed) message = `Copy failed. Please copy ${email} manually.`;
-  return { isCopied, hasFailed, message, copyEmail };
+  return useMemo(
+    () => ({ isCopied, hasFailed, message, copyEmail }),
+    [isCopied, hasFailed, message, copyEmail],
+  );
 }

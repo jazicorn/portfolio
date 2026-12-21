@@ -1,17 +1,10 @@
-import { useEffect, useState } from 'react';
 import { SITE_ASSETS, SITE_META } from '../../config/site';
-import { formatCoordinateValue } from '../../lib/homeState';
 import { useEasternTime } from '../../lib/useEasternTime';
-import { useReducedMotion } from '../../motion/useReducedMotion';
 import { useStagePlayback } from '../../motion/useStagePlayback';
 import { StageBoundaryView } from '../motion/WebGLStageBoundary';
 import { HeroMascotVideoStage } from './HeroMascotVideoStage';
+import { HeroTelemetry } from './HeroTelemetry';
 import styles from './HomeHero.module.css';
-
-interface PointerCoordinates {
-  readonly x: number;
-  readonly y: number;
-}
 
 /**
  * Full-bleed Home Hero matching Figma 01 — Hero with Haoqi Blueprint Rail mask,
@@ -19,8 +12,6 @@ interface PointerCoordinates {
  */
 export function HomeHero() {
   const easternTime = useEasternTime();
-  const prefersReducedMotion = useReducedMotion();
-  const pointer = usePointerCoordinates(!prefersReducedMotion);
   const stagePlayback = useStagePlayback({ requireWebGL2: false });
 
   const mascotVisual = (
@@ -119,9 +110,7 @@ export function HomeHero() {
         </a>
         <div className={styles.hudTelemetry}>
           <img alt="" height={14} src={SITE_ASSETS.accentLivePulse} width={14} />
-          <span className={styles.hudCoords}>
-            {`X: ${formatCoordinateValue(pointer.x)}  Y: ${formatCoordinateValue(pointer.y)}`}
-          </span>
+          <HeroTelemetry />
           {stagePlayback.playback.canTogglePlayback ? (
             <>
               <span aria-hidden="true" className={styles.hudSeparator}>
@@ -144,43 +133,4 @@ export function HomeHero() {
       </div>
     </section>
   );
-}
-
-function usePointerCoordinates(isEnabled: boolean): PointerCoordinates {
-  const [coords, setCoords] = useState<PointerCoordinates>({ x: 0, y: 0 });
-
-  useEffect(() => {
-    if (!isEnabled) {
-      return;
-    }
-
-    let frameId: number | null = null;
-    let latestX = 0;
-    let latestY = 0;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      latestX = event.clientX;
-      latestY = event.clientY;
-
-      if (frameId !== null) {
-        return;
-      }
-
-      frameId = window.requestAnimationFrame(() => {
-        frameId = null;
-        setCoords({ x: latestX, y: latestY });
-      });
-    };
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-    return () => {
-      window.removeEventListener('pointermove', handlePointerMove);
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId);
-      }
-    };
-  }, [isEnabled]);
-
-  return coords;
 }

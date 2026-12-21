@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { MASCOT_CLIPS } from '../../config/mascotClips';
-import { ROUTES, SITE_ASSETS, SITE_CONTACT, SITE_META } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_ASSETS, SITE_CONTACT, SITE_META } from '../../config/site';
 import type { ProfileDetails } from '../../content/profile';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { MascotClipStage } from '../motion/MascotClipStage';
@@ -54,7 +54,11 @@ export function InfoHero({ bioParagraphs, profile }: InfoHeroProps) {
             ))}
 
             <div className={styles.ctaRow}>
-              <Link className={styles.primaryCta} to={ROUTES.contact}>
+              <Link
+                activeOptions={DESTINATION_MATCH}
+                className={styles.primaryCta}
+                to={ROUTES.contact}
+              >
                 <span>START A CONVERSATION</span>
                 <span aria-hidden="true">↗</span>
               </Link>

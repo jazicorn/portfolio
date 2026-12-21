@@ -22,6 +22,11 @@
   color: var(--color-ink-muted);
 }
 
+/* Reserve the live clock's monospace width before hydration, including at text zoom. */
+.clock[aria-hidden='true'] {
+  visibility: hidden;
+}
+
 .availability {
   display: inline-flex;
   align-items: center;

@@ -112,6 +112,26 @@ describe('reduceStageSignals', () => {
     expect(deriveStagePlayback(visible).isPlaying).toBe(true);
   });
 
+  it('remembers viewport entry while deferred scene activation is pending', () => {
+    const pending = reduceStageSignals(INITIAL_STAGE_SIGNALS, {
+      type: 'SET_IN_VIEWPORT',
+      value: true,
+    });
+    expect(deriveStagePlayback(pending).mode).toBe('static-fallback');
+    const active = reduceStageSignals(pending, {
+      type: 'HYDRATED',
+      hasWebGL2: true,
+      isDocumentVisible: true,
+      prefersReducedMotion: false,
+    });
+    expect(deriveStagePlayback(active).isPlaying).toBe(true);
+    const away = reduceStageSignals(active, { type: 'SET_IN_VIEWPORT', value: false });
+    expect(deriveStagePlayback(away)).toMatchObject({
+      mode: 'interactive',
+      pauseReason: 'offscreen',
+    });
+  });
+
   it('preserves user pause preference across tab hide/show and offscreen/onscreen transitions', () => {
     let signals = reduceStageSignals(INITIAL_STAGE_SIGNALS, {
       type: 'HYDRATED',

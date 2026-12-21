@@ -145,6 +145,7 @@ function PreloaderMascotStage() {
           data-pos={corner.pos}
           height={14}
           key={corner.pos}
+          loading="lazy"
           src={corner.src}
           width={14}
         />
@@ -153,8 +154,8 @@ function PreloaderMascotStage() {
         alt=""
         className={styles.mascotImage}
         decoding="async"
-        fetchPriority="high"
         height={128}
+        loading="lazy"
         src={SITE_ASSETS.mascotStandingHero}
         width={128}
       />

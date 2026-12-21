@@ -129,7 +129,7 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
         category: 'PERFORMANCE BUDGET',
         title: 'A 23 KB portrait while the video loads',
         detail:
-          'The home page starts with a WebP portrait. I encoded the 48-second animation as a 3.1 MB WebM with a 4.4 MB MP4 fallback.',
+          'The home page starts with a WebP portrait. I encoded the 47.7-second animation as a 2.9 MB WebM with a 5.4 MB MP4 fallback.',
       },
       {
         category: 'ACCESSIBILITY',

@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import {
   PRELOADER_ACTIVE_ATTRIBUTE,
   PRELOADER_COMPLETE_EVENT,
+  PRELOADER_EXIT_DURATION_MS,
+  PRELOADER_MAX_DURATION_MS,
+  PRELOADER_READY_HOLD_MS,
   PRELOADER_SKIP_ID,
   PRELOADER_STORAGE_KEY,
   buildPreloaderBootstrapScript,
@@ -45,7 +48,7 @@ describe('buildPreloaderBootstrapScript', () => {
     localStorage = createMemoryStorage(),
   ) {
     const attributes = new Map<string, string>();
-    const skip = { id: PRELOADER_SKIP_ID, focus: vi.fn() };
+    const skip = { id: PRELOADER_SKIP_ID, focus: vi.fn(), closest: vi.fn() };
     const document = Object.assign(new EventTarget(), {
       getElementById: (id: string) => (id === skip.id ? skip : null),
       documentElement: {
@@ -54,23 +57,43 @@ describe('buildPreloaderBootstrapScript', () => {
       },
     });
     let expire: (() => void) | undefined;
+    let deadline: number | undefined;
     runInNewContext(buildPreloaderBootstrapScript(), {
       document,
+      performance: { now: () => 137.5 },
       window: { sessionStorage: storage, localStorage, matchMedia: () => ({ matches: reduced }) },
-      setTimeout: (callback: () => void) => {
+      setTimeout: (callback: () => void, delay: number) => {
         expire = callback;
+        deadline = delay;
       },
       clearTimeout: () => {},
     });
-    return { document, attributes, expire, storage, skip };
+    return { document, attributes, expire: () => expire?.(), deadline, storage, skip };
   }
+
+  it('includes hydration in the loading budget and reserves the ready and exit sequence', () => {
+    const page = visit();
+    expect(page.attributes.get(PRELOADER_ACTIVE_ATTRIBUTE)).toBe('137.5');
+    expect(page.deadline).toBe(
+      PRELOADER_MAX_DURATION_MS + PRELOADER_READY_HOLD_MS + PRELOADER_EXIT_DURATION_MS,
+    );
+  });
 
   it('releases a stalled first visit without hydration and skips subsequent visits', () => {
     const page = visit();
     expect(page.attributes.has(PRELOADER_ACTIVE_ATTRIBUTE)).toBe(true);
-    page.expire?.();
+    page.expire();
     expect(page.attributes.size).toBe(0);
     expect(visit(page.storage).attributes.size).toBe(0);
+  });
+
+  it('allows an in-progress reveal to finish but still releases a stalled exit', () => {
+    const page = visit();
+    page.skip.closest.mockReturnValue({});
+    page.expire();
+    expect(page.attributes.has(PRELOADER_ACTIVE_ATTRIBUTE)).toBe(true);
+    page.expire();
+    expect(page.attributes.size).toBe(0);
   });
 
   it('lets Escape dismiss the curtain before React loads', () => {

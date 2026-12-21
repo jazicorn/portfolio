@@ -27,7 +27,7 @@ export function MascotClipStage({
   isDecorative = false,
   dataMotion,
 }: MascotClipStageProps) {
-  const controller = useStagePlayback({ requireWebGL2: false });
+  const controller = useStagePlayback({ requireWebGL2: false, deferUntilNear: true });
   const rootClassName = className ? `${styles.frame} ${className}` : styles.frame;
 
   const staticFallback = (

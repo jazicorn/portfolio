@@ -106,8 +106,9 @@ Self-hosted via `@fontsource` in [`src/styles/fonts.css`](../src/styles/fonts.cs
 
 ## 5. Hero Animated Mascot Video Contract
 
-The Home Hero renders the seamless looping Option B mascot animation ([`public/videos/hero-mascot-loop.mp4`](../public/videos/hero-mascot-loop.mp4), generated with **Google Flow** from the Option B vinyl mascot renders in `public/images/` and configured via `SITE_ASSETS.heroMascotVideo` in [`src/config/site.ts`](../src/config/site.ts)) inside [`WebGLStageBoundary`](../src/components/motion/WebGLStageBoundary.tsx):
+The Home Hero uses [`HeroMascotVideoStage`](../src/components/home/HeroMascotVideoStage.tsx) to loop the 47.71-second Option B mascot animation (1,145 frames at 24 fps).
 
-- **Production source:** Created with **Google Flow** (Frames-to-Video) using the Option B vinyl mascot keyframes (`public/images/mascot-*.webp`) on a pure `#FFFFFF` studio backdrop.
-- **Framing & ground:** Centered full-body mascot on pure `#FFFFFF` studio white (`object-fit: cover; object-position: center`) framed inside the square stage brackets with no background circle or vertical bobbing.
+- **Production source:** The [uncropped 1280 × 720 original](../assets/video-clips/hero-mascot-loop.mp4) was created with **Google Flow** (Frames-to-Video) using the Option B vinyl mascot keyframes (`public/images/mascot-*.webp`).
+- **Playback sources:** The browser tries [VP9 WebM](../public/videos/hero-mascot-loop.webm) (2.9 MB) first, with [fast-start H.264 MP4](../public/videos/hero-mascot-loop.mp4) (5.4 MB) as the fallback. Both paths are configured in [`SITE_ASSETS`](../src/config/site.ts).
+- **Framing & ground:** Both formats use the same centered 720 × 720 crop so the full-body mascot stays the same size inside the square stage brackets (`object-fit: contain; object-position: center`). The studio backdrop is pure `#FFFFFF`, with no background circle or vertical bobbing.
 - **Accessibility & lifecycle:** Respects `prefers-reduced-motion` (static fallback to [`mascot-standing-hero.webp`](../public/images/mascot-standing-hero.webp)), pauses automatically when hidden or scrolled offscreen, and exposes `[ || PAUSE ]` / `[ ▶ PLAY ]`.

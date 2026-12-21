@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { memo } from 'react';
 import { ROUTES, SITE_CONTACT, SITE_META, SOCIAL_LINKS } from '../config/site';
 import {
   COPY_EMAIL_KEY,
@@ -42,7 +43,7 @@ export interface SiteFooterProps {
  * Dark portfolio footer matching Figma 07 — Footer with directory columns, Tokyo Checker
  * decorative corner, colophon, J—A monogram, and live route status.
  */
-export function SiteFooter({
+export const SiteFooter = memo(function SiteFooter({
   pathname,
   projectCount,
   clipboard,
@@ -172,7 +173,7 @@ export function SiteFooter({
       </div>
     </footer>
   );
-}
+});
 
 function FooterPreferences({ shortcuts }: { readonly shortcuts: boolean }) {
   const { system, reduced } = useMotionPreference();

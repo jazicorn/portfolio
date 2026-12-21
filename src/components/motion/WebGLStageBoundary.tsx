@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useStagePlayback, type StagePlaybackController } from '../../motion/useStagePlayback';
 import { StageErrorBoundary } from './StageErrorBoundary';
 import styles from './WebGLStageBoundary.module.css';
@@ -50,18 +51,21 @@ export function StageBoundaryView({
 }: StageBoundaryViewProps) {
   const { playback, isUserPaused, containerRef, togglePause, reportError } = controller;
   const rootClassName = className ? `${styles.stage} ${className}` : styles.stage;
+  const stage = playback.mode === 'interactive' && (
+    <StageErrorBoundary fallback={staticFallback} onError={reportError}>
+      <Suspense fallback={staticFallback}>
+        {renderStage({ isPlaying: playback.isPlaying, reportError })}
+      </Suspense>
+    </StageErrorBoundary>
+  );
+
+  // Detach the canvas subtree on unmount: Fiber can retain its last renderer
+  // and event target, which would otherwise keep the entire route DOM alive.
+  const scene = stage && controller.sceneHost ? createPortal(stage, controller.sceneHost) : stage;
 
   return (
     <div aria-label={label} className={rootClassName} ref={containerRef} role="region">
-      {playback.mode === 'interactive' ? (
-        <StageErrorBoundary fallback={staticFallback} onError={reportError}>
-          <Suspense fallback={staticFallback}>
-            {renderStage({ isPlaying: playback.isPlaying, reportError })}
-          </Suspense>
-        </StageErrorBoundary>
-      ) : (
-        staticFallback
-      )}
+      {scene || staticFallback}
 
       {showControl && playback.canTogglePlayback ? (
         <button

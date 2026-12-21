@@ -20,7 +20,7 @@ export function CaseStudyArchitecture({ architecture }: CaseStudyArchitecturePro
   const stageCount = architecture.stages.length;
   const defaultIndex = stageCount >= 3 ? 2 : 0;
   const [activeIndex, setActiveIndex] = useState(defaultIndex);
-  const stagePlayback = useStagePlayback({ requireWebGL2: true });
+  const stagePlayback = useStagePlayback({ deferUntilNear: true });
 
   if (stageCount === 0 && architecture.highlights.length === 0) {
     return null;

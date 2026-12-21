@@ -32,6 +32,7 @@ export function CaseStudyGallery({ figures }: CaseStudyGalleryProps) {
                       className={styles.image}
                       decoding="async"
                       height={figure.height ?? 428}
+                      loading="lazy"
                       src={figure.src}
                       width={figure.width ?? (isWide ? 764 : 512)}
                     />

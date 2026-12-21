@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ROUTES } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES } from '../../config/site';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
 import { formatProjectIndex } from '../../lib/homeState';
@@ -33,7 +33,7 @@ export function HomeSelectedWorks({ projects }: HomeSelectedWorksProps) {
           </h2>
           <div className={styles.headerMeta}>
             <span>{formatWorkCountLabel(projects.length).toUpperCase()}</span>
-            <Link className={styles.allWorkLink} to={ROUTES.work}>
+            <Link activeOptions={DESTINATION_MATCH} className={styles.allWorkLink} to={ROUTES.work}>
               VIEW ALL WORK ↗
             </Link>
           </div>
@@ -46,7 +46,7 @@ export function HomeSelectedWorks({ projects }: HomeSelectedWorksProps) {
               Case studies are currently being authored and will appear here automatically once
               published.
             </p>
-            <Link className={styles.emptyLink} to={ROUTES.work}>
+            <Link activeOptions={DESTINATION_MATCH} className={styles.emptyLink} to={ROUTES.work}>
               Open work archive ↗
             </Link>
           </div>

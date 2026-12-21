@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ROUTES, SITE_ASSETS } from '../../config/site';
+import { DESTINATION_MATCH, ROUTES, SITE_ASSETS } from '../../config/site';
 import type { ProjectEntry, ProjectLink } from '../../content/types';
 import { formatProjectIndex } from '../../lib/homeState';
 import { formatTwoDigitNumber } from '../../lib/workState';
@@ -24,7 +24,7 @@ export function CaseStudyHero({ project, caseIndex, totalCases }: CaseStudyHeroP
       <div className={styles.rail}>
         <div className={styles.railInner}>
           <nav aria-label="Breadcrumb">
-            <Link className={styles.backLink} to={ROUTES.work}>
+            <Link activeOptions={DESTINATION_MATCH} className={styles.backLink} to={ROUTES.work}>
               ← ALL WORKS
             </Link>
           </nav>

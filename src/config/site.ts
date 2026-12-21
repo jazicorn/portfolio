@@ -99,6 +99,10 @@ export const ROUTES = {
 
 export type AppRoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
+// A cross-page CTA isn't current on its source page. TanStack hydrates
+// hash-sensitive links as inactive even if the header already navigated.
+export const DESTINATION_MATCH = { exact: true, includeHash: true } as const;
+
 export interface NavItem {
   readonly label: string;
   readonly to: AppRoutePath;
