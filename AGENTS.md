@@ -180,21 +180,8 @@ The standalone phrase `skip verification` changes verification only; it does not
 
 ### Draft a commit message
 
-When the message begins with `draft`, inspect `git status`, `git diff` and `git diff --cached`.
-Account for relevant untracked files. Treat additional text as context. Return the draft in one
-copyable code block, with no commit command:
-
-- Use Conventional Commits: `type(scope): imperative summary`, at most 72 characters.
-- Use only one scope in a draft commit message (do not list multiple or comma-separated scopes;
-  choose the single primary scope when changes span areas).
-- Treat `release` as a protected scope reserved for release commits
-  ([`.github/workflows/release.yml`](.github/workflows/release.yml)); never use `release` as the
-  scope in a draft commit message.
-- Follow with high-level, outcome-focused bullet points summarizing behavior and intent rather than
-  enumerating file paths, not paragraphs.
-- Keep each bullet point on a single line with no continuation indents.
-- Never create the commit. If Git metadata is unavailable, disclose the missing evidence instead of
-  inventing a diff.
+## Delegation Rules
+- When a user message begins with `draft` (such as `draft`, `draft staged`, or `draft focus on auth`), do not inspect git or write the message yourself. Immediately delegate the full prompt to the `commit-drafter` subagent.
 
 ---
 
