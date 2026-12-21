@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { SITE_ASSETS, SITE_META } from '../config/site';
-import { PRELOADER_EXIT_DURATION_MS } from '../lib/preloaderState';
+import { PRELOADER_EXIT_DURATION_MS, PRELOADER_SKIP_ID } from '../lib/preloaderState';
 import { usePreloaderController } from '../lib/usePreloaderController';
 import styles from './SitePreloader.module.css';
 
@@ -34,6 +34,7 @@ export function SitePreloader() {
       className={styles.curtain}
       data-lenis-prevent=""
       data-phase={phase}
+      role="region"
       style={curtainStyle}
     >
       <PreloaderBlueprintGrid />
@@ -170,7 +171,7 @@ function PreloaderBottomBar({ onSkip }: PreloaderBottomBarProps) {
     <footer className={styles.bottomBar}>
       <p>{`${SITE_META.title.toUpperCase()}  //  ${SITE_META.copyrightYear}`}</p>
       <p className={styles.bottomCenter}>{BOTTOM_TELEMETRY_LABEL}</p>
-      <button className={styles.skipButton} onClick={onSkip} type="button">
+      <button className={styles.skipButton} id={PRELOADER_SKIP_ID} onClick={onSkip} type="button">
         {SKIP_BUTTON_LABEL}
       </button>
     </footer>

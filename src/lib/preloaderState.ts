@@ -1,7 +1,9 @@
 import { REDUCED_MOTION_QUERY } from '../motion/capabilities';
 
 export const PRELOADER_STORAGE_KEY = 'jazicorn:preloader-seen';
-export const PRELOADER_SKIP_ATTRIBUTE = 'data-preloader-skip';
+export const PRELOADER_ACTIVE_ATTRIBUTE = 'data-preloader-active';
+export const PRELOADER_SKIP_ID = 'skip-preloader';
+export const PRELOADER_COMPLETE_EVENT = 'jazicorn:preloader-complete';
 export const PRELOADER_MIN_DURATION_MS = 950;
 export const PRELOADER_MAX_DURATION_MS = 1800;
 export const PRELOADER_READY_HOLD_MS = 220;
@@ -39,11 +41,40 @@ export function shouldShowPreloader({
 }
 
 /**
- * Builds the early inline bootstrap script that marks sessions which should skip the
- * preloader before first paint, matching the client controller's visibility rules.
+ * Opt in only after installing dismissal and a watchdog independent of React.
+ * Allow one extra loading window for hydration before the normal animation budget.
  */
 export function buildPreloaderBootstrapScript(): string {
-  return `(function(){var seen=false;var reduce=false;try{seen=window.sessionStorage.getItem(${JSON.stringify(PRELOADER_STORAGE_KEY)})==='1';}catch(error){}try{reduce=!!(window.matchMedia&&window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches);}catch(error){}if(seen||reduce){document.documentElement.setAttribute(${JSON.stringify(PRELOADER_SKIP_ATTRIBUTE)},'true');}})();`;
+  const deadline =
+    PRELOADER_MAX_DURATION_MS * 2 + PRELOADER_READY_HOLD_MS + PRELOADER_EXIT_DURATION_MS;
+  return `(function(){
+    var root=document.documentElement, key=${JSON.stringify(PRELOADER_STORAGE_KEY)};
+    var active=${JSON.stringify(PRELOADER_ACTIVE_ATTRIBUTE)}, skip=${JSON.stringify(PRELOADER_SKIP_ID)};
+    var complete=${JSON.stringify(PRELOADER_COMPLETE_EVENT)}, options={capture:true};
+    try {
+      if(window.sessionStorage.getItem(key)==='1'||window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches) return;
+    } catch(e) { return; }
+    function release(){
+      root.removeAttribute(active);
+      clearTimeout(timer);
+      document.removeEventListener('keydown', keyboard, options);
+      document.removeEventListener('click', click, options);
+      document.removeEventListener(complete, release);
+      try { window.sessionStorage.setItem(key,'1'); } catch(e) { return; }
+    }
+    function keyboard(event){
+      if(event.key==='Escape') return release();
+      if(event.key!=='Tab') return;
+      var button=document.getElementById(skip);
+      if(button){ event.preventDefault(); button.focus({preventScroll:true}); }
+    }
+    function click(event){ if(event.target.id===skip) release(); }
+    var timer=setTimeout(release,${deadline});
+    document.addEventListener('keydown', keyboard, options);
+    document.addEventListener('click', click, options);
+    document.addEventListener(complete, release);
+    root.setAttribute(active,'true');
+  })();`;
 }
 
 /**

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, type RefObject } from 'react';
 import { isProjectNavigable } from '../../content/projects';
 import type { ProjectEntry } from '../../content/types';
+import { canHandleShortcut } from '../../lib/navigation';
 import { useOverlayDialog } from '../../lib/useOverlayDialog';
 import {
   clampSlideIndex,
@@ -41,7 +42,7 @@ export function WorkArchiveSlider({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useOverlayDialog({
-    isOpen,
+    isOpen: isOpen && projects.length > 0,
     dialogRef,
     initialFocusRef: closeButtonRef,
     returnFocusRef,
@@ -230,6 +231,7 @@ function useSliderArrowKeys({
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.shiftKey || !canHandleShortcut(event)) return;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         onChangeIndex(stepSlideIndex(safeIndex, total, -1));

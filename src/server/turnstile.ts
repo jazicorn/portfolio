@@ -78,7 +78,7 @@ export async function verifyTurnstileToken({
     body.set('remoteip', remoteIp.trim());
   }
 
-  let payload: TurnstileSiteverifyResponse;
+  let payload: unknown;
 
   try {
     const response = await fetchImpl(TURNSTILE_SITEVERIFY_URL, {
@@ -96,7 +96,7 @@ export async function verifyTurnstileToken({
       };
     }
 
-    payload = (await response.json()) as TurnstileSiteverifyResponse;
+    payload = await response.json();
   } catch (error) {
     console.error('Turnstile siteverify request failed; failing closed.', error);
     return {
@@ -106,13 +106,24 @@ export async function verifyTurnstileToken({
     };
   }
 
-  const errorCodes = Array.isArray(payload['error-codes']) ? payload['error-codes'] : [];
-  const returnedAction = typeof payload.action === 'string' ? payload.action : '';
-  const returnedHostname =
-    typeof payload.hostname === 'string' ? payload.hostname.trim().toLowerCase() : '';
+  return checkVerificationResponse(payload, expectedAction, expectedHostnames);
+}
+
+function checkVerificationResponse(
+  payload: unknown,
+  expectedAction: string,
+  expectedHostnames: ReadonlySet<string>,
+): TurnstileVerificationResult {
+  if (!isVerificationResponse(payload)) {
+    return { ok: false, reason: 'siteverify-invalid-response', errorCodes: [] };
+  }
+  const errorCodes = payload['error-codes'] ?? [];
+  const returnedAction = payload.action ?? '';
+  const returnedHostname = payload.hostname?.trim().toLowerCase() ?? '';
 
   if (
     payload.success !== true ||
+    errorCodes.length > 0 ||
     returnedAction !== expectedAction ||
     !expectedHostnames.has(returnedHostname)
   ) {
@@ -128,4 +139,14 @@ export async function verifyTurnstileToken({
     hostname: returnedHostname,
     action: returnedAction,
   };
+}
+
+function isVerificationResponse(value: unknown): value is TurnstileSiteverifyResponse {
+  if (!value || typeof value !== 'object' || !('success' in value)) return false;
+  if (typeof value.success !== 'boolean') return false;
+  if ('action' in value && typeof value.action !== 'string') return false;
+  if ('hostname' in value && typeof value.hostname !== 'string') return false;
+  if (!('error-codes' in value)) return true;
+  const codes = value['error-codes'];
+  return Array.isArray(codes) && codes.every((code) => typeof code === 'string');
 }

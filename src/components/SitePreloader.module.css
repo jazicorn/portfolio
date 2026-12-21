@@ -1,4 +1,4 @@
-:global(html[data-preloader-skip]) .curtain {
+:global(html:not([data-preloader-active])) .curtain {
   display: none;
 }
 

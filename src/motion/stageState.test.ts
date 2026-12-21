@@ -92,6 +92,18 @@ describe('deriveStagePlayback', () => {
 });
 
 describe('reduceStageSignals', () => {
+  it('waits for viewport confirmation before starting playback after hydration', () => {
+    const hydrated = reduceStageSignals(INITIAL_STAGE_SIGNALS, {
+      type: 'HYDRATED',
+      hasWebGL2: true,
+      isDocumentVisible: true,
+      prefersReducedMotion: false,
+    });
+    expect(deriveStagePlayback(hydrated).isPlaying).toBe(false);
+    const visible = reduceStageSignals(hydrated, { type: 'SET_IN_VIEWPORT', value: true });
+    expect(deriveStagePlayback(visible).isPlaying).toBe(true);
+  });
+
   it('preserves user pause preference across tab hide/show and offscreen/onscreen transitions', () => {
     let signals = reduceStageSignals(INITIAL_STAGE_SIGNALS, {
       type: 'HYDRATED',

@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vite-plus/test';
-import { REDUCED_MOTION_QUERY } from '../motion/capabilities';
+import { runInNewContext } from 'node:vm';
+import { describe, expect, it, vi } from 'vite-plus/test';
 import {
-  PRELOADER_SKIP_ATTRIBUTE,
+  PRELOADER_ACTIVE_ATTRIBUTE,
+  PRELOADER_COMPLETE_EVENT,
+  PRELOADER_SKIP_ID,
   PRELOADER_STORAGE_KEY,
   buildPreloaderBootstrapScript,
   computePreloaderProgress,
@@ -36,13 +38,54 @@ describe('shouldShowPreloader', () => {
 });
 
 describe('buildPreloaderBootstrapScript', () => {
-  it('embeds the session key, reduced-motion query, and skip attribute', () => {
-    const script = buildPreloaderBootstrapScript();
+  function visit(storage = createMemoryStorage(), reduced = false) {
+    const attributes = new Map<string, string>();
+    const skip = { id: PRELOADER_SKIP_ID, focus: vi.fn() };
+    const document = Object.assign(new EventTarget(), {
+      getElementById: (id: string) => (id === skip.id ? skip : null),
+      documentElement: {
+        setAttribute: attributes.set.bind(attributes),
+        removeAttribute: attributes.delete.bind(attributes),
+      },
+    });
+    let expire: (() => void) | undefined;
+    runInNewContext(buildPreloaderBootstrapScript(), {
+      document,
+      window: { sessionStorage: storage, matchMedia: () => ({ matches: reduced }) },
+      setTimeout: (callback: () => void) => {
+        expire = callback;
+      },
+      clearTimeout: () => {},
+    });
+    return { document, attributes, expire, storage, skip };
+  }
 
-    expect(script).toContain(JSON.stringify(PRELOADER_STORAGE_KEY));
-    expect(script).toContain(JSON.stringify(PRELOADER_SKIP_ATTRIBUTE));
-    expect(script).toContain(JSON.stringify(REDUCED_MOTION_QUERY));
-    expect(script).toContain('document.documentElement.setAttribute');
+  it('releases a stalled first visit without hydration and skips subsequent visits', () => {
+    const page = visit();
+    expect(page.attributes.has(PRELOADER_ACTIVE_ATTRIBUTE)).toBe(true);
+    page.expire?.();
+    expect(page.attributes.size).toBe(0);
+    expect(visit(page.storage).attributes.size).toBe(0);
+  });
+
+  it('lets Escape dismiss the curtain before React loads', () => {
+    const page = visit();
+    page.document.dispatchEvent(Object.assign(new Event('keydown'), { key: 'Escape' }));
+    expect(page.attributes.size).toBe(0);
+    expect(readPreloaderSeen(page.storage)).toBe(true);
+  });
+
+  it('keeps Tab on Skip until the controller finishes, then releases keyboard navigation', () => {
+    const { document, skip } = visit();
+    const tab = () => Object.assign(new Event('keydown', { cancelable: true }), { key: 'Tab' });
+    expect(document.dispatchEvent(tab())).toBe(false);
+    expect(skip.focus).toHaveBeenCalledOnce();
+    document.dispatchEvent(new Event(PRELOADER_COMPLETE_EVENT));
+    expect(document.dispatchEvent(tab())).toBe(true);
+  });
+
+  it('leaves the page exposed on reduced-motion visits', () => {
+    expect(visit(createMemoryStorage(), true).attributes.size).toBe(0);
   });
 });
 

@@ -2,7 +2,8 @@ import { useRouterState } from '@tanstack/react-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SITE_CONTACT } from '../config/site';
 import { listProjects } from '../content/projects';
-import { isShortcutEventEligible } from '../lib/navigation';
+import { canHandleShortcut } from '../lib/navigation';
+import { PRELOADER_ACTIVE_ATTRIBUTE } from '../lib/preloaderState';
 import { useCopyEmail } from '../lib/useCopyEmail';
 import { useRouteMotion } from '../motion/useRouteMotion';
 import { NavigationOverlay } from './NavigationOverlay';
@@ -25,7 +26,10 @@ export interface SiteShellProps {
  * main content landmark, dark footer, and full-screen navigation overlay.
  */
 export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const { pathname, hash } = useRouterState({
+    select: (state) => state.resolvedLocation ?? state.location,
+  });
+  const previousPath = useRef(pathname);
   const [menuOpenedOnPath, setMenuOpenedOnPath] = useState<string | null>(null);
   const isMenuOpen = menuOpenedOnPath === pathname;
   const mainRef = useRef<HTMLElement | null>(null);
@@ -33,6 +37,14 @@ export function SiteShell({ children, headerTone = 'light' }: SiteShellProps) {
   const projectCount = listProjects().length;
 
   useRouteMotion(mainRef, pathname);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    setMenuOpenedOnPath(null);
+    const destination = hash ? document.getElementById(hash) : null;
+    (destination ?? mainRef.current)?.focus({ preventScroll: true });
+  }, [pathname, hash]);
 
   const openMenu = useCallback(() => setMenuOpenedOnPath(pathname), [pathname]);
   const closeMenu = useCallback(() => setMenuOpenedOnPath(null), []);
@@ -96,26 +108,15 @@ function useGlobalChromeShortcuts({
 }: GlobalShortcutsOptions): void {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const isEligible = isShortcutEventEligible({
-        targetTagName: target?.tagName ?? null,
-        isContentEditable: target?.isContentEditable ?? false,
-        altKey: event.altKey,
-        ctrlKey: event.ctrlKey,
-        metaKey: event.metaKey,
-        hasBlockingModalOpen: hasExternalModalOpen(),
-      });
-
-      if (!isEligible) {
-        return;
-      }
-
       const key = event.key.toLowerCase();
+      if (key !== 'm' && key !== 'c') return;
+      if (document.documentElement.hasAttribute(PRELOADER_ACTIVE_ATTRIBUTE)) return;
+      if (!canHandleShortcut(event, hasExternalModalOpen())) return;
 
       if (key === 'm') {
         event.preventDefault();
         onToggleMenu();
-      } else if (key === 'c' && !isMenuOpen) {
+      } else if (!isMenuOpen) {
         event.preventDefault();
         onCopyEmail();
       }

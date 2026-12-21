@@ -75,7 +75,7 @@ export const INITIAL_STAGE_SIGNALS: StageSignals = {
   prefersReducedMotion: false,
   isUserPaused: false,
   isDocumentVisible: true,
-  isInViewport: true,
+  isInViewport: false,
   hasError: false,
 };
 

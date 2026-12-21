@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { SITE_CONTACT } from '../../config/site';
 import {
   getFirstErrorField,
@@ -12,6 +12,7 @@ import {
   type ContactSubmission,
   type InquiryType,
 } from '../../lib/contactForm';
+import { useIsMounted } from '../../motion/useIsMounted';
 import { submitContactInquiry } from '../../server/contactSubmit';
 import { CONTACT_TURNSTILE_ACTION } from '../../server/turnstile';
 import { CONTACT_FIELD_IDS } from './contactFieldConfig';
@@ -20,6 +21,8 @@ import { TurnstileWidget } from './TurnstileWidget';
 import styles from './ContactForm.module.css';
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ?? '';
+const SERVICE_ERROR = `Could not reach the contact service. Please email ${SITE_CONTACT.email} directly.`;
+const VERIFICATION_REQUIRED = 'Please complete the verification check before sending your message.';
 
 export interface ContactSubmitSuccess {
   readonly submission: ContactSubmission;
@@ -36,13 +39,28 @@ export interface ContactFormProps {
  * honeypot guard, inline validation, and Cmd/Ctrl+Enter submit.
  */
 export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
+  const isMounted = useIsMounted();
   const [values, setValues] = useState<ContactFormValues>(INITIAL_CONTACT_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const pendingFocus = useRef<ContactFormField | null>(null);
   const [honeypot, setHoneypot] = useState('');
-  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState<string | null>('');
   const [turnstileResetCount, setTurnstileResetCount] = useState(0);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Server errors arrive while inputs are still disabled. Focus only after the commit.
+  useEffect(() => {
+    const field = pendingFocus.current;
+    if (isSubmitting || !field) return;
+    pendingFocus.current = null;
+    document.getElementById(CONTACT_FIELD_IDS[field])?.focus();
+  }, [errors, isSubmitting]);
+
+  const showFieldErrors = (next: ContactFormErrors) => {
+    pendingFocus.current = getFirstErrorField(next);
+    setErrors(next);
+  };
 
   const updateField = (field: ContactFormField, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -63,21 +81,21 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
   };
 
   const submitCurrentValues = async () => {
-    if (isSubmitting) {
+    if (!isMounted || isSubmitting) {
       return;
     }
 
     const validationErrors = validateContactForm(values);
 
     if (hasContactFormErrors(validationErrors)) {
-      setErrors(validationErrors);
+      showFieldErrors(validationErrors);
       setServerError(null);
-      focusFirstInvalidField(validationErrors);
       return;
     }
 
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
-      setServerError('Please complete the verification check before sending your message.');
+      if (turnstileToken === null) resetVerification();
+      setServerError(VERIFICATION_REQUIRED);
       return;
     }
 
@@ -85,11 +103,20 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
     setServerError(null);
     setIsSubmitting(true);
 
+    await sendInquiry(turnstileToken ?? '');
+  };
+
+  const resetVerification = () => {
+    setTurnstileToken('');
+    setTurnstileResetCount((count) => count + 1);
+  };
+
+  const sendInquiry = async (token: string) => {
     try {
       const result = await submitContactInquiry({
         data: {
           ...values,
-          turnstileToken,
+          turnstileToken: token,
           website: honeypot,
         },
       });
@@ -100,18 +127,15 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
       }
 
       if (result.fieldErrors) {
-        setErrors(result.fieldErrors);
-        focusFirstInvalidField(result.fieldErrors);
+        showFieldErrors(result.fieldErrors);
       }
 
       setServerError(result.message);
-      setTurnstileResetCount((count) => count + 1);
+      resetVerification();
     } catch (error) {
       console.error('Contact inquiry request failed.', error);
-      setServerError(
-        `Could not reach the contact service. Please email ${SITE_CONTACT.email} directly.`,
-      );
-      setTurnstileResetCount((count) => count + 1);
+      setServerError(SERVICE_ERROR);
+      resetVerification();
     } finally {
       setIsSubmitting(false);
     }
@@ -123,16 +147,21 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
   };
 
   const handleFormKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
+    if (event.defaultPrevented || event.nativeEvent.isComposing || event.repeat) return;
     if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
       event.preventDefault();
-      void submitCurrentValues();
+      event.currentTarget.requestSubmit();
     }
   };
+
+  const errorMessage = turnstileToken === null ? SERVICE_ERROR : serverError;
+  const verificationComplete = turnstileToken && serverError === VERIFICATION_REQUIRED;
 
   return (
     <form
       aria-busy={isSubmitting}
       className={styles.form}
+      method="post"
       noValidate
       onKeyDown={handleFormKeyDown}
       onSubmit={handleSubmit}
@@ -166,20 +195,20 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
       {TURNSTILE_SITE_KEY ? (
         <TurnstileWidget
           action={CONTACT_TURNSTILE_ACTION}
+          key={turnstileResetCount}
           onTokenChange={setTurnstileToken}
-          resetCounter={turnstileResetCount}
           siteKey={TURNSTILE_SITE_KEY}
         />
       ) : null}
 
-      {serverError ? (
+      {errorMessage && !verificationComplete ? (
         <p className={styles.serverError} role="alert">
-          {serverError}
+          {errorMessage}
         </p>
       ) : null}
 
       <div className={styles.submitRow}>
-        <button className={styles.submitButton} disabled={isSubmitting} type="submit">
+        <button className={styles.submitButton} disabled={!isMounted || isSubmitting} type="submit">
           <span>{isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}</span>
           <span aria-hidden="true">↗</span>
         </button>
@@ -188,14 +217,4 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
       </div>
     </form>
   );
-}
-
-function focusFirstInvalidField(errors: ContactFormErrors): void {
-  const field = getFirstErrorField(errors);
-
-  if (!field) {
-    return;
-  }
-
-  document.getElementById(CONTACT_FIELD_IDS[field])?.focus();
 }

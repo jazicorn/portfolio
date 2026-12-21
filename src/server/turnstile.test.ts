@@ -21,6 +21,19 @@ describe('parseAllowedHostnames', () => {
 describe('verifyTurnstileToken', () => {
   const allowedHostnames = parseAllowedHostnames('jazicorn.dev');
 
+  it.each([
+    null,
+    { success: true, action: 'contact', hostname: 'jazicorn.dev', 'error-codes': [1] },
+  ])('rejects malformed verification payloads without throwing: %j', async (body) => {
+    const result = await verifyTurnstileToken({
+      token: 'valid-token',
+      secret: 'test-secret',
+      expectedHostnames: allowedHostnames,
+      fetchImpl: createStubFetch(200, body),
+    });
+    expect(result).toEqual({ ok: false, reason: 'siteverify-invalid-response', errorCodes: [] });
+  });
+
   it('succeeds when siteverify returns success, expected action, and allowed hostname', async () => {
     const result = await verifyTurnstileToken({
       token: 'valid-token-123',

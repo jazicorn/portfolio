@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getPrefersReducedMotion } from '../motion/capabilities';
 import {
+  PRELOADER_ACTIVE_ATTRIBUTE,
+  PRELOADER_COMPLETE_EVENT,
   PRELOADER_EXIT_DURATION_MS,
   PRELOADER_MAX_DURATION_MS,
   PRELOADER_MIN_DURATION_MS,
@@ -70,7 +72,7 @@ export function usePreloaderController(): PreloaderController {
       prefersReducedMotion: getPrefersReducedMotion(),
     });
 
-    if (!shouldRun) {
+    if (!shouldRun || !document.documentElement.hasAttribute(PRELOADER_ACTIVE_ATTRIBUTE)) {
       setPhase('done');
       return;
     }
@@ -88,6 +90,10 @@ export function usePreloaderController(): PreloaderController {
       stopRunRef.current = null;
     };
   }, [skip]);
+
+  useEffect(() => {
+    if (phase === 'done') document.dispatchEvent(new Event(PRELOADER_COMPLETE_EVENT));
+  }, [phase]);
 
   return { phase, progress, skip };
 }

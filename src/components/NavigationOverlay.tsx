@@ -45,7 +45,7 @@ export function NavigationOverlay({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const easternTime = useEasternTime();
+  const easternTime = useEasternTime(isOpen);
 
   useOverlayDialog({
     isOpen,

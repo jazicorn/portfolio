@@ -22,6 +22,22 @@ describe('getRouteFooterLabel', () => {
 });
 
 describe('isShortcutEventEligible', () => {
+  it.each(['isComposing', 'repeat', 'defaultPrevented'] as const)(
+    'ignores keyboard events marked %s',
+    (flag) => {
+      expect(
+        isShortcutEventEligible({
+          targetTagName: 'BODY',
+          isContentEditable: false,
+          altKey: false,
+          ctrlKey: false,
+          metaKey: false,
+          [flag]: true,
+        }),
+      ).toBe(false);
+    },
+  );
+
   it('allows plain single-key shortcuts on non-editable targets', () => {
     expect(
       isShortcutEventEligible({

@@ -9,6 +9,9 @@ export interface ShortcutEligibilityInput {
   readonly altKey: boolean;
   readonly ctrlKey: boolean;
   readonly metaKey: boolean;
+  readonly isComposing?: boolean;
+  readonly repeat?: boolean;
+  readonly defaultPrevented?: boolean;
   readonly hasBlockingModalOpen?: boolean;
 }
 
@@ -47,7 +50,7 @@ export function getRouteFooterLabel(pathname: string): string {
  * interfering with text entry or system modifier shortcuts.
  */
 export function isShortcutEventEligible(input: ShortcutEligibilityInput): boolean {
-  if (input.hasBlockingModalOpen) {
+  if (input.hasBlockingModalOpen || input.isComposing || input.repeat || input.defaultPrevented) {
     return false;
   }
 
@@ -64,6 +67,22 @@ export function isShortcutEventEligible(input: ShortcutEligibilityInput): boolea
   }
 
   return true;
+}
+
+/** Apply the same typing and browser-shortcut exclusions to menu and slider keys. */
+export function canHandleShortcut(event: KeyboardEvent, hasBlockingModalOpen = false): boolean {
+  const target = event.target instanceof HTMLElement ? event.target : null;
+  return isShortcutEventEligible({
+    targetTagName: target?.tagName ?? null,
+    isContentEditable: target?.isContentEditable ?? false,
+    altKey: event.altKey,
+    ctrlKey: event.ctrlKey,
+    metaKey: event.metaKey,
+    repeat: event.repeat,
+    isComposing: event.isComposing,
+    defaultPrevented: event.defaultPrevented,
+    hasBlockingModalOpen,
+  });
 }
 
 /**

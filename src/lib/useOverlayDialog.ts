@@ -22,23 +22,27 @@ export function useOverlayDialog({
   onClose,
 }: UseOverlayDialogOptions): void {
   useEffect(() => {
-    if (!isOpen) {
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) {
       return;
     }
 
+    const trigger = document.activeElement;
     const previousOverflow = document.body.style.overflow;
+    const restoreBackground = isolateDialog(dialog);
     document.body.style.overflow = 'hidden';
     initialFocusRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
         return;
       }
 
-      if (event.key === 'Tab' && dialogRef.current) {
-        trapDialogFocus(event, dialogRef.current);
+      if (event.key === 'Tab') {
+        trapDialogFocus(event, dialog);
       }
     };
 
@@ -47,26 +51,50 @@ export function useOverlayDialog({
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
-      returnFocusRef.current?.focus();
+      restoreBackground();
+      const target =
+        trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected
+          ? trigger
+          : returnFocusRef.current;
+      target?.focus({ preventScroll: true });
     };
   }, [isOpen, dialogRef, initialFocusRef, returnFocusRef, onClose]);
 }
 
-function trapDialogFocus(event: KeyboardEvent, container: HTMLElement): void {
-  const focusables = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
-
-  if (focusables.length === 0) {
-    return;
+/** The slider lives inside main, whereas the menu is a sibling of main. */
+function isolateDialog(dialog: HTMLElement): () => void {
+  const background: HTMLElement[] = [];
+  let branch = dialog;
+  while (branch.parentElement && branch.parentElement !== document.body) {
+    for (const sibling of branch.parentElement.children) {
+      if (sibling === branch || !(sibling instanceof HTMLElement) || sibling.inert) continue;
+      sibling.inert = true;
+      background.push(sibling);
+    }
+    branch = branch.parentElement;
   }
+  return () => {
+    for (const element of background) element.inert = false;
+  };
+}
+
+function trapDialogFocus(event: KeyboardEvent, container: HTMLElement): void {
+  const focusables = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (item) => item.tabIndex >= 0 && !item.closest('[inert]') && item.getClientRects().length > 0,
+  );
 
   const first = focusables[0];
   const last = focusables[focusables.length - 1];
 
   if (!first || !last) {
+    event.preventDefault();
     return;
   }
 
-  if (event.shiftKey && document.activeElement === first) {
+  if (!container.contains(document.activeElement)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  } else if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
   } else if (!event.shiftKey && document.activeElement === last) {

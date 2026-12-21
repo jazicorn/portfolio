@@ -1,5 +1,8 @@
+import { createMemoryHistory, createRouter } from '@tanstack/react-router';
 import { describe, expect, it } from 'vite-plus/test';
 import { SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '../config/site';
+import { Route as rootRoute } from '../routes/__root';
+import { buildPreloaderBootstrapScript } from './preloaderState';
 import {
   buildAbsoluteAssetUrl,
   buildCanonicalUrl,
@@ -95,6 +98,15 @@ describe('buildSiteIconLinks', () => {
 });
 
 describe('structured data JSON-LD helpers', () => {
+  it('registers both scripts on the resolved root match before hydration', async () => {
+    const router = createRouter({ routeTree: rootRoute, history: createMemoryHistory() });
+    await router.load();
+    expect(router.state.matches[0]?.headScripts).toEqual([
+      { children: buildPreloaderBootstrapScript() },
+      buildSiteStructuredDataScript(),
+    ]);
+  });
+
   it('builds WebSite and Person graph entries from site metadata and social links', () => {
     const graph = buildSiteStructuredData();
     const [website, person] = graph['@graph'];

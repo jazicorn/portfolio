@@ -1,12 +1,14 @@
-import { useRouterState } from '@tanstack/react-router';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useRouter } from '@tanstack/react-router';
+import { useEffect, type ReactNode } from 'react';
 import { loadGsapRuntime } from '../../motion/gsapRuntime';
 import { shouldEnableSmoothScroll } from '../../motion/stageState';
 import { useIsMounted } from '../../motion/useIsMounted';
 import { useReducedMotion } from '../../motion/useReducedMotion';
 
+const MILLISECONDS_PER_SECOND = 1000;
+
 interface LenisController {
-  readonly scrollToTop: () => void;
+  readonly reset: () => void;
   readonly destroy: () => void;
 }
 
@@ -22,9 +24,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const isMounted = useIsMounted();
   const prefersReducedMotion = useReducedMotion();
   const isEnabled = shouldEnableSmoothScroll({ isMounted, prefersReducedMotion });
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const hash = useRouterState({ select: (state) => state.location.hash });
-  const controllerRef = useRef<LenisController | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (!isEnabled) {
@@ -32,30 +32,26 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     let isCancelled = false;
-
-    void createLenisController().then((controller) => {
+    let controller: LenisController | undefined;
+    // Cancel wheel inertia without writing a position over the router's restoration.
+    const stopInertia = () => controller?.reset();
+    const unsubscribe = router.subscribe('onBeforeNavigate', stopInertia);
+    window.addEventListener('hashchange', stopInertia);
+    void createLenisController().then((loaded) => {
       if (isCancelled) {
-        controller?.destroy();
+        loaded?.destroy();
         return;
       }
-
-      controllerRef.current = controller ?? null;
+      controller = loaded;
     });
 
     return () => {
       isCancelled = true;
-      controllerRef.current?.destroy();
-      controllerRef.current = null;
+      unsubscribe();
+      window.removeEventListener('hashchange', stopInertia);
+      controller?.destroy();
     };
-  }, [isEnabled]);
-
-  useEffect(() => {
-    if (!isEnabled || hash) {
-      return;
-    }
-
-    controllerRef.current?.scrollToTop();
-  }, [isEnabled, pathname, hash]);
+  }, [isEnabled, router]);
 
   return children;
 }
@@ -68,29 +64,17 @@ async function createLenisController(): Promise<LenisController | undefined> {
       loadGsapRuntime(),
     ]);
 
-    if (!gsapRuntime) {
-      const lenis = new Lenis({
-        autoRaf: true,
-        smoothWheel: true,
-        syncTouch: false,
-      });
-
-      return {
-        scrollToTop: () => lenis.scrollTo(0, { immediate: true }),
-        destroy: () => lenis.destroy(),
-      };
-    }
-
-    const { gsap, ScrollTrigger } = gsapRuntime;
     const lenis = new Lenis({
-      autoRaf: false,
+      autoRaf: !gsapRuntime,
       smoothWheel: true,
       syncTouch: false,
     });
+    if (!gsapRuntime) return lenis;
 
+    const { gsap, ScrollTrigger } = gsapRuntime;
     const handleScroll = () => ScrollTrigger.update();
     const handleTick = (timeSeconds: number) => {
-      lenis.raf(timeSeconds * 1000);
+      lenis.raf(timeSeconds * MILLISECONDS_PER_SECOND);
     };
 
     lenis.on('scroll', handleScroll);
@@ -98,10 +82,7 @@ async function createLenisController(): Promise<LenisController | undefined> {
     gsap.ticker.lagSmoothing(0);
 
     return {
-      scrollToTop: () => {
-        lenis.scrollTo(0, { immediate: true });
-        ScrollTrigger.refresh();
-      },
+      reset: () => lenis.reset(),
       destroy: () => {
         lenis.off('scroll', handleScroll);
         gsap.ticker.remove(handleTick);

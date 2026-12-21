@@ -33,23 +33,27 @@ export function HeroMascotVideoStage({
       return;
     }
 
-    if (isPlaying) {
-      const playPromise = video.play();
-
-      if (playPromise && typeof playPromise.catch === 'function') {
-        void playPromise.catch(() => {
-          // Ignore browser autoplay interruption; poster frame remains visible.
-        });
-      }
-    } else {
+    if (!isPlaying) {
       video.pause();
+      return;
     }
-  }, [isPlaying]);
+
+    let cancelled = false;
+    void video.play().catch((error: unknown) => {
+      // Browser autoplay restrictions leave the poster and manual playback available.
+      if (cancelled || (error instanceof DOMException && error.name === 'NotAllowedError')) return;
+      onError();
+    });
+    return () => {
+      cancelled = true;
+      video.pause();
+    };
+  }, [isPlaying, onError]);
 
   return (
     <video
       aria-label={ariaLabel}
-      autoPlay
+      autoPlay={isPlaying}
       className={styles.video}
       disablePictureInPicture
       loop
@@ -57,7 +61,7 @@ export function HeroMascotVideoStage({
       onError={onError}
       playsInline
       poster={posterSrc}
-      preload="auto"
+      preload={isPlaying ? 'auto' : 'none'}
       ref={videoRef}
     >
       {webmSrc ? <source src={webmSrc} type="video/webm" /> : null}

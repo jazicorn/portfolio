@@ -25,7 +25,7 @@ export const Route = createRootRoute({
         { rel: 'stylesheet', href: globalCssUrl },
         ...defaultHead.links,
       ],
-      headScripts: [{ children: buildPreloaderBootstrapScript() }, buildSiteStructuredDataScript()],
+      scripts: [{ children: buildPreloaderBootstrapScript() }, buildSiteStructuredDataScript()],
     };
   },
   shellComponent: RootDocument,
@@ -50,7 +50,8 @@ interface RootDocumentProps {
 
 function RootDocument({ children }: RootDocumentProps) {
   return (
-    <html lang={SITE_META.lang}>
+    // The pre-paint bootstrap owns the transient curtain attribute on this element.
+    <html lang={SITE_META.lang} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
