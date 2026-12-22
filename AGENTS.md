@@ -231,6 +231,7 @@ Read only the documents relevant to the requested work.
 
 - `docs/TECH_STACK.md`
 - `docs/DESIGN_SYSTEM.md`
+- `docs/SEO.md`
 
 ## Coding Standards
 
@@ -264,6 +265,7 @@ Read only the documents relevant to the requested work.
 | React / `.tsx`        | Coding Standards + React Conventions                                          |
 | Visual / design       | Design Guidelines + Anti-Patterns + Accessibility Contrast + Imagery + Motion |
 | Documentation/content | Documentation Style                                                           |
+| Search / SEO          | `docs/SEO.md`                                                                 |
 | Cloudflare / deploy   | Cloudflare Workers Change Checklist                                           |
 | Cross-cutting change  | All directly affected sources of truth                                        |
 

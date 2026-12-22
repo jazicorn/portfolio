@@ -21,8 +21,12 @@ Keep `contactMode: 'email'` in [`src/config/site.ts`](../src/config/site.ts). Th
 1. Select **GitHub Actions → Deploy → Run workflow → main**. The [deployment job](../.github/workflows/deploy.yml) skips other branches and tags.
 2. Check the quality and test steps (`pnpm run check`, `pnpm test`). The [shared build action](../.github/actions/build/action.yml) then runs `pnpm run build` once and validates `.cloudflare/output/v1/` with `cf deploy --prebuilt --dry-run`. It uses a pinned CLI and needs no deployment credentials.
 3. Only the final step receives the two Cloudflare secrets. `cf deploy --prebuilt` uploads the validated output from this job. A successful dry run does not verify live credentials, DNS, secrets or mail delivery.
-4. For first cutover, open **Cloudflare → Workers & Pages → `portfolio` → Settings → Domains & Routes → Add → Custom Domain**. Attach `jazicorn.dev` and confirm DNS and TLS are active. If using `www.jazicorn.dev`, redirect it to the apex while preserving the path and query.
-5. Complete [post-deploy acceptance](#4-post-deploy-acceptance-checklist) on the custom domain. Record the new deployment ID and commit for rollback.
+4. For first cutover, open **Cloudflare → Workers & Pages → `portfolio` → Settings → Domains & Routes → Add → Custom Domain**. Attach `jazicorn.dev` and confirm DNS and TLS are active.
+5. Harden the canonical hostname so every variant resolves to `https://jazicorn.dev` in a single hop:
+   - Enable **SSL/TLS → Edge Certificates → Always Use HTTPS**. Without it, `http://jazicorn.dev` serves the page instead of redirecting.
+   - Add a `www` DNS record plus a **Rules → Redirect Rules** entry that sends `https://www.jazicorn.dev/*` to `https://jazicorn.dev/$1` with status `301`, preserving the path and query. `www` does not resolve today, so that host currently fails rather than redirects.
+   - Confirm both variants land on the canonical URL: `curl -sI http://jazicorn.dev` and `curl -sI https://www.jazicorn.dev/about`.
+6. Complete [post-deploy acceptance](#4-post-deploy-acceptance-checklist) on the custom domain. Record the new deployment ID and commit for rollback.
 
 ---
 
@@ -69,6 +73,8 @@ Verify forwarding to the inbox first. Change `contactMode: 'email'` to `contactM
 - [ ] Verify `/`, `/work`, `/work/jazicorn-dev`, `/about`, and `/contact` return `200` directly on desktop and mobile. Non-root trailing-slash variants should redirect to the slashless canonical path.
 - [ ] Visit an unmatched path (e.g. `/missing-route`) and confirm HTTP `404`, the custom Gallery Mat page, animated mascot clip and working recovery links.
 - [ ] Verify `/robots.txt`, `/sitemap.xml`, favicons, and `og:image` (`/images/og-cover.jpg`).
+- [ ] Confirm `http://jazicorn.dev/` and `https://www.jazicorn.dev/` both return `301` to `https://jazicorn.dev/`.
+- [ ] Complete the [search visibility checklist](./SEO.md#3-off-repo-checklist) once the deployment is live: Search Console verification and sitemap submission.
 - [ ] Confirm response headers from `public/_headers` (`X-Content-Type-Options`, `X-Frame-Options`, `Cache-Control` on `/assets/*`, `/images/*`, `/videos/*`).
 - [ ] Verify sitemap entries match canonical links, video range requests return `206`, and public assets exclude source maps and private files.
 - [ ] **Email only:** Check the email link, copy buttons and enabled `C` shortcut use `jazicorndev@gmail.com`. Confirm `/contact` has no form and makes no Turnstile requests.

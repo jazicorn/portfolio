@@ -14,6 +14,10 @@
 **Personal developer portfolio of Jasmine Anderson (Jazicorn)**
 
 <p>
+  <a href="https://jazicorn.dev"><strong>Visit jazicorn.dev ↗</strong></a>
+</p>
+
+<p>
   <a href="#tech-stack">Tech Stack</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#environment--cloudflare">Environment</a> ·
@@ -76,6 +80,7 @@ pnpm run dev
 ├── docs/
 │   ├── DEPLOYMENT.md      # Cloudflare Email Routing/Sending, Turnstile, deploy & rollback runbook
 │   ├── DESIGN_SYSTEM.md   # Design tokens, typography, WCAG AA contrast & Hero mascot media contract
+│   ├── SEO.md             # Search visibility, entity model, off-repo checklist & known gaps
 │   └── TECH_STACK.md      # Stack rationale and SSR/prerender boundaries
 ├── public/                # Edge _headers, favicon suite (.ico/PNGs), robots.txt, SVG icons, WebP artwork, and mascot videos
 ├── src/
@@ -112,6 +117,7 @@ To restore the form and `hello@jazicorn.dev`, complete the runbook’s email and
 - [`docs/TECH_STACK.md`](./docs/TECH_STACK.md) — Architecture decisions, SSR/prerender rules, and milestone notes.
 - [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — Design tokens, typography, WCAG 2.2 AA contrast audit, and Hero mascot media contract.
 - [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — Cloudflare Email Routing/Sending, Turnstile, GitHub Actions deploy, and rollback runbook.
+- [`docs/SEO.md`](./docs/SEO.md) — Search visibility, the Jazicorn entity model, the off-repo checklist, and known gaps.
 - [`.env.example`](./.env.example) — Safe environment variable template.
 - [`LICENSE`](./LICENSE) — All Rights Reserved (`© 2026 Jasmine Anderson`).
 
