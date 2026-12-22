@@ -1,4 +1,5 @@
 import type { AnyRouteMatch } from '@tanstack/react-router';
+import type { JSX } from 'react';
 import { PAGE_TITLES, ROUTES, SITE_ASSETS, SITE_META, SITE_PREVIEW } from '../config/site';
 import { getStatusPageConfig, resolveHttpStatusCode } from './statusPages';
 
@@ -12,6 +13,8 @@ export interface PageHeadOptions {
   readonly ogType?: OpenGraphType;
   readonly imagePath?: string;
   readonly imageAlt?: string;
+  /** Skips the `— site` suffix when the caller already supplies the complete brand title. */
+  readonly appendSiteTitle?: boolean;
 }
 
 export type HeadMetaEntry =
@@ -28,9 +31,12 @@ export interface HeadLinkEntry {
   readonly href: string;
 }
 
+export type PageHeadScriptEntry = JSX.IntrinsicElements['script'];
+
 export interface PageHeadResult {
   readonly meta: HeadMetaEntry[];
   readonly links: HeadLinkEntry[];
+  readonly scripts?: PageHeadScriptEntry[];
 }
 
 const PREVIEW_MIME_TYPE = 'image/jpeg';
@@ -39,6 +45,7 @@ const PNG_MIME_TYPE = 'image/png';
 const ICON_SIZES = {
   any: 'any',
   tab32: '32x32',
+  tab96: '96x96',
   tab16: '16x16',
   appleTouch: '180x180',
 } as const;
@@ -56,6 +63,13 @@ export function buildSiteIconLinks(): readonly SiteIconLinkEntry[] {
       href: SITE_ASSETS.favicon32,
     },
     {
+      // Google renders result favicons from a square icon whose size is a multiple of 48px.
+      rel: 'icon',
+      type: PNG_MIME_TYPE,
+      sizes: ICON_SIZES.tab96,
+      href: SITE_ASSETS.favicon96,
+    },
+    {
       rel: 'icon',
       type: PNG_MIME_TYPE,
       sizes: ICON_SIZES.tab16,
@@ -70,12 +84,17 @@ export function buildSiteIconLinks(): readonly SiteIconLinkEntry[] {
 }
 
 /**
- * Formats a page title with the site suffix when a distinct page title is given.
+ * Formats a page title, appending the site suffix unless the title is already the complete brand
+ * title or already names the site.
  */
-export function formatPageTitle(pageTitle?: string): string {
+export function formatPageTitle(
+  pageTitle?: string,
+  { appendSiteTitle = true }: { readonly appendSiteTitle?: boolean } = {},
+): string {
   const trimmedTitle = pageTitle?.trim();
 
   if (!trimmedTitle) return SITE_META.title;
+  if (!appendSiteTitle) return trimmedTitle;
   if (trimmedTitle.includes(SITE_META.title)) return trimmedTitle;
 
   return `${trimmedTitle} ${SITE_META.titleSeparator} ${SITE_META.title}`;
@@ -108,16 +127,36 @@ export function buildAbsoluteAssetUrl(assetPath: string): string {
   return buildCanonicalUrl(trimmed || SITE_ASSETS.ogImage);
 }
 
+export interface StaticPageHeadOptions {
+  /** Route-specific structured data that must render in the document head. */
+  readonly scripts?: readonly PageHeadScriptEntry[];
+  readonly appendSiteTitle?: boolean;
+}
+
 /** Bind each static route's title and canonical path to the same site configuration key. */
-export function createStaticPageHead(page: keyof typeof ROUTES, description?: string) {
-  return ({ match }: { readonly match: HeadMatch }) =>
-    getRouteErrorHead(match) ??
-    buildPageHead({ title: PAGE_TITLES[page], pathname: ROUTES[page], description });
+export function createStaticPageHead(
+  page: keyof typeof ROUTES,
+  description?: string,
+  options: StaticPageHeadOptions = {},
+): ({ match }: { readonly match: HeadMatch }) => PageHeadResult {
+  return ({ match }) => {
+    const errorHead = getRouteErrorHead(match);
+    if (errorHead) return errorHead;
+
+    const head = buildPageHead({
+      title: PAGE_TITLES[page],
+      pathname: ROUTES[page],
+      description,
+      appendSiteTitle: options.appendSiteTitle,
+    });
+
+    return options.scripts ? { ...head, scripts: [...options.scripts] } : head;
+  };
 }
 
 /** Builds document metadata, social cards and an optional canonical link. */
 export function buildPageHead(options: PageHeadOptions = {}): PageHeadResult {
-  const title = formatPageTitle(options.title);
+  const title = formatPageTitle(options.title, { appendSiteTitle: options.appendSiteTitle });
   const description = options.description?.trim() || SITE_META.description;
   const ogType: OpenGraphType = options.ogType ?? 'website';
   const canonicalUrl = options.pathname ? buildCanonicalUrl(options.pathname) : undefined;

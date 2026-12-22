@@ -14,7 +14,8 @@ export const Route = createFileRoute('/')({
     featuredProjects: getFeaturedProjects(),
     archiveProjects: getHomeArchiveProjects(),
   }),
-  head: createStaticPageHead('home'),
+  // The home title is the complete brand title; a domain suffix would push it past result limits.
+  head: createStaticPageHead('home', undefined, { appendSiteTitle: false }),
   component: HomePage,
 });
 

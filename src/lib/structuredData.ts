@@ -13,7 +13,8 @@ const SCHEMA_CONTEXT = 'https://schema.org';
 const ROOT_URL = buildCanonicalUrl(ROUTES.home);
 const WEBSITE_ID = `${ROOT_URL}#website`;
 const PERSON_ID = `${ROOT_URL}#person`;
-const PERSON_ALTERNATE_NAME = 'Jazicorn';
+const PROFILE_PAGE_URL = buildCanonicalUrl(ROUTES.about);
+const PROFILE_PAGE_ID = `${PROFILE_PAGE_URL}#profilepage`;
 const HTML_TAG_OPEN_PATTERN = /</g;
 const HTML_TAG_OPEN_ESCAPE = '\\u003c';
 
@@ -27,6 +28,7 @@ export function buildSiteStructuredData() {
         '@id': WEBSITE_ID,
         url: ROOT_URL,
         name: SITE_META.title,
+        alternateName: [SITE_META.alias],
         description: SITE_META.description,
         inLanguage: SITE_META.lang,
         image: buildAbsoluteAssetUrl(SITE_PREVIEW.src),
@@ -36,7 +38,7 @@ export function buildSiteStructuredData() {
         '@type': 'Person',
         '@id': PERSON_ID,
         name: SITE_META.author,
-        alternateName: PERSON_ALTERNATE_NAME,
+        alternateName: [SITE_META.alias],
         jobTitle: SITE_META.jobTitle,
         url: ROOT_URL,
         sameAs: SOCIAL_LINKS.map((link) => link.href),
@@ -85,9 +87,35 @@ export function serializeJsonLd(payload: unknown): string {
   return JSON.stringify(payload).replace(HTML_TAG_OPEN_PATTERN, HTML_TAG_OPEN_ESCAPE);
 }
 
-/** Build a non-executable TanStack head script for either portfolio graph. */
+/**
+ * Describes the Info route as the profile page for the site author, so search engines can connect
+ * the published handle to the same person and site graph.
+ */
+export function buildProfilePageStructuredData() {
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': PROFILE_PAGE_ID,
+        url: PROFILE_PAGE_URL,
+        name: PAGE_TITLES.about,
+        description: SITE_META.description,
+        inLanguage: SITE_META.lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: { '@id': PERSON_ID },
+      },
+    ],
+  } as const;
+}
+
+/** Build a non-executable TanStack head script for any portfolio graph. */
 export function buildStructuredDataScript(
-  graph: ReturnType<typeof buildSiteStructuredData | typeof buildCaseStudyStructuredData>,
+  graph: ReturnType<
+    | typeof buildSiteStructuredData
+    | typeof buildCaseStudyStructuredData
+    | typeof buildProfilePageStructuredData
+  >,
 ) {
   return { type: 'application/ld+json', children: serializeJsonLd(graph) } as const;
 }

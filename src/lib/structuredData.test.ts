@@ -3,6 +3,7 @@ import { getProjectPath, ROUTES, SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '..
 import { listNavigableProjects } from '../content/projects';
 import {
   buildCaseStudyStructuredData,
+  buildProfilePageStructuredData,
   buildSiteStructuredData,
   buildStructuredDataScript,
   serializeJsonLd,
@@ -19,6 +20,7 @@ describe('portfolio structured data', () => {
       '@id': `${SITE_META.origin}/#website`,
       url: `${SITE_META.origin}/`,
       name: SITE_META.title,
+      alternateName: [SITE_META.alias],
       description: SITE_META.description,
       inLanguage: SITE_META.lang,
       image: `${SITE_META.origin}${SITE_ASSETS.ogImage}`,
@@ -28,10 +30,22 @@ describe('portfolio structured data', () => {
       '@type': 'Person',
       '@id': `${SITE_META.origin}/#person`,
       name: SITE_META.author,
-      alternateName: 'Jazicorn',
+      alternateName: [SITE_META.alias],
       jobTitle: SITE_META.jobTitle,
       url: `${SITE_META.origin}/`,
       sameAs: SOCIAL_LINKS.map((link) => link.href),
+    });
+  });
+
+  it('describes the Info route as the profile page for the site author', () => {
+    const [website, person] = buildSiteStructuredData()['@graph'];
+    const [profilePage] = buildProfilePageStructuredData()['@graph'];
+
+    expect(profilePage).toMatchObject({
+      '@type': 'ProfilePage',
+      url: `${SITE_META.origin}${ROUTES.about}`,
+      mainEntity: { '@id': person['@id'] },
+      isPartOf: { '@id': website['@id'] },
     });
   });
 

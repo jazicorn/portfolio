@@ -2,7 +2,14 @@ import { createMemoryHistory, HeadContent, RouterContextProvider } from '@tansta
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vite-plus/test';
-import { getProjectPath, ROUTES, SITE_ASSETS, SITE_META, SITE_PREVIEW } from '../config/site';
+import {
+  getProjectPath,
+  PAGE_TITLES,
+  ROUTES,
+  SITE_ASSETS,
+  SITE_META,
+  SITE_PREVIEW,
+} from '../config/site';
 import { listNavigableProjects } from '../content/projects';
 import { PROJECTS } from '../content/projects.data';
 import { getRouter } from '../router';
@@ -82,6 +89,12 @@ describe('resolved document metadata', () => {
     },
   );
 
+  it('describes the Info route as the author profile page', async () => {
+    const html = renderHead(await loadRoute(ROUTES.about));
+    expect(html).toContain('"@type":"ProfilePage"');
+    expect(html).not.toContain('"@type":"Article"');
+  });
+
   it.each([
     '/missing-page',
     '/work/unknown-project',
@@ -104,7 +117,7 @@ describe('resolved document metadata', () => {
     expect(router._serverResult).toMatchObject({ type: 'render', status: 200 });
     expect(home).not.toContain('noindex');
     expect(home).toContain(`rel="canonical" href="${SITE_META.origin}/"`);
-    expect(home).toContain(`<title>${SITE_META.author}`);
+    expect(home).toContain(`<title>${PAGE_TITLES.home}</title>`);
   });
 });
 
@@ -120,6 +133,11 @@ describe('formatPageTitle', () => {
 
   it('formats distinct page titles with the configured separator and site title', () => {
     expect(formatPageTitle('Work')).toBe(`Work ${SITE_META.titleSeparator} ${SITE_META.title}`);
+  });
+
+  it('leaves a complete brand title alone when the site suffix is disabled', () => {
+    expect(formatPageTitle(PAGE_TITLES.home, { appendSiteTitle: false })).toBe(PAGE_TITLES.home);
+    expect(PAGE_TITLES.home.startsWith(SITE_META.alias)).toBe(true);
   });
 });
 
@@ -185,10 +203,11 @@ describe('buildPageHead', () => {
 });
 
 describe('buildSiteIconLinks', () => {
-  it('returns favicon.ico, 32x32 and 16x16 PNG icons, and 180x180 Apple Touch Icon links from SITE_ASSETS', () => {
+  it('returns favicon.ico, 96x96, 32x32 and 16x16 PNG icons, and 180x180 Apple Touch Icon links from SITE_ASSETS', () => {
     expect(buildSiteIconLinks()).toEqual([
       { rel: 'icon', href: SITE_ASSETS.faviconIco, sizes: 'any' },
       { rel: 'icon', type: 'image/png', sizes: '32x32', href: SITE_ASSETS.favicon32 },
+      { rel: 'icon', type: 'image/png', sizes: '96x96', href: SITE_ASSETS.favicon96 },
       { rel: 'icon', type: 'image/png', sizes: '16x16', href: SITE_ASSETS.favicon16 },
       { rel: 'apple-touch-icon', sizes: '180x180', href: SITE_ASSETS.appleTouchIcon },
     ]);

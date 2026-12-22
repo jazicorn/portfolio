@@ -12,12 +12,14 @@ import {
   PROFILE_PRINCIPLES,
 } from '../content/profile.data';
 import { createStaticPageHead } from '../lib/seo';
+import { buildProfilePageStructuredData, buildStructuredDataScript } from '../lib/structuredData';
 import { useRouteMotion } from '../motion/useRouteMotion';
 
 export const Route = createFileRoute('/about')({
   head: createStaticPageHead(
     'about',
     'How Jasmine Anderson went from technical support to software engineering, and why she cares about the tools developers use every day.',
+    { scripts: [buildStructuredDataScript(buildProfilePageStructuredData())] },
   ),
   component: AboutPage,
 });

@@ -14,6 +14,7 @@ export const PROFILE_DETAILS: ProfileDetails = {
 export const PROFILE_BIO: readonly string[] = [
   'My path into engineering started in technical support, where I learned to work backwards from a problem, ask better questions, and understand what software looks like from the other side.',
   'Today, I build developer tools, APIs, and backend systems. I’m particularly interested in local-first software, AI tooling, and making complex systems easier to work with.',
+  'Jazicorn is the name I publish under; Jasmine Anderson is the person behind it, and the unicorn is a mascot for the work rather than a separate brand.',
 ];
 
 /**

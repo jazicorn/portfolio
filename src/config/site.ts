@@ -9,6 +9,8 @@ export const SITE_META = {
   wordmark: 'J—A.',
   monogram: 'J—A',
   author: 'Jasmine Anderson',
+  /** The handle the author publishes under; brand-led titles and structured data read it from here. */
+  alias: 'Jazicorn',
   jobTitle: 'Software Engineer',
   titleSeparator: '—',
   description:
@@ -21,9 +23,9 @@ export const SITE_META = {
 
 /** Document titles and breadcrumb labels shared across portfolio routes. */
 export const PAGE_TITLES = {
-  home: `${SITE_META.author} ${SITE_META.titleSeparator} ${SITE_META.jobTitle} · ${SITE_META.title}`,
+  home: `${SITE_META.alias} ${SITE_META.titleSeparator} ${SITE_META.author}, ${SITE_META.jobTitle}`,
   work: 'Selected Work',
-  about: `About ${SITE_META.author}`,
+  about: `About ${SITE_META.author} (${SITE_META.alias})`,
   contact: `Contact ${SITE_META.author}`,
 } as const;
 
@@ -54,6 +56,7 @@ export const SITE_ASSETS = {
   faviconIco: '/favicon.ico',
   favicon32: '/favicon-32x32.png',
   favicon16: '/favicon-16x16.png',
+  favicon96: '/favicon-96x96.png',
   appleTouchIcon: '/apple-touch-icon.png',
   ogImage: '/images/og-cover.jpg',
   brandMark: '/images/brand-mark.webp',
