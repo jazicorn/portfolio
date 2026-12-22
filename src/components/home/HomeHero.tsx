@@ -1,4 +1,4 @@
-import { SITE_ASSETS, SITE_META } from '../../config/site';
+import { SITE_ASSETS } from '../../config/site';
 import { useEasternTime } from '../../lib/useEasternTime';
 import { useStagePlayback } from '../../motion/useStagePlayback';
 import { StageBoundaryView } from '../motion/WebGLStageBoundary';
@@ -96,8 +96,8 @@ export function HomeHero() {
         </div>
 
         <p className={styles.intro}>
-          I’m {SITE_META.author}, a software engineer building developer tools, backend platforms,
-          and experiences for the web.
+          I’m a software engineer building developer tools, backend platforms, and experiences for
+          the web.
         </p>
       </div>
 
