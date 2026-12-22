@@ -21,7 +21,7 @@ Keep `contactMode: 'email'` in [`src/config/site.ts`](../src/config/site.ts). Th
 1. Select **GitHub Actions → Deploy → Run workflow → main**. The [deployment job](../.github/workflows/deploy.yml) skips other branches and tags.
 2. Check the quality and test steps (`pnpm run check`, `pnpm test`). The [shared build action](../.github/actions/build/action.yml) then runs `pnpm run build` once and validates `.cloudflare/output/v1/` with `cf deploy --prebuilt --dry-run`. It uses a pinned CLI and needs no deployment credentials.
 3. Only the final step receives the two Cloudflare secrets. `cf deploy --prebuilt` uploads the validated output from this job. A successful dry run does not verify live credentials, DNS, secrets or mail delivery.
-4. For first cutover, open **Cloudflare → Workers & Pages → `jazicorn-dev` → Settings → Domains & Routes → Add → Custom Domain**. Attach `jazicorn.dev` and confirm DNS and TLS are active. If using `www.jazicorn.dev`, redirect it to the apex while preserving the path and query.
+4. For first cutover, open **Cloudflare → Workers & Pages → `portfolio` → Settings → Domains & Routes → Add → Custom Domain**. Attach `jazicorn.dev` and confirm DNS and TLS are active. If using `www.jazicorn.dev`, redirect it to the apex while preserving the path and query.
 5. Complete [post-deploy acceptance](#4-post-deploy-acceptance-checklist) on the custom domain. Record the new deployment ID and commit for rollback.
 
 ---
@@ -56,7 +56,7 @@ Complete these steps only when reactivating the form. Keep the current email-onl
 1. Create a **Managed** Turnstile widget in Cloudflare Dashboard (**Turnstile → Add widget**):
    - **Hostname:** `jazicorn.dev`. Production verification requires this hostname and action `contact`.
 2. Set the public site key as the GitHub Actions **variable** `VITE_TURNSTILE_SITE_KEY`. Both workflows supply it at build time. Form builds reject a missing or blank key.
-3. In **Workers & Pages → `jazicorn-dev` → Settings → Variables and Secrets**, store `TURNSTILE_SECRET` as a **Secret**. Only its binding name belongs in the configuration. Never put its value in a `VITE_` variable or build step.
+3. In **Workers & Pages → `portfolio` → Settings → Variables and Secrets**, store `TURNSTILE_SECRET` as a **Secret**. Only its binding name belongs in the configuration. Never put its value in a `VITE_` variable or build step.
 
 ### Switch modes
 
@@ -100,6 +100,6 @@ uvx --from commitizen cz bump --dry-run --changelog
 
 If a deployment introduces a regression:
 
-1. Open **Cloudflare Dashboard → Workers & Pages → `jazicorn-dev` → Deployments**.
+1. Open **Cloudflare Dashboard → Workers & Pages → `portfolio` → Deployments**.
 2. Select the recorded known-good version and click **Rollback to this deployment**. Check its Contact mode and required bindings. For first cutover without a previous Worker version, restore the recorded domain routing and DNS target instead.
 3. Repeat the acceptance checks for the restored version. Review Worker logs and sampled traces in the dashboard. A Worker rollback does not revert separate DNS, forwarding or Turnstile changes.

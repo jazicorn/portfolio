@@ -18,7 +18,7 @@ export function getContactBindings(contact: typeof SITE_CONTACT) {
 
 const config = {
   worker: {
-    name: 'jazicorn-dev',
+    name: 'portfolio',
     compatibilityDate: '2026-12-18',
     compatibilityFlags: ['nodejs_compat'],
     entrypoint: '@tanstack/react-start/server-entry',
