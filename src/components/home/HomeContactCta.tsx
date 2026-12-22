@@ -40,7 +40,7 @@ export function HomeContactCta() {
             </a>
             <CopyEmailButton className={styles.copyButton} />
             <Link activeOptions={DESTINATION_MATCH} className={styles.formLink} to={ROUTES.contact}>
-              OPEN CONTACT FORM ↗
+              {SITE_CONTACT.linkLabel}
             </Link>
           </div>
         </div>

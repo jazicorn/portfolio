@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequestHeader, getRequestIP } from '@tanstack/react-start/server';
-import { SITE_CONTACT } from '../config/site';
+import { CONTACT_INBOX, SITE_CONTACT } from '../config/site';
 import {
   createContactSubmission,
   hasContactFormErrors,
@@ -32,6 +32,7 @@ export type ContactSubmitResult =
   | {
       readonly ok: false;
       readonly errorCode:
+        | 'form-disabled'
         | 'validation'
         | 'bot-rejected'
         | 'turnstile-failed'
@@ -51,7 +52,6 @@ interface ContactRuntimeEnv {
 
 const VALID_INQUIRY_TYPES = new Set<InquiryType>(['role', 'project', 'collaboration', 'hello']);
 const DEFAULT_FROM_EMAIL = 'no-reply@jazicorn.dev';
-const DEFAULT_TO_EMAIL = 'jazicorndev@gmail.com';
 const WORKERS_ENV_MODULE = 'cloudflare:workers';
 
 /**
@@ -82,6 +82,15 @@ function parseContactPayload(input: unknown): ContactSubmitPayload {
 export const submitContactInquiry = createServerFn({ method: 'POST' })
   .validator((input: ContactSubmitPayload) => parseContactPayload(input))
   .handler(async ({ data }): Promise<ContactSubmitResult> => {
+    // Stale tabs and direct RPC calls must respect the same mode as the rendered route.
+    if (!SITE_CONTACT.formEnabled) {
+      return {
+        ok: false,
+        errorCode: 'form-disabled',
+        message: `Please contact me at ${SITE_CONTACT.email}.`,
+      };
+    }
+
     if (data.website.trim().length > 0) {
       return {
         ok: false,
@@ -101,78 +110,76 @@ export const submitContactInquiry = createServerFn({ method: 'POST' })
       };
     }
 
-    const submission = createContactSubmission(data);
-    const runtimeEnv = await resolveContactRuntimeEnv();
-    const isDevRuntime = Boolean(import.meta.env.DEV);
-    const hasTurnstileSecret = Boolean(runtimeEnv.TURNSTILE_SECRET?.trim());
-    const hasEmailBinding = isSendEmailBinding(runtimeEnv.EMAIL);
-
-    if (!hasTurnstileSecret && !hasEmailBinding && isDevRuntime) {
-      return {
-        ok: true,
-        mode: 'preview',
-        submission,
-      };
-    }
-
-    if (!hasTurnstileSecret) {
-      return {
-        ok: false,
-        errorCode: 'not-configured',
-        message: `Contact verification is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
-      };
-    }
-
-    const allowedHostnames = parseAllowedHostnames(runtimeEnv.TURNSTILE_HOSTNAMES);
-    const clientIp =
-      getRequestHeader('cf-connecting-ip') ?? getRequestIP({ xForwardedFor: true }) ?? undefined;
-
-    const verification = await verifyTurnstileToken({
-      token: data.turnstileToken,
-      secret: runtimeEnv.TURNSTILE_SECRET ?? '',
-      expectedAction: CONTACT_TURNSTILE_ACTION,
-      expectedHostnames: allowedHostnames,
-      remoteIp: clientIp,
-    });
-
-    if (!verification.ok) {
-      return {
-        ok: false,
-        errorCode: 'turnstile-failed',
-        message: 'Bot verification failed or expired. Please complete the check and try again.',
-      };
-    }
-
-    if (!hasEmailBinding || !runtimeEnv.EMAIL) {
-      return {
-        ok: false,
-        errorCode: 'not-configured',
-        message: `Email delivery is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
-      };
-    }
-
-    const emailPayload = buildContactEmailMessage({
-      submission,
-      fromEmail: runtimeEnv.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
-      toEmail: runtimeEnv.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL,
-    });
-
-    try {
-      await sendContactEmail(runtimeEnv.EMAIL, emailPayload);
-      return {
-        ok: true,
-        mode: 'delivered',
-        submission,
-      };
-    } catch (error) {
-      console.error('Failed to send contact inquiry through Cloudflare EMAIL binding.', error);
-      return {
-        ok: false,
-        errorCode: 'delivery-failed',
-        message: `Message delivery failed temporarily. Please email ${SITE_CONTACT.email} directly.`,
-      };
-    }
+    return verifyAndDeliver(createContactSubmission(data), data.turnstileToken);
   });
+
+async function verifyAndDeliver(
+  submission: ContactSubmission,
+  token: string,
+): Promise<ContactSubmitResult> {
+  const runtimeEnv = await resolveContactRuntimeEnv();
+  const secret = runtimeEnv.TURNSTILE_SECRET?.trim();
+  if (!secret && !isSendEmailBinding(runtimeEnv.EMAIL) && import.meta.env.DEV) {
+    return { ok: true, mode: 'preview', submission };
+  }
+
+  if (!secret) {
+    return {
+      ok: false,
+      errorCode: 'not-configured',
+      message: `Contact verification is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
+    };
+  }
+
+  const verification = await verifyTurnstileToken({
+    token,
+    secret,
+    expectedAction: CONTACT_TURNSTILE_ACTION,
+    expectedHostnames: parseAllowedHostnames(runtimeEnv.TURNSTILE_HOSTNAMES),
+    remoteIp: getRequestHeader('cf-connecting-ip') ?? getRequestIP({ xForwardedFor: true }),
+  });
+
+  if (!verification.ok) {
+    return {
+      ok: false,
+      errorCode: 'turnstile-failed',
+      message: 'Bot verification failed or expired. Please complete the check and try again.',
+    };
+  }
+
+  return deliverVerifiedInquiry(runtimeEnv, submission);
+}
+
+async function deliverVerifiedInquiry(
+  runtimeEnv: ContactRuntimeEnv,
+  submission: ContactSubmission,
+): Promise<ContactSubmitResult> {
+  if (!isSendEmailBinding(runtimeEnv.EMAIL)) {
+    return {
+      ok: false,
+      errorCode: 'not-configured',
+      message: `Email delivery is not configured on this environment. Please email ${SITE_CONTACT.email} directly.`,
+    };
+  }
+
+  const emailPayload = buildContactEmailMessage({
+    submission,
+    fromEmail: runtimeEnv.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
+    toEmail: runtimeEnv.CONTACT_TO_EMAIL?.trim() || CONTACT_INBOX,
+  });
+
+  try {
+    await sendContactEmail(runtimeEnv.EMAIL, emailPayload);
+    return { ok: true, mode: 'delivered', submission };
+  } catch (error) {
+    console.error('Failed to send contact inquiry through Cloudflare EMAIL binding.', error);
+    return {
+      ok: false,
+      errorCode: 'delivery-failed',
+      message: `Message delivery failed temporarily. Please email ${SITE_CONTACT.email} directly.`,
+    };
+  }
+}
 
 async function resolveContactRuntimeEnv(): Promise<ContactRuntimeEnv> {
   try {

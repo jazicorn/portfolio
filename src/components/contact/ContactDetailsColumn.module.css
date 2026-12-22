@@ -87,6 +87,39 @@
   text-decoration: underline;
 }
 
+.directEmail {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block-end: var(--space-lg);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.directEmail .channelInfo {
+  display: grid;
+  gap: var(--space-xs);
+  max-inline-size: 100%;
+}
+
+.directEmail .channelLabel {
+  width: auto;
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  letter-spacing: normal;
+  color: var(--color-ink-secondary);
+}
+
+.directEmail .channelValue {
+  font-size: clamp(var(--text-lg), 7.5cqi, var(--text-2xl));
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-cta);
+}
+
+.directCopy {
+  composes: compactControl copyControl from global;
+}
+
 .copyButton {
   composes: compactControl copyControl from global;
   min-inline-size: calc(8.5em + 2 * var(--space-xs));
@@ -123,6 +156,20 @@
 @container site (min-width: 64rem) {
   .column {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column[data-email-only='true'] {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: normal;
+  }
+
+  .column[data-email-only='true'] .channelList {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    max-width: none;
+    padding-block-start: var(--space-lg);
   }
 
   .intro {

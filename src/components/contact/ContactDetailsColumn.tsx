@@ -5,13 +5,18 @@ import { CopyEmailButton } from '../CopyEmailButton';
 import { MascotClipStage } from '../motion/MascotClipStage';
 import styles from './ContactDetailsColumn.module.css';
 
-/**
- * Left Contact column matching Figma 02.1 Contact Intro & Details and 02.2 Mascot Accent Stage,
- * with copyable direct email, channel rows, and bracketed Peace Sign mascot.
- */
+const CORNER_SIZE = 14;
+const MASCOT_CORNERS = [
+  { className: styles.cornerTl, src: SITE_ASSETS.accentCornerTl },
+  { className: styles.cornerTr, src: SITE_ASSETS.accentCornerTr },
+  { className: styles.cornerBl, src: SITE_ASSETS.accentCornerBl },
+  { className: styles.cornerBr, src: SITE_ASSETS.accentCornerBr },
+];
+
+/** Promote the direct email channel into the form's space when inquiries are paused. */
 export function ContactDetailsColumn() {
   return (
-    <div className={styles.column}>
+    <div className={styles.column} data-email-only={!SITE_CONTACT.formEnabled}>
       <header className={styles.intro} data-motion="hero">
         <h1 className={styles.heading} id="contact-heading">
           <span className={styles.headingLine}>Start a</span>
@@ -24,16 +29,7 @@ export function ContactDetailsColumn() {
       </header>
 
       <ul aria-label="Direct contact channels" className={styles.channelList}>
-        <li className={styles.channelRow}>
-          <div className={styles.channelInfo}>
-            <span className={styles.channelLabel}>EMAIL</span>
-            <a className={styles.channelValue} href={`mailto:${SITE_CONTACT.email}`}>
-              {SITE_CONTACT.email}
-            </a>
-          </div>
-          <CopyEmailButton className={styles.copyButton} label="[ COPY ]" />
-        </li>
-
+        <EmailChannel />
         {SOCIAL_LINKS.map((link) => (
           <li className={styles.channelRow} key={link.href}>
             <div className={styles.channelInfo}>
@@ -54,49 +50,56 @@ export function ContactDetailsColumn() {
         ))}
       </ul>
 
-      <figure className={styles.mascotFigure}>
-        <div className={styles.mascotStage}>
-          <img
-            alt=""
-            className={styles.cornerTl}
-            height={14}
-            src={SITE_ASSETS.accentCornerTl}
-            width={14}
-          />
-          <img
-            alt=""
-            className={styles.cornerTr}
-            height={14}
-            src={SITE_ASSETS.accentCornerTr}
-            width={14}
-          />
-          <img
-            alt=""
-            className={styles.cornerBl}
-            height={14}
-            src={SITE_ASSETS.accentCornerBl}
-            width={14}
-          />
-          <img
-            alt=""
-            className={styles.cornerBr}
-            height={14}
-            src={SITE_ASSETS.accentCornerBr}
-            width={14}
-          />
-          <MascotClipStage
-            className={styles.mascotImage}
-            height={272}
-            media={MASCOT_CLIPS.checkingPhone}
-            width={210}
-          />
-        </div>
-
-        <figcaption className={styles.mascotCaption}>
-          <img alt="" height={13} src={SITE_ASSETS.accentTerminal} width={13} />
-          <span>FIG. 07 // DIRECT TO INBOX</span>
-        </figcaption>
-      </figure>
+      <ContactMascot />
     </div>
+  );
+}
+
+function EmailChannel() {
+  const emailOnly = !SITE_CONTACT.formEnabled;
+  return (
+    <li className={emailOnly ? styles.directEmail : styles.channelRow}>
+      <div className={styles.channelInfo}>
+        <span className={styles.channelLabel}>{emailOnly ? 'Contact me at' : 'EMAIL'}</span>
+        <a className={styles.channelValue} href={`mailto:${SITE_CONTACT.email}`}>
+          {SITE_CONTACT.email}
+          {emailOnly ? <span aria-hidden="true"> ↗</span> : null}
+        </a>
+      </div>
+      <CopyEmailButton
+        className={emailOnly ? styles.directCopy : styles.copyButton}
+        label={emailOnly ? undefined : '[ COPY ]'}
+      />
+    </li>
+  );
+}
+
+function ContactMascot() {
+  return (
+    <figure className={styles.mascotFigure}>
+      <div className={styles.mascotStage}>
+        {MASCOT_CORNERS.map(({ className, src }) => (
+          <img
+            alt=""
+            className={className}
+            height={CORNER_SIZE}
+            key={src}
+            src={src}
+            width={CORNER_SIZE}
+          />
+        ))}
+        <MascotClipStage
+          className={styles.mascotImage}
+          height={272}
+          media={MASCOT_CLIPS.checkingPhone}
+          width={210}
+        />
+      </div>
+
+      <figcaption className={styles.mascotCaption}>
+        <img alt="" height={13} src={SITE_ASSETS.accentTerminal} width={13} />
+        <span>FIG. 07 // DIRECT TO INBOX</span>
+      </figcaption>
+    </figure>
   );
 }

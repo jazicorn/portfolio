@@ -27,14 +27,23 @@ export const PAGE_TITLES = {
   contact: `Contact ${SITE_META.author}`,
 } as const;
 
-/**
- * Verified contact and location details surfaced in site chrome and contact surfaces.
- */
-export const SITE_CONTACT = {
-  email: 'hello@jazicorn.dev',
-  location: 'United States',
-  availability: `Open to select roles in ${PORTFOLIO_YEAR}`,
-} as const;
+export const CONTACT_INBOX = 'jazicorndev@gmail.com';
+type ContactMode = 'email' | 'form';
+
+/** Keep public links, clipboard actions and the submission policy in sync. */
+export function getSiteContact({ contactMode }: { readonly contactMode: ContactMode }) {
+  const formEnabled = contactMode === 'form';
+  return {
+    formEnabled,
+    email: formEnabled ? 'hello@jazicorn.dev' : CONTACT_INBOX,
+    linkLabel: formEnabled ? 'OPEN CONTACT FORM ↗' : 'GET IN TOUCH ↗',
+    location: 'United States',
+    availability: `Open to select roles in ${PORTFOLIO_YEAR}`,
+  } as const;
+}
+
+// Switch to 'form' and redeploy once Turnstile and email delivery are configured.
+export const SITE_CONTACT = getSiteContact({ contactMode: 'email' });
 
 /**
  * Local static asset paths for site chrome and Home page artwork extracted from Figma.

@@ -39,6 +39,10 @@
     text-decoration: underline;
   }
 
+  a[href^='mailto:'] {
+    overflow-wrap: anywhere;
+  }
+
   /* Composed by CSS modules; surface-specific colors stay with each component. */
   .actionControl,
   .compactControl {
