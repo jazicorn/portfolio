@@ -1,16 +1,21 @@
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite-plus';
-import { SITE_META } from './src/config/site';
+import { defineConfig, loadEnv } from 'vite-plus';
+import { SITE_CONTACT, SITE_META } from './src/config/site';
 import { getPrerenderPages } from './src/lib/prerender';
-import { shouldUseCloudflareRuntime } from './src/lib/viteRuntime';
+import { assertContactBuildReady, shouldUseCloudflareRuntime } from './src/lib/viteRuntime';
 
 const isTest = Boolean(process.env.VITEST);
 
 // Default local `vp dev` runs on Vite's Node SSR server for fast startup;
 // enable Cloudflare Workers runtime for production builds, preview/prerender runs, and opt-in `CF_DEV=1`.
-export default defineConfig(({ command, isPreview }) => {
+export default defineConfig(({ command, isPreview, mode }) => {
+  if (command === 'build') {
+    const { VITE_TURNSTILE_SITE_KEY } = loadEnv(mode, process.cwd(), 'VITE_TURNSTILE_SITE_KEY');
+    assertContactBuildReady(SITE_CONTACT, VITE_TURNSTILE_SITE_KEY);
+  }
+
   const useCloudflare = shouldUseCloudflareRuntime({
     command,
     isPreview,

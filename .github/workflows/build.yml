@@ -26,5 +26,7 @@ jobs:
       - name: Set up workspace
         uses: ./.github/actions/setup
 
-      - name: Build production bundle
-        run: pnpm run build
+      - name: Build and validate Worker
+        uses: ./.github/actions/build
+        with:
+          turnstile-site-key: ${{ vars.VITE_TURNSTILE_SITE_KEY }}

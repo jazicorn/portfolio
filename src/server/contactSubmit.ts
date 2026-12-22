@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequestHeader, getRequestIP } from '@tanstack/react-start/server';
-import { CONTACT_INBOX, SITE_CONTACT } from '../config/site';
+import { CONTACT_INBOX, CONTACT_SENDER, SITE_CONTACT } from '../config/site';
 import {
   createContactSubmission,
   hasContactFormErrors,
@@ -51,7 +51,6 @@ interface ContactRuntimeEnv {
 }
 
 const VALID_INQUIRY_TYPES = new Set<InquiryType>(['role', 'project', 'collaboration', 'hello']);
-const DEFAULT_FROM_EMAIL = 'no-reply@jazicorn.dev';
 const WORKERS_ENV_MODULE = 'cloudflare:workers';
 
 /**
@@ -164,15 +163,15 @@ async function deliverVerifiedInquiry(
 
   const emailPayload = buildContactEmailMessage({
     submission,
-    fromEmail: runtimeEnv.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
+    fromEmail: runtimeEnv.CONTACT_FROM_EMAIL?.trim() || CONTACT_SENDER,
     toEmail: runtimeEnv.CONTACT_TO_EMAIL?.trim() || CONTACT_INBOX,
   });
 
   try {
     await sendContactEmail(runtimeEnv.EMAIL, emailPayload);
     return { ok: true, mode: 'delivered', submission };
-  } catch (error) {
-    console.error('Failed to send contact inquiry through Cloudflare EMAIL binding.', error);
+  } catch {
+    console.error('Failed to send contact inquiry through Cloudflare EMAIL binding.');
     return {
       ok: false,
       errorCode: 'delivery-failed',

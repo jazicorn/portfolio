@@ -1,0 +1,24 @@
+name: Build and validate Worker
+description: Prerender once and validate the Cloudflare Build Output without deployment credentials.
+
+inputs:
+  turnstile-site-key:
+    description: Public widget key required in Contact form mode.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Build production bundle
+      shell: bash
+      env:
+        VITE_TURNSTILE_SITE_KEY: ${{ inputs.turnstile-site-key }}
+      run: pnpm run build
+
+    - name: Install pinned Cloudflare CLI
+      shell: bash
+      run: npm install --global cf@1.3.0
+
+    - name: Validate prebuilt Worker
+      shell: bash
+      run: cf deploy --prebuilt --dry-run

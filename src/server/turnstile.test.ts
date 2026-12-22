@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 import { CONTACT_TURNSTILE_ACTION, parseAllowedHostnames, verifyTurnstileToken } from './turnstile';
 
 function createStubFetch(status: number, jsonBody: unknown): typeof fetch {
@@ -126,15 +126,20 @@ describe('verifyTurnstileToken', () => {
       fetchImpl: createStubFetch(503, {}),
     });
 
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const networkError = await verifyTurnstileToken({
       token: 'valid-token',
       secret: 'test-secret',
       expectedHostnames: allowedHostnames,
       fetchImpl: (async () => {
-        throw new Error('upstream timeout');
+        throw new Error('upstream timeout', { cause: 'valid-token' });
       }) as typeof fetch,
     });
 
+    const diagnostics = log.mock.calls;
+    log.mockRestore();
+    expect(diagnostics).toEqual([[expect.any(String)]]);
+    expect(diagnostics.flat().join(' ')).not.toContain('valid-token');
     expect(httpError.ok).toBe(false);
     expect(networkError.ok).toBe(false);
   });

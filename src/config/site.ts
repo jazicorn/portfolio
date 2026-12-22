@@ -27,7 +27,9 @@ export const PAGE_TITLES = {
   contact: `Contact ${SITE_META.author}`,
 } as const;
 
+export const SITE_HOSTNAME = new URL(SITE_META.origin).hostname;
 export const CONTACT_INBOX = 'jazicorndev@gmail.com';
+export const CONTACT_SENDER = `no-reply@${SITE_HOSTNAME}`;
 type ContactMode = 'email' | 'form';
 
 /** Keep public links, clipboard actions and the submission policy in sync. */

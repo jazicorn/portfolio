@@ -1,6 +1,22 @@
 import type { CloudflareConfig } from '@cloudflare/vite-plugin';
+import { CONTACT_INBOX, CONTACT_SENDER, SITE_CONTACT, SITE_HOSTNAME } from './src/config/site.ts';
 
-const config: CloudflareConfig = {
+const TRACE_SAMPLE_RATE = 0.05;
+
+/** Only form deployments require a verified destination and a Worker-side secret. */
+export function getContactBindings(contact: typeof SITE_CONTACT) {
+  if (!contact.formEnabled) return undefined;
+
+  return {
+    EMAIL: { type: 'send-email', destinationAddress: CONTACT_INBOX },
+    TURNSTILE_SECRET: { type: 'secret' },
+    TURNSTILE_HOSTNAMES: { type: 'text', value: SITE_HOSTNAME },
+    CONTACT_FROM_EMAIL: { type: 'text', value: CONTACT_SENDER },
+    CONTACT_TO_EMAIL: { type: 'text', value: CONTACT_INBOX },
+  } as const;
+}
+
+const config = {
   worker: {
     name: 'jazicorn-dev',
     compatibilityDate: '2026-12-18',
@@ -8,30 +24,16 @@ const config: CloudflareConfig = {
     entrypoint: '@tanstack/react-start/server-entry',
     observability: {
       enabled: true,
+      redactQueryString: true,
+      traces: { enabled: true, headSamplingRate: TRACE_SAMPLE_RATE },
     },
     assets: {
-      htmlHandling: 'auto-trailing-slash',
+      // TanStack writes folder indexes, but canonical URLs omit the trailing slash.
+      htmlHandling: 'drop-trailing-slash',
       notFoundHandling: 'none',
     },
-    env: {
-      EMAIL: {
-        type: 'send-email',
-        destinationAddress: 'jazicorndev@gmail.com',
-      },
-      TURNSTILE_HOSTNAMES: {
-        type: 'text',
-        value: 'jazicorn.dev',
-      },
-      CONTACT_FROM_EMAIL: {
-        type: 'text',
-        value: 'no-reply@jazicorn.dev',
-      },
-      CONTACT_TO_EMAIL: {
-        type: 'text',
-        value: 'jazicorndev@gmail.com',
-      },
-    },
+    env: getContactBindings(SITE_CONTACT),
   },
-};
+} satisfies CloudflareConfig;
 
 export default config;

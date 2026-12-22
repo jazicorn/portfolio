@@ -132,8 +132,8 @@ export function ContactForm({ onSubmitSuccess }: ContactFormProps) {
 
       setServerError(result.message);
       resetVerification();
-    } catch (error) {
-      console.error('Contact inquiry request failed.', error);
+    } catch {
+      console.error('Contact inquiry request failed.');
       setServerError(SERVICE_ERROR);
       resetVerification();
     } finally {

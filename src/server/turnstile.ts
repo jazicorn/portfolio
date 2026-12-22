@@ -97,8 +97,8 @@ export async function verifyTurnstileToken({
     }
 
     payload = await response.json();
-  } catch (error) {
-    console.error('Turnstile siteverify request failed; failing closed.', error);
+  } catch {
+    console.error('Turnstile siteverify request failed; failing closed.');
     return {
       ok: false,
       reason: 'siteverify-network-error',

@@ -2,15 +2,19 @@
 name: draft
 description: Inspect git diff and status to draft a Conventional Commit message without staging or committing files
 ---
+
 ## Goal
+
 Generate a clean, accurate Conventional Commit message summarizing git changes without modifying repository state.
 
 ## Strict Constraints
+
 - **Never create the commit.** Do NOT run `git commit`, `git add`, `git push`, `git reset`, or any state-modifying git command.
 - Only run read-only inspection commands (`git status`, `git diff`, `git diff --cached`, `git log`).
 - If Git metadata or repository access is unavailable, disclose the missing evidence clearly instead of inventing a diff.
 
 ## Workflow
+
 1. **Determine Inspection Scope** based on user arguments:
    - **If `staged` is specified** (e.g., `/draft staged` or `draft staged`): Run `git diff --cached` only. Ignore unstaged and untracked files. If nothing is staged, inform the user and stop.
    - **Otherwise** (e.g., `/draft` or messages beginning with `draft`): Run `git status`, `git diff`, and `git diff --cached`. Account for relevant untracked files (read them if needed to understand new additions).

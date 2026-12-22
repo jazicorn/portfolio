@@ -39,10 +39,10 @@
 | **Routing & SSR**  | TanStack Start + TanStack Router                                            | Typed file-based routing, static build-time prerendering, sitemap generation, and server functions.                                                  |
 | **Toolchain**      | Vite+ (`vp` CLI) + `pnpm` 12                                                | Unified Rolldown bundler, type-aware Oxlint, Oxfmt, and Vitest runner.                                                                               |
 | **Language**       | TypeScript 7 (strict)                                                       | Strict static typing across routes, content schemas, server functions, and motion state.                                                             |
-| **Runtime & Edge** | Cloudflare Workers (`@cloudflare/vite-plugin` v2, `cloudflare.config.ts`)   | Static edge assets, server functions, and Workers `send-email` bindings via `cf`.                                                                    |
+| **Runtime & Edge** | Cloudflare Workers (`@cloudflare/vite-plugin` v2, `cloudflare.config.ts`)   | Static edge assets, server functions, and prebuilt deployments via `cf`.                                                                             |
 | **Styling**        | Modern Vanilla CSS + CSS Modules                                            | Zero-runtime layered stylesheets (`@layer reset, tokens, base`) and self-hosted `@fontsource` fonts.                                                 |
 | **Motion & Media** | `gsap`, `@gsap/react`, `lenis`, `three` / `@react-three/fiber`, HTML5 Video | Client-only GSAP + Lenis choreography, lazy React Three Fiber WebGL stages, and optimized looping mascot clips with reduced-motion static fallbacks. |
-| **Bot & Mail**     | Cloudflare Turnstile + Cloudflare Email Sending                             | Server-side `siteverify` verification gating transactional mail via the Workers `EMAIL` binding.                                                     |
+| **Bot & Mail**     | Cloudflare Turnstile + Cloudflare Email Sending                             | Form mode only: server-side `siteverify` verification gates delivery via the Workers `EMAIL` binding.                                                |
 | **Testing**        | Vite+ Vitest (`vp test`)                                                    | Unit tests for content validation, SEO metadata, UI state, motion math, Turnstile verification, and email building.                                  |
 
 ---
@@ -64,7 +64,7 @@ pnpm run dev
 | `pnpm run check`           | Run formatting, type-aware linting, and type checks (`vp check`).                     |
 | `pnpm run test`            | Run Vitest unit tests (`vp test`).                                                    |
 | `pnpm run routes:generate` | Regenerate `src/routeTree.gen.ts` (`tsr generate`).                                   |
-| `pnpm run deploy`          | Deploy the Worker via Cloudflare CLI (`cf deploy`).                                   |
+| `pnpm run deploy`          | Build and publish to Cloudflare with an installed CLI (`cf deploy`).                  |
 
 <details>
 <summary><strong>Project Structure</strong></summary>
@@ -99,10 +99,11 @@ pnpm run dev
 
 ## Environment & Cloudflare
 
-`pnpm run dev` runs out of the box without credentials (`/contact` falls back to `LOCAL PREVIEW MODE` in dev; production builds fail closed). See [`.env.example`](./.env.example) and [`cloudflare.config.ts`](./cloudflare.config.ts) for full setup:
+`pnpm run dev` needs no credentials. The launch configuration in [`src/config/site.ts`](./src/config/site.ts) uses `contactMode: 'email'`. Visitors can email or copy `jazicorndev@gmail.com`. The Worker rejects submissions and needs no Turnstile or Email Sending setup.
 
-- **Turnstile:** `VITE_TURNSTILE_SITE_KEY` (public), `TURNSTILE_SECRET` (Cloudflare Worker secret), `TURNSTILE_HOSTNAMES` (production allowlist).
-- **Email Sending:** `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and the Cloudflare Workers `EMAIL` (`send-email`) binding.
+For production, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions secrets. Run **Deploy** manually on `main` to build, validate and deploy the same Worker output. Follow the [launch runbook](./docs/DEPLOYMENT.md) for domain setup, acceptance and rollback.
+
+To restore the form and `hello@jazicorn.dev`, complete the runbook’s email and Turnstile setup, switch to `contactMode: 'form'`, rebuild and redeploy. Form builds require the public `VITE_TURNSTILE_SITE_KEY`. The private `TURNSTILE_SECRET` belongs on the Worker. Local Node development supports preview submissions without delivery.
 
 ---
 

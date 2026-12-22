@@ -6,7 +6,31 @@ Worker runtime configuration lives in [`cloudflare.config.ts`](../cloudflare.con
 
 ---
 
-## 1. Email Architecture (`$0/mo` on Cloudflare Free)
+## 1. Launch in email-only mode
+
+Keep `contactMode: 'email'` in [`src/config/site.ts`](../src/config/site.ts). The public inbox is `jazicorndev@gmail.com`. The Contact route omits the form and widget, the server rejects submissions, and the Worker configuration omits the Contact bindings. No email forwarding, sending domain or Turnstile credentials are needed for this launch.
+
+1. Confirm the target Cloudflare account, the active `jazicorn.dev` zone and the reviewed commit on `main`. Record the current Worker deployment and DNS target before changing either.
+2. In **GitHub → Settings → Secrets and variables → Actions**, add two **repository secrets**:
+   - `CLOUDFLARE_ACCOUNT_ID` — the target Cloudflare account ID.
+   - `CLOUDFLARE_API_TOKEN` — an account-scoped token with **Workers Scripts: Edit** and **Account Settings: Read**. Domain setup below is manual.
+3. Confirm the [Build workflow](../.github/workflows/build.yml) succeeds on the intended commit. It runs on pushes and pull requests to `main` and supports manual runs.
+
+## 2. Deploy and connect the domain
+
+1. Select **GitHub Actions → Deploy → Run workflow → main**. The [deployment job](../.github/workflows/deploy.yml) skips other branches and tags.
+2. Check the quality and test steps (`pnpm run check`, `pnpm test`). The [shared build action](../.github/actions/build/action.yml) then runs `pnpm run build` once and validates `.cloudflare/output/v1/` with `cf deploy --prebuilt --dry-run`. It uses a pinned CLI and needs no deployment credentials.
+3. Only the final step receives the two Cloudflare secrets. `cf deploy --prebuilt` uploads the validated output from this job. A successful dry run does not verify live credentials, DNS, secrets or mail delivery.
+4. For first cutover, open **Cloudflare → Workers & Pages → `jazicorn-dev` → Settings → Domains & Routes → Add → Custom Domain**. Attach `jazicorn.dev` and confirm DNS and TLS are active. If using `www.jazicorn.dev`, redirect it to the apex while preserving the path and query.
+5. Complete [post-deploy acceptance](#4-post-deploy-acceptance-checklist) on the custom domain. Record the new deployment ID and commit for rollback.
+
+---
+
+## 3. Restore the Contact form
+
+Complete these steps only when reactivating the form. Keep the current email-only deployment serving traffic during setup.
+
+### Email architecture
 
 | Role                                                            | Address                                                    | Cloudflare Service                                           |
 | --------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
@@ -27,48 +51,29 @@ Worker runtime configuration lives in [`cloudflare.config.ts`](../cloudflare.con
 
 ---
 
-## 2. Cloudflare Turnstile Setup
+### Cloudflare Turnstile setup
 
 1. Create a **Managed** Turnstile widget in Cloudflare Dashboard (**Turnstile → Add widget**):
-   - **Hostnames:** `jazicorn.dev` (plus `localhost` and `127.0.0.1` if you also want live widget testing locally; production verification in `cloudflare.config.ts` strictly enforces `TURNSTILE_HOSTNAMES=jazicorn.dev`).
-2. Record the public **Site Key** (`VITE_TURNSTILE_SITE_KEY`).
-3. Store the **Secret Key** on the `jazicorn-dev` Worker without committing it:
+   - **Hostname:** `jazicorn.dev`. Production verification requires this hostname and action `contact`.
+2. Set the public site key as the GitHub Actions **variable** `VITE_TURNSTILE_SITE_KEY`. Both workflows supply it at build time. Form builds reject a missing or blank key.
+3. In **Workers & Pages → `jazicorn-dev` → Settings → Variables and Secrets**, store `TURNSTILE_SECRET` as a **Secret**. Only its binding name belongs in the configuration. Never put its value in a `VITE_` variable or build step.
 
-   ```bash
-   npx wrangler secret put TURNSTILE_SECRET --name jazicorn-dev
-   ```
+### Switch modes
 
-   _(First-time deploy creates the `jazicorn-dev` Worker if it does not exist yet; run `secret put` right after initial creation, or upload secrets via `cf deploy --secrets-file <path>`.)_
-
----
-
-## 3. GitHub Actions Deployment (`.github/workflows/deploy.yml`)
-
-Configure these values in **GitHub Repository → Settings → Secrets and variables → Actions**:
-
-- **Variables**
-  - `VITE_TURNSTILE_SITE_KEY` — public Turnstile widget site key baked into the client bundle at build time.
-- **Secrets**
-  - `CLOUDFLARE_API_TOKEN` — Cloudflare API token with **Workers Scripts: Edit** and **Account Settings: Read** (plus **Zone/DNS** permissions if managing custom domains via CLI).
-  - `CLOUDFLARE_ACCOUNT_ID` — your target Cloudflare Account ID.
-
-Trigger a deploy manually via **GitHub Actions → Deploy → Run workflow** (`main` branch). The workflow runs `pnpm run check`, `pnpm test`, `pnpm run build`, and `npx --yes cf deploy`.
-
-### Custom Domain Cutover
-
-Once `jazicorn.dev` is active in your Cloudflare account:
-
-- Attach `jazicorn.dev` (and optional `www.jazicorn.dev` redirect) under **Workers & Pages → `jazicorn-dev` → Settings → Domains & Routes**, or add `domains: ['jazicorn.dev']` to [`cloudflare.config.ts`](../cloudflare.config.ts).
+Verify forwarding to the inbox first. Change `contactMode: 'email'` to `contactMode: 'form'` in [`src/config/site.ts`](../src/config/site.ts), merge to `main`, then repeat the deployment and acceptance steps. This rebuild restores the form, `hello@jazicorn.dev`, the `EMAIL` binding, sender, destination, hostname allowlist and secret reference together. Changing the switch back to `'email'` also requires a rebuild and redeployment.
 
 ---
 
 ## 4. Post-Deploy Acceptance Checklist
 
-- [ ] Verify `/`, `/work`, `/work/jazicorn-dev`, `/about`, and `/contact` load cleanly across desktop and mobile viewports.
-- [ ] Visit an unmatched path (e.g. `/missing-route`) and confirm the custom `404` Gallery Mat page renders with the animated mascot clip and working recovery links.
+- [ ] Verify `/`, `/work`, `/work/jazicorn-dev`, `/about`, and `/contact` return `200` directly on desktop and mobile. Non-root trailing-slash variants should redirect to the slashless canonical path.
+- [ ] Visit an unmatched path (e.g. `/missing-route`) and confirm HTTP `404`, the custom Gallery Mat page, animated mascot clip and working recovery links.
 - [ ] Verify `/robots.txt`, `/sitemap.xml`, favicons, and `og:image` (`/images/og-cover.jpg`).
 - [ ] Confirm response headers from `public/_headers` (`X-Content-Type-Options`, `X-Frame-Options`, `Cache-Control` on `/assets/*`, `/images/*`, `/videos/*`).
-- [ ] Submit a real inquiry through `/contact`, verify Turnstile passes, confirm `no-reply@jazicorn.dev` delivers to `jazicorndev@gmail.com` with `Reply-To` set to the sender, and confirm emailing `hello@jazicorn.dev` directly forwards to `jazicorndev@gmail.com`.
+- [ ] Verify sitemap entries match canonical links, video range requests return `206`, and public assets exclude source maps and private files.
+- [ ] **Email only:** Check the email link, copy buttons and enabled `C` shortcut use `jazicorndev@gmail.com`. Confirm `/contact` has no form and makes no Turnstile requests.
+- [ ] **Form only:** Submit a real inquiry through `/contact`, verify Turnstile passes, confirm `no-reply@jazicorn.dev` delivers to `jazicorndev@gmail.com` with `Reply-To` set to the sender, and confirm `hello@jazicorn.dev` forwards to that inbox.
+- [ ] Inspect Worker logs and sampled traces for failures. Confirm URLs omit query strings and Contact diagnostics contain no message content, tokens or raw provider errors.
 - [ ] Spot-check WebGL scenes (`/`, `/work/jazicorn-dev`, `/work` Slider), HTML5 mascot video loops, keyboard navigation (`Tab`, `M`, `C`, `Esc`), and `prefers-reduced-motion: reduce`.
 
 ---
@@ -96,5 +101,5 @@ uvx --from commitizen cz bump --dry-run --changelog
 If a deployment introduces a regression:
 
 1. Open **Cloudflare Dashboard → Workers & Pages → `jazicorn-dev` → Deployments**.
-2. Select the previous known-good version and click **Rollback to this deployment** (takes effect immediately at the edge).
-3. Stream live Worker logs while investigating with `npx wrangler tail jazicorn-dev`.
+2. Select the recorded known-good version and click **Rollback to this deployment**. Check its Contact mode and required bindings. For first cutover without a previous Worker version, restore the recorded domain routing and DNS target instead.
+3. Repeat the acceptance checks for the restored version. Review Worker logs and sampled traces in the dashboard. A Worker rollback does not revert separate DNS, forwarding or Turnstile changes.
