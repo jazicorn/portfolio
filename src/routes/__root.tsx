@@ -6,26 +6,26 @@ import { SiteShell } from '../components/SiteShell';
 import { SmoothScrollProvider } from '../components/motion/SmoothScrollProvider';
 import { SITE_META } from '../config/site';
 import { buildPreloaderBootstrapScript } from '../lib/preloaderState';
-import { buildPageHead, buildSiteIconLinks, buildSiteStructuredDataScript } from '../lib/seo';
+import { buildSiteIconLinks, getRouteErrorHead } from '../lib/seo';
+import { buildSiteStructuredData, buildStructuredDataScript } from '../lib/structuredData';
 import globalCssUrl from '../styles/global.css?url';
 
 export const Route = createRootRoute({
-  head: () => {
-    const defaultHead = buildPageHead();
+  head: ({ match }) => {
+    const errorHead = getRouteErrorHead(match);
 
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#09090b' },
-        ...defaultHead.meta,
+        ...(errorHead?.meta ?? []),
       ],
-      links: [
-        ...buildSiteIconLinks(),
-        { rel: 'stylesheet', href: globalCssUrl },
-        ...defaultHead.links,
+      links: [...buildSiteIconLinks(), { rel: 'stylesheet', href: globalCssUrl }],
+      scripts: [
+        { children: buildPreloaderBootstrapScript() },
+        buildStructuredDataScript(buildSiteStructuredData()),
       ],
-      scripts: [{ children: buildPreloaderBootstrapScript() }, buildSiteStructuredDataScript()],
     };
   },
   shellComponent: RootDocument,

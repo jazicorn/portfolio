@@ -5,9 +5,10 @@ import { CaseStudyHero } from '../../components/case-study/CaseStudyHero';
 import { CaseStudyNarrative } from '../../components/case-study/CaseStudyNarrative';
 import { CaseStudyNextHandoff } from '../../components/case-study/CaseStudyNextHandoff';
 import { CaseStudyOutcomes } from '../../components/case-study/CaseStudyOutcomes';
-import { getProjectPath } from '../../config/site';
+import { getProjectPath, SITE_META } from '../../config/site';
 import { getCaseStudyContext } from '../../lib/caseStudy';
-import { buildPageHead } from '../../lib/seo';
+import { buildPageHead, getRouteErrorHead } from '../../lib/seo';
+import { buildCaseStudyStructuredData, buildStructuredDataScript } from '../../lib/structuredData';
 import { useRouteMotion } from '../../motion/useRouteMotion';
 
 export const Route = createFileRoute('/work/$slug')({
@@ -20,27 +21,19 @@ export const Route = createFileRoute('/work/$slug')({
 
     return context;
   },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      const fallback = buildPageHead();
-
-      return {
-        meta: [...fallback.meta],
-        links: [...fallback.links],
-      };
-    }
+  head: ({ match, loaderData }) => {
+    const errorHead = getRouteErrorHead(match);
+    if (errorHead || !loaderData) return errorHead ?? {};
 
     const { project } = loaderData;
-    const head = buildPageHead({
-      title: project.title,
-      description: project.summary,
-      pathname: getProjectPath(project.slug),
-      ogType: 'article',
-    });
-
     return {
-      meta: [...head.meta],
-      links: [...head.links],
+      ...buildPageHead({
+        title: `Building ${project.title} ${SITE_META.titleSeparator} Case Study`,
+        description: project.summary,
+        pathname: getProjectPath(project.slug),
+        ogType: 'article',
+      }),
+      scripts: [buildStructuredDataScript(buildCaseStudyStructuredData(project))],
     };
   },
   component: ProjectDetailPage,

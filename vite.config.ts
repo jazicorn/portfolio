@@ -3,7 +3,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
 import { SITE_META } from './src/config/site';
-import { getPrerenderPages, shouldPrerenderPath } from './src/lib/prerender';
+import { getPrerenderPages } from './src/lib/prerender';
 import { shouldUseCloudflareRuntime } from './src/lib/viteRuntime';
 
 const isTest = Boolean(process.env.VITEST);
@@ -38,10 +38,11 @@ export default defineConfig(({ command, isPreview }) => {
             prerender: {
               enabled: true,
               autoSubfolderIndex: true,
-              autoStaticPathsDiscovery: true,
-              crawlLinks: true,
+              // Discovery adds /work/ alongside /work. Crawled links enter the sitemap
+              // before the prerender filter, so only use the explicit canonical pages.
+              autoStaticPathsDiscovery: false,
+              crawlLinks: false,
               failOnError: true,
-              filter: ({ path }) => shouldPrerenderPath(path),
             },
             sitemap: {
               enabled: true,

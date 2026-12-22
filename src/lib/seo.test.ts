@@ -1,18 +1,112 @@
-import { createMemoryHistory, createRouter } from '@tanstack/react-router';
-import { describe, expect, it } from 'vite-plus/test';
-import { SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '../config/site';
-import { Route as rootRoute } from '../routes/__root';
+import { createMemoryHistory, HeadContent, RouterContextProvider } from '@tanstack/react-router';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { getProjectPath, ROUTES, SITE_ASSETS, SITE_META, SITE_PREVIEW } from '../config/site';
+import { listNavigableProjects } from '../content/projects';
+import { PROJECTS } from '../content/projects.data';
+import { getRouter } from '../router';
 import { buildPreloaderBootstrapScript } from './preloaderState';
+import { getPrerenderPages } from './prerender';
 import {
   buildAbsoluteAssetUrl,
   buildCanonicalUrl,
   buildPageHead,
   buildSiteIconLinks,
-  buildSiteStructuredData,
-  buildSiteStructuredDataScript,
   formatPageTitle,
-  serializeJsonLd,
+  getRouteErrorHead,
 } from './seo';
+import { buildSiteStructuredData, buildStructuredDataScript } from './structuredData';
+
+// Vitest replaces CSS imports with empty strings, including Vite's stylesheet URL.
+vi.mock('../styles/global.css?url', () => ({ default: '/assets/global.css' }));
+
+async function loadRoute(path: string) {
+  const router = getRouter();
+  router.update({ ...router.options, history: createMemoryHistory({ initialEntries: [path] }) });
+  await router.load();
+  return router;
+}
+
+function renderHead(router: ReturnType<typeof getRouter>) {
+  return renderToStaticMarkup(
+    createElement(RouterContextProvider, { router, children: createElement(HeadContent) }),
+  );
+}
+
+async function readIndexableTitle({ path }: { readonly path: string }) {
+  const html = renderHead(await loadRoute(path));
+  const url = `${SITE_META.origin}${path}`;
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  expect(html.match(/<title>/g)).toHaveLength(1);
+  expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+  expect(html).toContain(`rel="canonical" href="${url}"`);
+  expect(html).toContain(`property="og:url" content="${url}"`);
+  expect(html).not.toContain('noindex');
+  expect(title).toBeTruthy();
+  expect(html).toContain(`property="og:title" content="${title}"`);
+  expect(html).toContain(`name="twitter:title" content="${title}"`);
+  return title;
+}
+
+describe('resolved document metadata', () => {
+  it('registers both root scripts before hydration', async () => {
+    const router = await loadRoute(ROUTES.home);
+    expect(router.state.matches[0]?.headScripts).toEqual([
+      { children: buildPreloaderBootstrapScript() },
+      buildStructuredDataScript(buildSiteStructuredData()),
+    ]);
+  });
+
+  it('gives every sitemap page a distinct title and one matching canonical and social URL', async () => {
+    const pages = getPrerenderPages();
+    const titles = await Promise.all(pages.map(readIndexableTitle));
+    expect(new Set(titles).size).toBe(pages.length);
+  });
+
+  it.each(listNavigableProjects())(
+    'publishes article metadata only on the $slug detail page',
+    async (project) => {
+      const router = await loadRoute(getProjectPath(project.slug));
+      const html = renderHead(router);
+      expect(html).toContain('property="og:type" content="article"');
+      expect(html).toContain('"@type":"Article"');
+      expect(html).toContain('"@type":"BreadcrumbList"');
+
+      router.history.push(ROUTES.work);
+      await router.load();
+      const work = renderHead(router);
+      expect(work).not.toContain('"@type":"Article"');
+      expect(work).not.toContain('"@type":"BreadcrumbList"');
+      expect(work).toContain('property="og:type" content="website"');
+    },
+  );
+
+  it.each([
+    '/missing-page',
+    '/work/unknown-project',
+    ...PROJECTS.filter((project) => project.status !== 'published').map((project) =>
+      getProjectPath(project.slug),
+    ),
+  ])('keeps %s out of search and restores indexable metadata on navigation', async (path) => {
+    const router = await loadRoute(path);
+    const html = renderHead(router);
+    expect(router._serverResult).toMatchObject({ type: 'render', status: 404 });
+    expect(html).toMatch(/<title>404/);
+    expect(html).toContain('name="robots" content="noindex"');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('property="og:url"');
+    expect(html).not.toContain('"@type":"Article"');
+
+    router.history.push(ROUTES.home);
+    await router.load();
+    const home = renderHead(router);
+    expect(router._serverResult).toMatchObject({ type: 'render', status: 200 });
+    expect(home).not.toContain('noindex');
+    expect(home).toContain(`rel="canonical" href="${SITE_META.origin}/"`);
+    expect(home).toContain(`<title>${SITE_META.author}`);
+  });
+});
 
 describe('formatPageTitle', () => {
   it('returns the base site title when no page title is provided', () => {
@@ -61,6 +155,10 @@ describe('buildPageHead', () => {
     expect(head.meta).toContainEqual({ name: 'description', content: SITE_META.description });
     expect(head.meta).toContainEqual({ property: 'og:type', content: 'website' });
     expect(head.meta).toContainEqual({ property: 'og:image', content: expectedImage });
+    expect(head.meta).toContainEqual({ property: 'og:locale', content: SITE_META.ogLocale });
+    expect(head.meta).toContainEqual({ property: 'og:image:type', content: 'image/jpeg' });
+    expect(head.meta).toContainEqual({ property: 'og:image:alt', content: SITE_PREVIEW.alt });
+    expect(head.meta).toContainEqual({ name: 'twitter:image:alt', content: SITE_PREVIEW.alt });
     expect(head.meta).toContainEqual({ name: 'twitter:card', content: 'summary_large_image' });
     expect(head.meta.some((entry) => 'property' in entry && entry.property === 'og:url')).toBe(
       false,
@@ -97,47 +195,10 @@ describe('buildSiteIconLinks', () => {
   });
 });
 
-describe('structured data JSON-LD helpers', () => {
-  it('registers both scripts on the resolved root match before hydration', async () => {
-    const router = createRouter({ routeTree: rootRoute, history: createMemoryHistory() });
-    await router.load();
-    expect(router.state.matches[0]?.headScripts).toEqual([
-      { children: buildPreloaderBootstrapScript() },
-      buildSiteStructuredDataScript(),
-    ]);
-  });
-
-  it('builds WebSite and Person graph entries from site metadata and social links', () => {
-    const graph = buildSiteStructuredData();
-    const [website, person] = graph['@graph'];
-
-    expect(graph['@context']).toBe('https://schema.org');
-    expect(website).toEqual({
-      '@type': 'WebSite',
-      '@id': `${SITE_META.origin}/#website`,
-      url: `${SITE_META.origin}/`,
-      name: SITE_META.title,
-      description: SITE_META.description,
-      inLanguage: SITE_META.lang,
-    });
-    expect(person).toEqual({
-      '@type': 'Person',
-      '@id': `${SITE_META.origin}/#person`,
-      name: SITE_META.author,
-      alternateName: 'Jazicorn',
-      url: `${SITE_META.origin}/`,
-      image: `${SITE_META.origin}${SITE_ASSETS.ogImage}`,
-      sameAs: SOCIAL_LINKS.map((link) => link.href),
-    });
-  });
-
-  it('escapes closing script sequences in serialized JSON-LD and builds a valid head script entry', () => {
-    const escaped = serializeJsonLd({ note: '</script><script>alert(1)</script>' });
-    const script = buildSiteStructuredDataScript();
-
-    expect(escaped).not.toContain('<');
-    expect(JSON.parse(escaped)).toEqual({ note: '</script><script>alert(1)</script>' });
-    expect(script.type).toBe('application/ld+json');
-    expect(JSON.parse(script.children)).toEqual(buildSiteStructuredData());
+describe('getRouteErrorHead', () => {
+  it.each([500, 503])('does not request removal for a temporary %i failure', (status) => {
+    const head = getRouteErrorHead({ status: 'error', error: { status } });
+    expect(head?.links).toEqual([]);
+    expect(head?.meta).not.toContainEqual({ name: 'robots', content: 'noindex' });
   });
 });

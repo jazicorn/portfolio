@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { ROUTES } from '../config/site';
 import type { ProjectEntry } from '../content/types';
-import { getPrerenderPages, shouldPrerenderPath } from './prerender';
+import { getPrerenderPages } from './prerender';
 
 function createFixtureProject(overrides: Partial<ProjectEntry> = {}): ProjectEntry {
   return {
@@ -61,23 +61,19 @@ describe('getPrerenderPages', () => {
 
     expect(pages.filter((page) => page.path === '/work/dup-app')).toHaveLength(1);
   });
-});
 
-describe('shouldPrerenderPath', () => {
-  it('allows application HTML routes and case study slugs', () => {
-    expect(shouldPrerenderPath('/')).toBe(true);
-    expect(shouldPrerenderPath('/work')).toBe(true);
-    expect(shouldPrerenderPath('/work/vero-archive')).toBe(true);
-    expect(shouldPrerenderPath('/about')).toBe(true);
-    expect(shouldPrerenderPath('/contact')).toBe(true);
-  });
+  it('excludes downloads, query variants and other slugs the case study loader cannot serve', () => {
+    const entries = [
+      'resume-preview.pdf',
+      'resume.pdf?v=2',
+      'videos/hero-mascot-loop.mp4',
+      'favicon.svg',
+      'sitemap.xml',
+      'project?preview',
+      'project#gallery',
+      '',
+    ].map((slug) => createFixtureProject({ slug }));
 
-  it('skips static non-HTML downloads and media assets including query strings', () => {
-    expect(shouldPrerenderPath('/resume-preview.pdf')).toBe(false);
-    expect(shouldPrerenderPath('/resume.pdf?v=2')).toBe(false);
-    expect(shouldPrerenderPath('/videos/hero-mascot-loop.mp4')).toBe(false);
-    expect(shouldPrerenderPath('/favicon.svg')).toBe(false);
-    expect(shouldPrerenderPath('/sitemap.xml')).toBe(false);
-    expect(shouldPrerenderPath('')).toBe(false);
+    expect(getPrerenderPages(entries)).toEqual(getPrerenderPages([]));
   });
 });

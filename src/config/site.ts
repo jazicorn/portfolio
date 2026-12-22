@@ -9,12 +9,22 @@ export const SITE_META = {
   wordmark: 'J—A.',
   monogram: 'J—A',
   author: 'Jasmine Anderson',
+  jobTitle: 'Software Engineer',
   titleSeparator: '—',
   description:
     'Jasmine Anderson (Jazicorn) is a software engineer building developer tools, backend platforms, and experiences for the web.',
   lang: 'en',
+  ogLocale: 'en_US',
   origin: 'https://jazicorn.dev',
   copyrightYear: PORTFOLIO_YEAR,
+} as const;
+
+/** Document titles and breadcrumb labels shared across portfolio routes. */
+export const PAGE_TITLES = {
+  home: `${SITE_META.author} ${SITE_META.titleSeparator} ${SITE_META.jobTitle} · ${SITE_META.title}`,
+  work: 'Selected Work',
+  about: `About ${SITE_META.author}`,
+  contact: `Contact ${SITE_META.author}`,
 } as const;
 
 /**
@@ -87,9 +97,15 @@ export const SITE_ASSETS = {
   ],
 } as const;
 
-/**
- * Named application routes used for links and canonical URL generation.
- */
+/** The social card also appears as the lead figure in the portfolio case study. */
+export const SITE_PREVIEW = {
+  src: SITE_ASSETS.ogImage,
+  alt: `${SITE_META.author}’s portfolio, ${SITE_META.title}, with a silver-clad unicorn on a black background`,
+  width: 1200,
+  height: 630,
+} as const;
+
+/** Named application routes used for links and canonical URL generation. */
 export const ROUTES = {
   home: '/',
   work: '/work',
@@ -137,7 +153,7 @@ export const OVERLAY_NAV_ITEMS: readonly OverlayNavItem[] = [
   {
     indexLabel: 'A — 1',
     figureLabel: 'FIG. 01',
-    label: 'Selected Work',
+    label: PAGE_TITLES.work,
     previewCaption: 'WORK INDEX',
     to: ROUTES.work,
   },

@@ -1,4 +1,4 @@
-import { PORTFOLIO_YEAR, SITE_ASSETS, SITE_META } from '../config/site';
+import { PORTFOLIO_YEAR, SITE_ASSETS, SITE_META, SITE_PREVIEW } from '../config/site';
 import type { ProjectEntry } from './types';
 
 const UPCOMING_PROJECT = {
@@ -40,10 +40,7 @@ export const FEATURED_PREVIEW_PROJECTS: readonly ProjectEntry[] = [
       label: 'FIG. 01  //  PORTFOLIO PREVIEW',
       caption: 'The preview that travels with the link when someone shares my portfolio.',
       tone: 'dark',
-      src: SITE_ASSETS.ogImage,
-      alt: `${SITE_META.author}’s portfolio, ${SITE_META.title}, with a silver-clad unicorn on a black background`,
-      width: 1200,
-      height: 630,
+      ...SITE_PREVIEW,
     },
     sections: [
       {

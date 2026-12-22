@@ -7,24 +7,14 @@ import { ContactStatusRail } from '../components/contact/ContactStatusRail';
 import styles from '../components/contact/ContactWorkspace.module.css';
 import { MascotClipStage } from '../components/motion/MascotClipStage';
 import { MASCOT_CLIPS } from '../config/mascotClips';
-import { ROUTES } from '../config/site';
-import { buildPageHead } from '../lib/seo';
+import { createStaticPageHead } from '../lib/seo';
 import { useRouteMotion } from '../motion/useRouteMotion';
 
 export const Route = createFileRoute('/contact')({
-  head: () => {
-    const head = buildPageHead({
-      title: 'Contact',
-      description:
-        'Get in touch with Jasmine Anderson (Jazicorn) about an engineering role, a technical question, or a project you’re working on.',
-      pathname: ROUTES.contact,
-    });
-
-    return {
-      meta: [...head.meta],
-      links: [...head.links],
-    };
-  },
+  head: createStaticPageHead(
+    'contact',
+    'Get in touch with Jasmine Anderson (Jazicorn) about an engineering role, a technical question, or a project you’re working on.',
+  ),
   component: ContactPage,
 });
 

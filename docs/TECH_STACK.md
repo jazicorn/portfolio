@@ -55,14 +55,20 @@ Vite+ consolidates linting, formatting, type-checking, and testing under `vp` (`
 
 Keep route components consuming typed content loader/query interfaces rather than importing raw inline data structures everywhere. When MDX is introduced later, new long-form content can plug into the same content layer without refactoring page layouts or routing.
 
-### 4. Testing Scope
+### 4. Search and sharing
+
+[Route metadata](../src/lib/seo.ts) supplies each public page's title, description, canonical URL and social cards. The [JSON-LD graphs](../src/lib/structuredData.ts) connect the `WebSite` to its `Person` author. Published case studies add an `Article` and a `BreadcrumbList`. The portfolio preview represents the website, not a portrait of its author.
+
+[Prerendering and sitemap generation](../vite.config.ts) use the same [explicit page list](../src/lib/prerender.ts): the static `ROUTES` and published, routable case studies. Register new public static pages in `ROUTES`. Automatic discovery and link crawling are disabled to avoid duplicate index paths and non-page links. Missing pages and unpublished projects return a router 404 with `noindex` and no canonical link.
+
+### 5. Testing Scope
 
 Follow [`.codex/engineering/TEST_GUIDELINES.md`](../.codex/engineering/TEST_GUIDELINES.md):
 
 - Use built-in Vitest (`vp test`) for pure data transformations, validation, and stateful transitions modeled as pure functions.
 - Do not add `@testing-library/react` or Playwright unless a future phase explicitly calls for them.
 
-### 5. Cloudflare Workers Changes
+### 6. Cloudflare Workers Changes
 
 Any routing, header, binding, asset handling, or deployment configuration must follow [`.codex/engineering/CLOUDFLARE_WORKERS_CHANGE_CHECKLIST.md`](../.codex/engineering/CLOUDFLARE_WORKERS_CHANGE_CHECKLIST.md).
 

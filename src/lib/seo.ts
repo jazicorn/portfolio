@@ -1,6 +1,9 @@
-import { SITE_ASSETS, SITE_META, SOCIAL_LINKS } from '../config/site';
+import type { AnyRouteMatch } from '@tanstack/react-router';
+import { PAGE_TITLES, ROUTES, SITE_ASSETS, SITE_META, SITE_PREVIEW } from '../config/site';
+import { getStatusPageConfig, resolveHttpStatusCode } from './statusPages';
 
 export type OpenGraphType = 'website' | 'article';
+type HeadMatch = Pick<AnyRouteMatch, 'status' | 'error' | '_notFound'>;
 
 export interface PageHeadOptions {
   readonly title?: string;
@@ -25,48 +28,14 @@ export interface HeadLinkEntry {
   readonly href: string;
 }
 
-export interface HeadScriptEntry {
-  readonly type: 'application/ld+json';
-  readonly children: string;
-}
-
-export interface StructuredDataGraph {
-  readonly '@context': 'https://schema.org';
-  readonly '@graph': readonly [
-    {
-      readonly '@type': 'WebSite';
-      readonly '@id': string;
-      readonly url: string;
-      readonly name: string;
-      readonly description: string;
-      readonly inLanguage: string;
-    },
-    {
-      readonly '@type': 'Person';
-      readonly '@id': string;
-      readonly name: string;
-      readonly alternateName: string;
-      readonly url: string;
-      readonly image: string;
-      readonly sameAs: readonly string[];
-    },
-  ];
-}
-
 export interface PageHeadResult {
-  readonly meta: readonly HeadMetaEntry[];
-  readonly links: readonly HeadLinkEntry[];
+  readonly meta: HeadMetaEntry[];
+  readonly links: HeadLinkEntry[];
 }
 
-const OG_IMAGE_WIDTH = '1200';
-const OG_IMAGE_HEIGHT = '630';
-const DEFAULT_OG_IMAGE_ALT = `${SITE_META.title} — ${SITE_META.author} portfolio preview`;
+const PREVIEW_MIME_TYPE = 'image/jpeg';
+const PREVIEW_URL = buildAbsoluteAssetUrl(SITE_PREVIEW.src);
 const PNG_MIME_TYPE = 'image/png';
-const JSON_LD_SCRIPT_TYPE = 'application/ld+json';
-const SCHEMA_CONTEXT = 'https://schema.org';
-const PERSON_ALTERNATE_NAME = 'Jazicorn';
-const HTML_TAG_OPEN_PATTERN = /</g;
-const HTML_TAG_OPEN_ESCAPE = '\\u003c';
 const ICON_SIZES = {
   any: 'any',
   tab32: '32x32',
@@ -106,9 +75,8 @@ export function buildSiteIconLinks(): readonly SiteIconLinkEntry[] {
 export function formatPageTitle(pageTitle?: string): string {
   const trimmedTitle = pageTitle?.trim();
 
-  if (!trimmedTitle || trimmedTitle === SITE_META.title) {
-    return SITE_META.title;
-  }
+  if (!trimmedTitle) return SITE_META.title;
+  if (trimmedTitle.includes(SITE_META.title)) return trimmedTitle;
 
   return `${trimmedTitle} ${SITE_META.titleSeparator} ${SITE_META.title}`;
 }
@@ -140,34 +108,33 @@ export function buildAbsoluteAssetUrl(assetPath: string): string {
   return buildCanonicalUrl(trimmed || SITE_ASSETS.ogImage);
 }
 
-/**
- * Builds consistent TanStack Router head metadata (title, description, Open Graph, Twitter Card)
- * and optional canonical link entries.
- */
+/** Bind each static route's title and canonical path to the same site configuration key. */
+export function createStaticPageHead(page: keyof typeof ROUTES, description?: string) {
+  return ({ match }: { readonly match: HeadMatch }) =>
+    getRouteErrorHead(match) ??
+    buildPageHead({ title: PAGE_TITLES[page], pathname: ROUTES[page], description });
+}
+
+/** Builds document metadata, social cards and an optional canonical link. */
 export function buildPageHead(options: PageHeadOptions = {}): PageHeadResult {
   const title = formatPageTitle(options.title);
   const description = options.description?.trim() || SITE_META.description;
   const ogType: OpenGraphType = options.ogType ?? 'website';
   const canonicalUrl = options.pathname ? buildCanonicalUrl(options.pathname) : undefined;
-  const imageUrl = buildAbsoluteAssetUrl(options.imagePath ?? SITE_ASSETS.ogImage);
-  const imageAlt = options.imageAlt?.trim() || DEFAULT_OG_IMAGE_ALT;
 
   const meta: HeadMetaEntry[] = [
     { title },
     { name: 'description', content: description },
     { property: 'og:site_name', content: SITE_META.title },
+    { property: 'og:locale', content: SITE_META.ogLocale },
     { property: 'og:type', content: ogType },
     { property: 'og:title', content: title },
     { property: 'og:description', content: description },
     ...(canonicalUrl ? [{ property: 'og:url', content: canonicalUrl } as const] : []),
-    { property: 'og:image', content: imageUrl },
-    { property: 'og:image:width', content: OG_IMAGE_WIDTH },
-    { property: 'og:image:height', content: OG_IMAGE_HEIGHT },
-    { property: 'og:image:alt', content: imageAlt },
+    ...buildImageMeta(options),
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
-    { name: 'twitter:image', content: imageUrl },
   ];
 
   const links: HeadLinkEntry[] = canonicalUrl ? [{ rel: 'canonical', href: canonicalUrl }] : [];
@@ -175,50 +142,42 @@ export function buildPageHead(options: PageHeadOptions = {}): PageHeadResult {
   return { meta, links };
 }
 
-/**
- * Builds the root-level Schema.org `@graph` describing the portfolio website and author.
- */
-export function buildSiteStructuredData(): StructuredDataGraph {
-  const rootUrl = buildCanonicalUrl('/');
-  const imageUrl = buildAbsoluteAssetUrl(SITE_ASSETS.ogImage);
+function buildImageMeta(options: PageHeadOptions): HeadMetaEntry[] {
+  const imageUrl = options.imagePath ? buildAbsoluteAssetUrl(options.imagePath) : PREVIEW_URL;
+  const isSitePreview = imageUrl === PREVIEW_URL;
+  const alt = options.imageAlt?.trim() || (isSitePreview ? SITE_PREVIEW.alt : undefined);
+  const tags: HeadMetaEntry[] = [{ property: 'og:image', content: imageUrl }];
 
-  return {
-    '@context': SCHEMA_CONTEXT,
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${rootUrl}#website`,
-        url: rootUrl,
-        name: SITE_META.title,
-        description: SITE_META.description,
-        inLanguage: SITE_META.lang,
-      },
-      {
-        '@type': 'Person',
-        '@id': `${rootUrl}#person`,
-        name: SITE_META.author,
-        alternateName: PERSON_ALTERNATE_NAME,
-        url: rootUrl,
-        image: imageUrl,
-        sameAs: SOCIAL_LINKS.map((link) => link.href),
-      },
-    ],
-  };
+  if (isSitePreview) {
+    tags.push(
+      { property: 'og:image:type', content: PREVIEW_MIME_TYPE },
+      { property: 'og:image:width', content: String(SITE_PREVIEW.width) },
+      { property: 'og:image:height', content: String(SITE_PREVIEW.height) },
+    );
+  }
+  tags.push({ name: 'twitter:image', content: imageUrl });
+  if (alt) {
+    tags.push(
+      { property: 'og:image:alt', content: alt },
+      { name: 'twitter:image:alt', content: alt },
+    );
+  }
+  return tags;
 }
 
-/**
- * Serializes a JSON-LD payload with HTML-safe `<` escaping so inline script tags cannot be broken.
- */
-export function serializeJsonLd(payload: unknown): string {
-  return JSON.stringify(payload).replace(HTML_TAG_OPEN_PATTERN, HTML_TAG_OPEN_ESCAPE);
-}
+/** A failed route must not advertise the requested resource as a canonical page. */
+export function getRouteErrorHead(match: HeadMatch): PageHeadResult | undefined {
+  // TanStack keeps the root shell successful when it handles a global 404.
+  const missing = match._notFound || match.status === 'notFound';
+  if (!missing && match.status !== 'error') return undefined;
 
-/**
- * Returns the TanStack Router `headScripts` entry for site-wide JSON-LD structured data.
- */
-export function buildSiteStructuredDataScript(): HeadScriptEntry {
-  return {
-    type: JSON_LD_SCRIPT_TYPE,
-    children: serializeJsonLd(buildSiteStructuredData()),
-  };
+  const code = missing ? 404 : resolveHttpStatusCode(match.error);
+  const { heading, description } = getStatusPageConfig(code);
+  const meta: HeadMetaEntry[] = [
+    { title: formatPageTitle(`${code} ${SITE_META.titleSeparator} ${heading}`) },
+    { name: 'description', content: description },
+  ];
+  // Temporary server failures rely on their HTTP status, not a lasting removal directive.
+  if (code === 403 || code === 404) meta.push({ name: 'robots', content: 'noindex' });
+  return { meta, links: [] };
 }

@@ -5,9 +5,8 @@ import { WorkClosingBand } from '../../components/work/WorkClosingBand';
 import { WorkGrid } from '../../components/work/WorkGrid';
 import { WorkHeader } from '../../components/work/WorkHeader';
 import { WorkIndexList } from '../../components/work/WorkIndexList';
-import { ROUTES } from '../../config/site';
 import { listProjects, listProjectTags } from '../../content/projects';
-import { buildPageHead } from '../../lib/seo';
+import { createStaticPageHead } from '../../lib/seo';
 import { clampSlideIndex, filterProjectsByTag, type WorkLayoutMode } from '../../lib/workState';
 import { useRouteMotion } from '../../motion/useRouteMotion';
 
@@ -20,19 +19,10 @@ export const Route = createFileRoute('/work/')({
       tags: listProjectTags(projects),
     };
   },
-  head: () => {
-    const head = buildPageHead({
-      title: 'Work',
-      description:
-        'Explore Jasmine Anderson’s projects and the engineering decisions behind them, from API design to accessible web animation.',
-      pathname: ROUTES.work,
-    });
-
-    return {
-      meta: [...head.meta],
-      links: [...head.links],
-    };
-  },
+  head: createStaticPageHead(
+    'work',
+    'Explore Jasmine Anderson’s projects and the engineering decisions behind them, from API design to accessible web animation.',
+  ),
   component: WorkIndexPage,
 });
 
